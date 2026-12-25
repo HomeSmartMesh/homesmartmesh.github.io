@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
 import { createServer } from "node:http";
 import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, before, test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import sharp from "sharp";
 import { parse } from "yaml";
 import { publish } from "../lib/publish.mjs";
@@ -126,6 +129,73 @@ test("the server answers only its own page", async () => {
   } finally {
     server.close();
   }
+});
+
+test("a turn makes new pictures, moves the focus point and leaves the original alone", async () => {
+  const folder = path.join(config.originals, "turn");
+  await mkdir(folder, { recursive: true });
+  const file = path.join(folder, "corner.png");
+  // Red on the left, blue on the right. Turned clockwise, red is on top.
+  const half = (background) => ({ create: { width: 300, height: 400, channels: 3, background } });
+  await sharp({ create: { width: 600, height: 400, channels: 3, background: "#0000ff" } })
+    .composite([{ input: half("#ff0000"), left: 0, top: 0 }]).png().toFile(file);
+  const original = await readFile(file);
+
+  const [photo] = (await store.open("turn")).photos;
+  await store.change("turn", photo.hash, "save", { focus: [0.1, 0.3], caption: "Kept" });
+  const turned = await store.rotate("turn", photo.hash, 90);
+  assert.deepEqual([turned.width, turned.height, turned.rotate, turned.focus, turned.caption], [400, 600, 90, [0.7, 0.1], "Kept"]);
+  assert.deepEqual(turned.widths, [400]);
+  const { data, info } = await sharp(store.pictureFile("turn", turned, 400)).raw().toBuffer({ resolveWithObject: true });
+  const at = (x, y) => data[(y * info.width + x) * info.channels] > 128 ? "red" : "blue";
+  assert.deepEqual([info.height, at(200, 50), at(200, 550)], [600, "red", "blue"]);
+  assert.deepEqual(await readFile(file), original);
+
+  await rm(path.join(config.work, "turn"), { recursive: true });
+  const [again] = (await store.open("turn")).photos;
+  assert.equal(again.rotate, 90);
+  await readFile(store.pictureFile("turn", again, 400)); // Made again, turned.
+
+  await store.change("turn", photo.hash, "approve", complete);
+  await store.markPublished("turn", { hash: photo.hash, rotate: 90 });
+  const back = await store.rotate("turn", photo.hash, 270);
+  assert.deepEqual([back.status, back.rotate, back.width, back.focus], ["changed", undefined, 600, [0.1, 0.3]]);
+  await store.markPublished("turn", { hash: photo.hash, rotate: 90 });
+  assert.equal((await store.approved("turn"))[0].status, "changed", "an upload of the old turn doesn't count");
+  await assert.rejects(store.rotate("turn", photo.hash, 45), /90, 180 or 270/);
+});
+
+test("two processes don't overwrite each other's changes", async () => {
+  const other = new Store(config);
+  const photos = (await store.open("whale")).photos.filter(({ status }) => status === "draft");
+  const [photo] = photos;
+  await Promise.all([
+    store.change("whale", photo.hash, "save", { caption: "One" }),
+    other.change("whale", photo.hash, "save", { alt: "Two" }),
+    store.change("whale", photo.hash, "save", { focus: [0.2, 0.2] }),
+  ]);
+  const saved = (await other.open("whale")).photos.find(({ hash }) => hash === photo.hash);
+  assert.deepEqual([saved.caption, saved.alt, saved.focus], ["One", "Two", [0.2, 0.2]]);
+});
+
+test("the command line changes drafts only and can't approve", async () => {
+  const cli = fileURLToPath(new URL("../cli.mjs", import.meta.url));
+  const file = path.join(root, "settings.json");
+  await writeFile(file, JSON.stringify(config));
+  const run = (...args) =>
+    promisify(execFile)(process.execPath, [cli, ...args], { env: { ...process.env, PHOTOS_CONFIG: file } }).then(
+      ({ stdout }) => stdout, ({ stderr }) => stderr);
+
+  const { photos } = JSON.parse(await run("list", "whale", "--json"));
+  const id = `whale/${photos.find(({ status }) => status === "draft").name}`;
+  assert.match(await run("set", id, "--caption", "From the CLI", "--focus", "0.3,0.7", "--name", "sideways"), /whale\/sideways/);
+  const shown = JSON.parse(await run("show", "whale/sideways"));
+  assert.deepEqual([shown.caption, shown.focus], ["From the CLI", [0.3, 0.7]]);
+  await readFile(shown.pictures[0]);
+  assert.match(await run("set", "whale/sideways", "--focus", "0.3"), /inside the photo/);
+  assert.match(await run("rotate", "whale/sideways", "90"), /3000x2000/);
+  assert.match(await run("approve", "whale/sideways"), /Only the author/);
+  assert.match(await run("set", "whale/red-part", "--caption", "x"), /"published"/);
 });
 
 test("small rules", () => {

@@ -19,7 +19,8 @@ const defaults = {
 };
 
 export function loadConfig() {
-  const localFile = path.join(toolFolder, "photos.local.json");
+  // The tests use their own settings file.
+  const localFile = process.env.PHOTOS_CONFIG ?? path.join(toolFolder, "photos.local.json");
   const local = existsSync(localFile) ? JSON.parse(readFileSync(localFile, "utf8")) : {};
   const envFile = path.join(toolFolder, ".env");
   if (existsSync(envFile)) process.loadEnvFile(envFile);

@@ -11,6 +11,7 @@ const pageFiles = {
   "/": ["index.html", "text/html; charset=utf-8"],
   "/app.js": ["app.js", "text/javascript; charset=utf-8"],
   "/focus.js": ["focus.js", "text/javascript; charset=utf-8"],
+  "/picture-name.js": ["picture-name.js", "text/javascript; charset=utf-8"],
   "/style.css": ["style.css", "text/css; charset=utf-8"],
 };
 
@@ -30,7 +31,7 @@ export function createPhotoServer(config) {
       return [200, type, await readFile(path.join(pageFolder, file))];
     }
 
-    const picture = pathname.match(/^\/pictures\/([a-z0-9-]+)\/([0-9a-f]{16}-\d+\.webp)$/);
+    const picture = pathname.match(/^\/pictures\/([a-z0-9-]+)\/([0-9a-f]{16}(?:-r\d+)?-\d+\.webp)$/);
     if (request.method === "GET" && picture) {
       return [200, "image/webp", await readFile(path.join(store.pictureFolder(picture[1]), picture[2]))];
     }
@@ -43,6 +44,7 @@ export function createPhotoServer(config) {
     if (project && !hash && request.method === "GET") return json(await store.open(project));
     if (project && hash && request.method === "POST") {
       const { action, fields } = await readJson(request);
+      if (action === "rotate") return json(await store.rotate(project, hash, 90));
       return json(await store.change(project, hash, action, fields));
     }
     const [, uploadProject] = pathname.match(/^\/api\/projects\/([a-z0-9-]+)\/publish$/) ?? [];

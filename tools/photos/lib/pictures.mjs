@@ -4,6 +4,7 @@ import { mkdir, readFile, rename } from "node:fs/promises";
 import path from "node:path";
 import exifReader from "exif-reader";
 import sharp from "sharp";
+import { pictureName } from "../page/picture-name.js";
 
 // Change this when the encoding below changes, so that pictures get new names and no cache goes stale.
 const ENCODING = "webp-80-v1";
@@ -19,26 +20,29 @@ export function widthsFor(originalWidth, wanted) {
   return [...wanted.filter((width) => width < largest), largest];
 }
 
-export const fileName = (hash, width) => `${hash}-${width}.webp`;
-
-/** Makes all sizes of one original and returns the facts that can be measured. */
-export async function makeSizes(bytes, hash, folder, wantedWidths) {
+/**
+ * Makes all sizes of one original and returns the facts that can be measured.
+ * `rotate` is the author's own turn, clockwise, on top of the direction the camera stored.
+ */
+export async function makeSizes(bytes, { hash, rotate = 0 }, folder, wantedWidths) {
   const meta = await sharp(bytes).metadata();
-  const { width, height } = meta.autoOrient;
+  const upright = [meta.autoOrient.width, meta.autoOrient.height];
+  const [width, height] = rotate % 180 ? upright.reverse() : upright;
+  const picture = () => sharp(bytes).autoOrient().rotate(rotate);
   const widths = widthsFor(width, wantedWidths);
   await mkdir(folder, { recursive: true });
 
   for (const target of widths) {
-    const file = path.join(folder, fileName(hash, target));
+    const file = path.join(folder, pictureName({ hash, rotate }, target));
     if (existsSync(file)) continue;
     // sharp drops EXIF, location, thumbnails and colour profile unless asked to keep them,
     // and converts the colours to sRGB.
-    await sharp(bytes).autoOrient().resize({ width: target }).webp({ quality: 80 }).toFile(`${file}.part`);
+    await picture().resize({ width: target }).webp({ quality: 80 }).toFile(`${file}.part`);
     await assertClean(await readFile(`${file}.part`));
     await rename(`${file}.part`, file);
   }
 
-  const small = await sharp(bytes).autoOrient().resize({ width: 16 }).webp({ quality: 40 }).toBuffer();
+  const small = await picture().resize({ width: 16 }).webp({ quality: 40 }).toBuffer();
   const { dominant } = await sharp(bytes).stats();
   return {
     width,

@@ -7,6 +7,7 @@
   },
   "scripts": {
     "start": "node server.mjs",
+    "photos": "node cli.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {

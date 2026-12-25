@@ -32,7 +32,7 @@ main { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) minmax(18rem,
 .strip img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
 .strip [aria-current] { outline: 3px solid var(--mark); outline-offset: 1px; }
 .strip [data-status="left-out"] img { opacity: .3; filter: grayscale(1); }
-.strip [data-status="approved"]::after, .strip [data-status="published"]::after {
+.strip :is([data-status="approved"], [data-status="changed"], [data-status="published"])::after {
   content: "✓"; position: absolute; right: 4px; bottom: 4px; width: 1.4rem; line-height: 1.4rem;
   border-radius: 50%; background: var(--good); color: var(--bench); font-size: .85rem; font-weight: 700;
 }
@@ -41,7 +41,9 @@ main { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) minmax(18rem,
 .frame { position: relative; width: min(100%, 64dvh * var(--ratio)); aspect-ratio: var(--ratio); cursor: crosshair; touch-action: none; }
 .frame img { width: 100%; height: 100%; }
 .focus { position: absolute; width: 2.75rem; height: 2.75rem; margin: -1.375rem; padding: 0; border: 3px solid #fff; border-radius: 50%; background: none; box-shadow: 0 0 0 1.5px #000a, inset 0 0 0 1.5px #000a; cursor: grab; }
-.hint { color: var(--soft); margin: .5rem 0 1rem; text-align: center; }
+.tools { display: flex; align-items: center; justify-content: center; gap: .5rem 1rem; margin: .75rem 0 1rem; }
+.tools button { flex: none; }
+.hint { color: var(--soft); margin: 0; }
 /* Each crop takes a share of the row equal to its shape, so all have the same height and always fit. */
 .crops { display: flex; gap: 1rem; max-width: 33rem; margin: 0 auto; }
 .crops figure { margin: 0; min-width: 0; }
@@ -56,7 +58,7 @@ figcaption { color: var(--soft); font-size: .875rem; margin-top: .25rem; }
 .facts textarea, .facts > input { width: 100%; background: var(--bench); border: 1px solid var(--line); border-radius: 4px; padding: .5rem .6rem; margin-bottom: .75rem; resize: vertical; field-sizing: content; }
 .facts > input:read-only { color: var(--soft); }
 .status { margin: 0 0 .5rem; color: var(--soft); }
-.status[data-status="approved"], .status[data-status="published"] { color: var(--good); }
+.status:is([data-status="approved"], [data-status="changed"], [data-status="published"]) { color: var(--good); }
 .note { margin: 0 0 .75rem; padding: .6rem .75rem; border: 1px solid var(--warn); border-radius: 4px; color: var(--warn); }
 fieldset { border: 0; padding: 0; margin: 0 0 .75rem; }
 .roles { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .35rem; }

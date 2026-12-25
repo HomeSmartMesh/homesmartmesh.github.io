@@ -1,4 +1,5 @@
 import { focusPosition } from "./focus.js";
+import { pictureName } from "./picture-name.js";
 
 const $ = (id) => document.getElementById(id);
 const state = { project: null, photos: [], current: null, roles: [], canUpload: false, focus: [0.5, 0.5] };
@@ -6,9 +7,12 @@ const state = { project: null, photos: [], current: null, roles: [], canUpload: 
 const labels = {
   draft: "Not approved yet",
   approved: "Approved, not uploaded yet",
+  changed: "Public, turned since the upload",
   published: "Public",
   "left-out": "Left out",
 };
+
+const isPublic = (photo) => photo.status === "changed" || photo.status === "published";
 
 async function call(path, body) {
   const response = await fetch(path, body && {
@@ -23,7 +27,7 @@ async function call(path, body) {
 
 const picture = (photo, wanted) => {
   const width = photo.widths.find((candidate) => candidate >= wanted) ?? photo.widths.at(-1);
-  return `pictures/${state.project}/${photo.hash}-${width}.webp`;
+  return `pictures/${state.project}/${pictureName(photo, width)}`;
 };
 
 function say(text) {
@@ -89,8 +93,8 @@ function drawStrip() {
 
   const count = (...wanted) => state.photos.filter((photo) => wanted.includes(photo.status)).length;
   const used = state.photos.length - count("left-out");
-  $("progress").textContent = `${count("approved", "published")} of ${used} approved`;
-  $("upload").hidden = !state.canUpload || !count("approved");
+  $("progress").textContent = `${count("approved", "changed", "published")} of ${used} approved`;
+  $("upload").hidden = !state.canUpload || !count("approved", "changed");
 }
 
 function drawPhoto() {
@@ -102,7 +106,7 @@ function drawPhoto() {
   drawFocus();
 
   for (const key of ["caption", "alt", "name"]) $(key).value = photo[key];
-  $("name").readOnly = photo.status === "published";
+  $("name").readOnly = isPublic(photo);
   for (const input of $("roles").querySelectorAll("input")) input.checked = input.value === photo.role;
   $("status").textContent = photo.missing ? `${labels[photo.status]}. The original is no longer in the folder.` : labels[photo.status];
   $("status").dataset.status = photo.status;
@@ -110,11 +114,11 @@ function drawPhoto() {
   $("note").hidden = !photo.note;
   $("sizes").textContent = `Sizes: ${photo.widths.join(", ")} px wide${photo.taken ? ` · Taken ${photo.taken}` : ""}`;
 
-  const ready = photo.status === "approved" || photo.status === "published";
+  const ready = photo.status === "approved" || isPublic(photo);
   $("check").hidden = ready;
   $("approve").textContent = ready ? "Save changes" : "Approve";
   $("other").textContent = photo.status === "draft" ? "Leave out" : "Back to not approved";
-  $("other").hidden = photo.status === "published";
+  $("other").hidden = isPublic(photo);
   fail("");
 }
 
@@ -174,13 +178,27 @@ const nextDraft = () => {
 
 $("form").onsubmit = async (event) => {
   event.preventDefault();
-  const wasReady = ["approved", "published"].includes(state.current.status);
+  const wasReady = state.current.status === "approved" || isPublic(state.current);
   if (await send(wasReady ? "save" : "approve")) show(wasReady ? state.current : nextDraft() ?? state.current);
 };
 
 $("other").onclick = async () => {
   const leavingOut = state.current.status === "draft";
   if (await send(leavingOut ? "leave-out" : "back-to-draft")) show(leavingOut ? nextDraft() ?? state.current : state.current);
+};
+
+$("rotate").onclick = async () => {
+  if (isChanged() && !(await send("save"))) return;
+  const { project, current } = state;
+  $("rotate").disabled = true;
+  try {
+    Object.assign(current, await call(`api/projects/${project}/photos/${current.hash}`, { action: "rotate" }));
+    if (state.current === current) show(current);
+  } catch (error) {
+    fail(error.message);
+  } finally {
+    $("rotate").disabled = false;
+  }
 };
 
 function setFocus(x, y) {

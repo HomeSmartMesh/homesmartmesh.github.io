@@ -8,6 +8,19 @@
 - Website content is never Markdown. Markdown is only for specs, changes and agent files.
 - Never invent a fact about a project. Leave the field out and list the gap in the change.
 - Never publish a photo that has not passed the checks in [photos](specs/photos.md).
+- For anything about project photos, use the photo tool described below.
 - Put scratch files in the ignored `.tmp/` folder.
 - Run `node scripts/check-specs.mjs` after editing specs or changes.
 - Leave commits, pushes and deployment to the maintainer unless asked.
+
+## Photo tool
+
+[tools/photos](tools/photos/README.md) turns the original photos in the maintainer's Drive folder into
+clean, resized pictures with a description. It runs only on the maintainer's computer, in two forms:
+
+- The page, for the maintainer: `npm start` in `tools/photos`, then <http://localhost:4010>.
+- The command line, for agents: `node cli.mjs --help` in `tools/photos`. It lists, describes, turns, leaves
+  out and uploads photos.
+
+Read "For an agent" in its README before using it. Agents prepare drafts; only the maintainer approves a
+photo, on the page. Upload only when the maintainer asks.

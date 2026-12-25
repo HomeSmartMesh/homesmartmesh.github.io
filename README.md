@@ -9,6 +9,7 @@ in [specs](specs/README.md) first, then built from them.
 - [How it works](docs/README.md): diagrams of the functions, and links to the UI mocks
 - [Decisions](specs/decisions.md): what is settled and what is still open
 - [Workflow](WORKFLOW.md): how a change goes from idea to published page
+- [Photo tool](tools/photos/README.md): a local page and a command line that prepare project photos
 - [Agent guidance](AGENTS.md)
 
 Check the specs with `node scripts/check-specs.mjs`.

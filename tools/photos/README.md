@@ -25,18 +25,20 @@ iPhone can't be read yet and are listed at the bottom of the page.
 - The original is only read, never changed.
 - The copies are 480, 1280 and 2560 px wide, never larger than the original. Location, camera data and
   embedded thumbnails are removed, and a copy that still has any is refused.
+- **Turn right** turns the copies a quarter, for a photo that lies on its side. The texts are kept.
 - Drafts stay in `work/`, which git ignores. Approving moves the record to `data/photos/<project>.yaml`.
 - Records and pictures can be made again from the originals. A photo is recognised by its content, so
   renaming or moving the original changes nothing.
 
 ```yaml
 - id: nfc-whale/owl-on-the-whale   # pages use this; fixed once public
-  hash: 0123456789abcdef           # pictures are <hash>-<width>.webp
-  status: approved                 # approved | published
+  hash: 0123456789abcdef           # recognises the photo and names its pictures
+  status: approved                 # approved | published | changed (turned since its upload)
   alt: A printed blue owl standing on a blue whale
   caption: The owl starts its own song
   role: hero                       # hero | result | detail | process | parts | diagram | screenshot
   focus: [0.51, 0.33]              # stays visible in every crop
+  rotate: 90                       # clockwise turn; only there when turned
   width: 1600                      # from here on measured, not typed
   height: 901
   widths: [480, 1280, 1600]
@@ -45,7 +47,9 @@ iPhone can't be read yet and are listed at the bottom of the page.
   taken: 2026-12
 ```
 
-A page builds a picture's address as `<publicUrl>/public/<project>/<hash>-<width>.webp`.
+A page builds a picture's address as `<publicUrl>/public/<project>/<picture name>`. The picture name is
+`<hash>-<width>.webp`, or `<hash>-r90-<width>.webp` for a photo turned by 90 degrees. Use `pictureName` in
+`page/picture-name.js` for it.
 `page/focus.js` turns the focus point into a CSS `object-position`.
 
 ## Uploading
@@ -53,18 +57,44 @@ A page builds a picture's address as `<publicUrl>/public/<project>/<hash>-<width
 Copy `.env.example` to `.env` and fill in an R2 key with *Object Read & Write* on the `projects-media`
 bucket only. The page then shows **Upload approved photos**. Without a key, nothing can leave the computer.
 
-## For an agent: proposing descriptions
+## Command line
 
-Open the project once so that the pictures exist. Then look at `work/<project>/<hash>-480.webp` (or a
-larger size to read small text) and fill in `work/<project>.yaml`:
+`cli.mjs` does what the page does, except approving. Run it in this folder, with or without the page open;
+reload the page to see the changes.
 
-- `caption`: one short sentence that adds something the photo doesn't say by itself.
-- `alt`: what can be seen, for someone who can't see it.
-- `role` and `focus`, and an `id` with a telling name.
-- `note`: a warning for the author about faces, addresses, network names, screens or documents. It is
-  shown on the page and removed on approval.
+```text
+node cli.mjs projects                            list the project folders
+node cli.mjs list <project>                      import new photos and list all, with what is missing
+node cli.mjs show <project>/<name>               one photo in full, with the paths of its pictures
+node cli.mjs set <project>/<name> --caption "..." --alt "..." --role detail --focus 0.5,0.4
+node cli.mjs rotate <project>/<name> 90          turn a draft clockwise by 90, 180 or 270 degrees
+node cli.mjs leave-out <project>/<name>          put a draft aside
+node cli.mjs restore <project>/<name>            bring it back
+node cli.mjs upload <project>                    upload what the author approved
+```
 
-Never change `status`, and never write to `data/photos/`. Only the author approves.
+`set` also takes `--note` and `--name`. `--json` prints data for a program, and `--help` lists everything.
+
+## For an agent
+
+1. Run `list` for the project. It imports new photos and shows what each one still needs.
+2. Run `show` for a photo and look at one of the pictures it lists. Take a larger one to read small text.
+3. If the photo lies on its side, run `rotate`.
+4. Fill in the rest with `set`:
+   - `--caption`: one short sentence that adds something the photo doesn't say by itself.
+   - `--alt`: what can be seen, for someone who can't see it.
+   - `--role`, `--focus` (from the left and from the top, 0 to 1) and a telling `--name`.
+   - `--note`: a warning for the author about faces, addresses, network names, screens or documents. It is
+     shown on the page and removed on approval.
+5. Ask the author to review the photos on the page.
+
+Limits:
+
+- Only the author approves, on the page. Don't call the page's server to do it, and don't edit `status`.
+- Don't edit `work/` or `data/photos/` by hand. The commands also keep the author's own edits safe.
+- Texts that are already filled in may be the author's. Change them only when asked.
+- Run `upload` only when the author asks for it.
+- Never print, copy or commit the keys in `.env`.
 
 ## Tests
 

@@ -1,11 +1,15 @@
 import { existsSync } from "node:fs";
-import { mkdir, readdir, readFile, rename, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rename, rm, stat, utimes, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parse, stringify } from "yaml";
+import { pictureName } from "../page/picture-name.js";
 import { hashOf, makeSizes } from "./pictures.mjs";
 
 const PICTURES = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif", ".tif", ".tiff", ".heic", ".heif"]);
-const EDITABLE = ["name", "alt", "caption", "role", "focus"];
+const EDITABLE = ["name", "alt", "caption", "role", "focus", "note"];
+// "changed" is public, with a turn that is not uploaded yet.
+const IN_RECORDS = ["approved", "changed", "published"];
+const PUBLIC = ["changed", "published"];
 
 /**
  * A photo is in exactly one file:
@@ -38,10 +42,17 @@ export class Store {
     return this.#oneAtATime(() => this.#change(project, hash, action, fields));
   }
 
-  markPublished(project, hash) {
+  /** Turns a photo clockwise by 90, 180 or 270 degrees. The original stays as it is. */
+  rotate(project, hash, degrees) {
+    return this.#oneAtATime(() => this.#rotate(project, hash, degrees));
+  }
+
+  /** Skips a photo that was turned during its upload; it stays waiting. */
+  markPublished(project, { hash, rotate }) {
     return this.#oneAtATime(async () => {
       const approved = await this.#read(project, this.#recordsFile(project));
-      approved.find((photo) => photo.hash === hash).status = "published";
+      const photo = approved.find((candidate) => candidate.hash === hash && candidate.rotate === rotate);
+      if (photo) photo.status = "published";
       await this.#write(this.#recordsFile(project), approved);
     });
   }
@@ -52,6 +63,10 @@ export class Store {
 
   pictureFolder(project) {
     return path.join(this.#config.work, project);
+  }
+
+  pictureFile(project, photo, width) {
+    return path.join(this.pictureFolder(project), pictureName(photo, width));
   }
 
   async #open(project) {
@@ -77,7 +92,7 @@ export class Store {
           problems.push({ file, reason: "This is an exact copy of another photo in the folder." });
           continue;
         }
-        const facts = await makeSizes(bytes, hash, this.pictureFolder(project), this.#config.widths);
+        const facts = await makeSizes(bytes, { hash, rotate: known.get(hash)?.rotate }, this.pictureFolder(project), this.#config.widths);
         present.add(hash);
         if (known.has(hash)) continue;
         const photo = {
@@ -117,23 +132,23 @@ export class Store {
 
     const next = { ...photo };
     for (const key of EDITABLE) if (key in fields) next[key] = fields[key];
-    if (photo.status === "published" && next.name !== photo.name) {
+    if (PUBLIC.includes(photo.status) && next.name !== photo.name) {
       throw new UserError("The name of a public photo can't change, because pages use it.");
     }
     this.#check(next, all, action);
 
     const isApproved = approved.includes(photo);
     if (action === "approve") {
-      if (photo.status !== "published") next.status = "approved";
+      if (!PUBLIC.includes(photo.status)) next.status = "approved";
       delete next.note; // Notes are for the author and stay private.
     } else if (action === "leave-out" || action === "back-to-draft") {
-      if (photo.status === "published") throw new UserError("This photo is already public.");
+      if (PUBLIC.includes(photo.status)) throw new UserError("This photo is already public.");
       next.status = action === "leave-out" ? "left-out" : "draft";
     } else if (action !== "save") {
       throw new UserError(`Unknown action: ${action}`);
     }
 
-    const toRecords = next.status === "approved" || next.status === "published";
+    const toRecords = IN_RECORDS.includes(next.status);
     const replace = (list) => list.map((candidate) => (candidate === photo ? next : candidate));
     const without = (list) => list.filter((candidate) => candidate !== photo);
     const nextDrafts = toRecords ? without(drafts) : isApproved ? [...drafts, next] : replace(drafts);
@@ -150,8 +165,41 @@ export class Store {
     return next;
   }
 
+  async #rotate(project, hash, degrees) {
+    if (![90, 180, 270].includes(degrees)) throw new UserError("A photo turns by 90, 180 or 270 degrees.");
+    await this.#assertProject(project);
+    for (const file of [this.#draftsFile(project), this.#recordsFile(project)]) {
+      const photos = await this.#read(project, file);
+      const photo = photos.find((candidate) => candidate.hash === hash);
+      if (!photo) continue;
+
+      const rotate = ((photo.rotate ?? 0) + degrees) % 360;
+      const bytes = await this.#original(project, hash);
+      const { taken, ...facts } = await makeSizes(bytes, { hash, rotate }, this.pictureFolder(project), this.#config.widths);
+      Object.assign(photo, facts, { rotate });
+      if (!rotate) delete photo.rotate;
+      if (photo.status === "published") photo.status = "changed";
+      const round = (n) => Math.round(n * 100) / 100;
+      for (let turn = 0; turn < degrees; turn += 90) photo.focus = [round(1 - photo.focus[1]), photo.focus[0]];
+      await this.#write(file, photos);
+      return photo;
+    }
+    throw new UserError("This photo no longer exists. Reload the page.");
+  }
+
+  async #original(project, hash) {
+    const folder = path.join(this.#config.originals, project);
+    for (const entry of await readdir(folder, { withFileTypes: true })) {
+      if (!entry.isFile() || !PICTURES.has(path.extname(entry.name).toLowerCase())) continue;
+      const bytes = await readFile(path.join(folder, entry.name));
+      if (hashOf(bytes) === hash) return bytes;
+    }
+    throw new UserError("The original is no longer in the folder, so the photo can't be turned.");
+  }
+
   #check(photo, all, action) {
-    for (const key of ["name", "alt", "caption"]) {
+    if (photo.note === "") delete photo.note;
+    for (const key of ["name", "alt", "caption", ...("note" in photo ? ["note"] : [])]) {
       if (typeof photo[key] !== "string") throw new UserError(`The ${key} must be text.`);
       photo[key] = photo[key].trim();
     }
@@ -166,7 +214,7 @@ export class Store {
     if (!Array.isArray(photo.focus) || photo.focus.length !== 2 || !photo.focus.every(inside)) {
       throw new UserError("The focus point must be inside the photo.");
     }
-    const mustBeComplete = action === "approve" || ["approved", "published"].includes(photo.status);
+    const mustBeComplete = action === "approve" || IN_RECORDS.includes(photo.status);
     if (mustBeComplete && action !== "leave-out" && action !== "back-to-draft") {
       if (!photo.alt) throw new UserError("Describe the photo first, for people who can't see it.");
       if (!photo.role) throw new UserError("Choose what the photo shows first.");
@@ -199,11 +247,35 @@ export class Store {
     await rename(`${file}.part`, file);
   }
 
-  // Changes run one after the other, so two clicks can't overwrite each other's file.
+  // Changes run one after the other, also between the page and the command line, so none is overwritten.
   #oneAtATime(task) {
-    const result = this.#queue.then(task);
+    const result = this.#queue.then(() => withLock(path.join(this.#config.work, ".lock"), task));
     this.#queue = result.catch(() => {});
     return result;
+  }
+}
+
+/** Holds a folder as a lock while `task` runs. A lock whose holder stopped is taken over after 30 seconds. */
+async function withLock(folder, task) {
+  await mkdir(path.dirname(folder), { recursive: true });
+  for (;;) {
+    try {
+      await mkdir(folder);
+      break;
+    } catch (error) {
+      // Windows reports EPERM while another process is just removing the folder.
+      if (error.code !== "EEXIST" && error.code !== "EPERM") throw error;
+      const age = await stat(folder).then(({ mtimeMs }) => Date.now() - mtimeMs, () => 0);
+      if (age > 30_000) await rm(folder, { recursive: true, force: true });
+      else await new Promise((resume) => setTimeout(resume, 50));
+    }
+  }
+  const stillHere = setInterval(() => utimes(folder, new Date(), new Date()).catch(() => {}), 5_000);
+  try {
+    return await task();
+  } finally {
+    clearInterval(stillHere);
+    await rm(folder, { recursive: true, force: true });
   }
 }
 
