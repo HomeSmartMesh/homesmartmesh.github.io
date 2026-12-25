@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
@@ -17,6 +18,7 @@ const pageFiles = {
 
 export function createPhotoServer(config) {
   const store = new Store(config);
+  const run = randomUUID(); // Tells an open page that the server was restarted since.
 
   async function answer(request) {
     // Only this computer's own page may talk to the server, not a website open in another tab.
@@ -37,6 +39,7 @@ export function createPhotoServer(config) {
     }
 
     const json = (value) => [200, "application/json", JSON.stringify(value)];
+    if (request.method === "GET" && pathname === "/api/run") return json({ run });
     if (request.method === "GET" && pathname === "/api/projects") {
       return json({ projects: await store.projects(), roles: config.roles, canUpload: Boolean(config.storage) });
     }

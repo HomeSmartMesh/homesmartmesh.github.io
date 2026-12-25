@@ -19,6 +19,9 @@ async function call(path, body) {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
+  }).catch(() => {
+    showConnection("stopped");
+    throw new Error("Not done, because the photo tool is not running.");
   });
   const result = await response.json().catch(() => ({ error: `The server answered ${response.status}.` }));
   if (!response.ok) throw new Error(result.error);
@@ -33,6 +36,26 @@ const picture = (photo, wanted) => {
 function say(text) {
   $("message").textContent = text;
   $("message").hidden = !text;
+}
+
+const connectionTexts = {
+  stopped: "The photo tool is not running, so pictures and changes don't work. Start it again with npm start.",
+  restarted: "The photo tool was restarted. Reload this page to continue.",
+};
+
+function showConnection(problem) {
+  $("connection").hidden = !problem;
+  $("connection-text").textContent = connectionTexts[problem] ?? "";
+  $("reload").hidden = problem !== "restarted";
+}
+
+/** Notices when the server behind this page was stopped or restarted. */
+async function checkConnection() {
+  if (document.hidden) return;
+  const answer = await call("api/run").catch(() => null);
+  if (!answer) return; // The failed call already shows it.
+  state.run ??= answer.run;
+  showConnection(answer.run === state.run ? null : "restarted");
 }
 
 async function start() {
@@ -145,16 +168,17 @@ const typed = () => ({
   focus: state.focus,
 });
 
-const isChanged = () => {
-  const fields = typed();
-  return Object.keys(fields).some((key) => JSON.stringify(fields[key]) !== JSON.stringify(state.current[key]));
-};
+/** Only what was changed here, so that a page left open doesn't undo a change made from the command line. */
+const changedFields = () =>
+  Object.fromEntries(Object.entries(typed()).filter(([key, value]) => JSON.stringify(value) !== JSON.stringify(state.current[key])));
+
+const isChanged = () => Object.keys(changedFields()).length > 0;
 
 /** Sends a change. Returns false, with the reason on the page, when it was not accepted. */
 async function send(action) {
   const { project, current } = state;
   try {
-    const saved = await call(`api/projects/${project}/photos/${current.hash}`, { action, fields: typed() });
+    const saved = await call(`api/projects/${project}/photos/${current.hash}`, { action, fields: changedFields() });
     if (!("note" in saved)) delete current.note;
     Object.assign(current, saved);
     return true;
@@ -250,5 +274,15 @@ $("upload").onclick = async () => {
     $("upload").disabled = false;
   }
 };
+
+$("reload").onclick = async () => {
+  if (state.current && isChanged() && !(await send("save"))) return;
+  location.reload();
+};
+
+$("large").onerror = checkConnection;
+document.addEventListener("visibilitychange", checkConnection);
+setInterval(checkConnection, 3000);
+checkConnection();
 
 start().catch((error) => say(error.message));

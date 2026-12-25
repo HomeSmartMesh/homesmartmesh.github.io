@@ -123,6 +123,9 @@ test("the server answers only its own page", async () => {
   const post = (origin) => fetch(`${base}/api/projects/whale/publish`, { method: "POST", headers: { origin } });
   try {
     assert.equal((await fetch(base)).status, 200);
+    const run = async () => (await (await fetch(`${base}/api/run`)).json()).run;
+    assert.ok(await run());
+    assert.equal(await run(), await run(), "it changes only with a restart");
     assert.equal((await fetch(`${base}/pictures/whale/..%2f..%2frecords`)).status, 404);
     assert.equal((await post("https://evil.example")).status, 403);
     assert.equal((await post(base)).status, 400);

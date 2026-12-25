@@ -17,6 +17,8 @@ Needs Node.js 22 or newer.
 2. In that folder, make one folder per project, such as `nfc-whale`, and drop photos in it.
 3. Run `npm install` once, then `npm start`, and open <http://localhost:4010>.
 
+Keep the terminal open while you use the page. If the tool stops or is restarted, the page says so.
+
 New photos appear when you reload the page. JPG, PNG, WebP, AVIF and TIFF work. HEIC photos from an
 iPhone can't be read yet and are listed at the bottom of the page.
 
