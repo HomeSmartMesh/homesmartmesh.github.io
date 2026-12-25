@@ -1,0 +1,85 @@
+- id: nfc-whale/parts
+  hash: f52956c27d9f5f48
+  status: published
+  alt: A small purple ESP32-C3 board with a 0.42-inch OLED display next to a square red PN532 NFC reader (V3), with a pin header and jumper cables around them
+  caption: "The first parts on the desk: an ESP32-C3 board with a 0.42-inch OLED display and a PN532 NFC reader (V3)"
+  role: parts
+  focus:
+    - 0.51
+    - 0.16
+  width: 1600
+  height: 901
+  widths:
+    - 480
+    - 1280
+    - 1600
+  color: "#989898"
+  preview: data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAkAA4BaJZgCdH8AGM3p9wAA+5mrfR3Ee1933iRLVVqNXuASZ6Diq1vRzOIP6NbVPowi5D4l1QljoEm9JP8X24AAAA==
+- id: nfc-whale/owl-on-the-whale
+  hash: d402e2afead8caf7
+  status: published
+  alt: A printed blue owl standing on the flat back of a blue whale with a white belly
+  caption: Put the owl on the whale and its song starts
+  role: hero
+  focus:
+    - 0.58
+    - 0.52
+  width: 1600
+  height: 901
+  widths:
+    - 480
+    - 1280
+    - 1600
+  color: "#786848"
+  preview: data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAkAA4BaJagCdDBAAU1VWRkAAP5xmbG2Low1cLuaEf/KbTdc9AwILP7ADF9R+0G1+3Nfxt/dMGfr+Z5bKoAA
+- id: nfc-whale/manta-figurines-and-phone
+  hash: 6fc36be412112bc2
+  status: published
+  alt: A blue printed manta ray with a red light, connected by cable to a phone, with an owl figurine, a frog figurine and a key fob behind it
+  caption: The first version was a manta ray, still tied to the phone by a cable
+  role: process
+  focus:
+    - 0.55
+    - 0.38
+  width: 1280
+  height: 720
+  widths:
+    - 480
+    - 1280
+  color: "#684828"
+  preview: data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAkAA4BaJaACdDBNgU1W0V54AP7ZXfK8MI0DX5VaE0BvEKI1R+uunEBna/M/5sbp6wHoI3JE/zn1WoGayfAA
+- id: nfc-whale/whale-open
+  hash: 7e19436d306e2dbc
+  status: published
+  alt: "The open whale: a white belly packed with a red PN532 NFC reader, an ESP32-C3 SuperMini, a 2000 mAh battery and wires, the blue top beside it and two screwdrivers on a wooden table"
+  caption: A 2000 mAh battery, charger, ESP32-C3 SuperMini and PN532 reader all fit in the belly
+  role: detail
+  focus:
+    - 0.43
+    - 0.5
+  width: 1600
+  height: 901
+  widths:
+    - 480
+    - 1280
+    - 1600
+  color: "#986838"
+  preview: data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoQAAkAA4BaJbACdACqENYaNoAA+OTryM3qzCgeHP3hxeudXHjK4xf8wrgPujQ/Yq/YPpI/ThcxOVL1cOQm9YHnTIn3X4JrsUjLwrGNOmVwAA==
+- id: nfc-whale/measuring-for-the-case
+  hash: 8269e8f4d50658ba
+  status: published
+  alt: A red NFC reader wired to a small ESP32 board with a display, lying next to a steel ruler
+  caption: Measuring the ESP32-C3 and the PN532 reader to find out how small the case can be
+  role: process
+  focus:
+    - 0.5
+    - 0.42
+  width: 1600
+  height: 901
+  widths:
+    - 480
+    - 1280
+    - 1600
+  color: "#888888"
+  preview: data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAkAA4BaJYgCdAEewBzDhwAA9rCkBEYIZqgnm8vfvQlWnL+H7StDiNO/PP8M92krjPppCAAAAA==
+  rotate: 90

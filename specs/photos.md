@@ -16,12 +16,16 @@ pick -> save original -> clean and resize -> describe -> confirm -> upload -> sh
 id: nfc-whale/owl-on-the-whale
 alt: A printed blue owl standing on the back of a blue whale
 caption: The first figurine that got its own song
-role: hero              # hero | detail | process | result | diagram | screenshot
+role: hero              # hero | result | detail | process | parts | diagram | screenshot
 focus: [0.52, 0.40]     # what must stay visible when cropped
 taken: 2026-12
+rotate: 90              # optional: 90 | 180 | 270, clockwise
+status: published       # draft | left-out | approved | changed | published
 ```
 
-Width, height, main colour and a tiny preview are generated, never typed.
+Width, height, main colour and a tiny preview are generated, never typed. `rotate` is the author's own turn,
+on top of the direction the camera stored. `changed` means a public photo was turned and the new version is
+not uploaded yet.
 
 ## Requirements
 
@@ -40,7 +44,8 @@ Width, height, main colour and a tiny preview are generated, never typed.
 - **PHO-09** Animated GIFs and short silent clips follow the photo flow. Longer videos are uploaded to
   YouTube by hand and stored as link, caption and cover. The player loads only on click.
 - **PHO-10** Pages use photo ids only. Where files are stored is one setting, so storage can move without
-  touching any page.
+  touching any page. The file name comes from one shared function, `pictureName` in
+  `tools/photos/page/picture-name.js`, because a turned photo has its own files.
 - **PHO-11** Published files are named by their content, so they can be cached forever and never go stale.
 - **PHO-12** Originals stay outside the public repository, in a private Google Drive folder per project.
 - **PHO-13** Each photo is made in three widths: 480, 1280 and 2560 pixels. A smaller original is never
@@ -66,7 +71,7 @@ the author's OK they are uploaded.
 Proposal: B. The bucket is private and named `projects-media`. A Worker serves its files at
 `https://cdn.projects-media.workers.dev/public/...`, deployed from
 [projects-media-worker](https://github.com/VectorMind/projects-media-worker).
-PHO-10 and PHO-14 keep a later move simple. The import page is not finished yet.
+PHO-10 and PHO-14 keep a later move simple. The [photo tool](../tools/photos/README.md) does the import, review and upload.
 
 For scale, the old site holds 523 raster pictures (JPG, PNG, WebP) of about 245 MB, plus 36 GIFs
 of about 39 MB.
