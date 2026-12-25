@@ -75,6 +75,16 @@ A page builds a picture's address as `<publicUrl>/public/<project>/<picture name
 `page/picture-name.js` for it.
 `page/focus.js` turns the focus point into a CSS `object-position`.
 
+## Blurring a number plate or a face
+
+```text
+node blur.mjs <photo> <new photo> --area left,top,width,height
+```
+
+This writes a copy with the area made unreadable, for good. The area is in pixels of the upright photo, and
+`--area` can be given several times. The photo itself is not changed. Put only the blurred copy in the project
+folder, and look at it before you approve it.
+
 ## Uploading
 
 Copy `.env.example` to `.env` and fill in an R2 key with *Object Read & Write* on the `projects-media`
