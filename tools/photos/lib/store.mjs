@@ -59,7 +59,8 @@ export class Store {
         const { size } = await stat(path.join(folder, entry.name));
         if (size === bytes.length && hashOf(await readFile(path.join(folder, entry.name))) === hash) return { hash, isNew: false };
       }
-      const { name: stem, ext } = path.parse(name);
+      // Read the same way on every system: Windows would take "b:" in a name for a drive.
+      const { name: stem, ext } = path.posix.parse(name);
       const safe = stem.replace(/[^\p{L}\p{N} _-]+/gu, "-").replace(/^[ -]+|[ -]+$/g, "").slice(0, 100) || "photo";
       const taken = new Set(entries.map((entry) => entry.name.toLowerCase()));
       let file = safe + ext;

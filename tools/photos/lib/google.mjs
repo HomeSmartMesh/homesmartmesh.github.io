@@ -215,7 +215,7 @@ export class GooglePhotos {
     if (!response.ok) throw new UserError(`Google didn't send it (error ${response.status}).`);
     const extension = EXTENSIONS[response.headers.get("content-type")?.split(";")[0]];
     if (!extension) throw new UserError("This kind of picture can't be used.");
-    return { name: path.parse(filename ?? "photo").name + extension, bytes: Buffer.from(await response.arrayBuffer()) };
+    return { name: path.posix.parse(filename ?? "photo").name + extension, bytes: Buffer.from(await response.arrayBuffer()) };
   }
 
   /** Google asks to tidy up. It also happens by itself later, so a failure doesn't matter. */
