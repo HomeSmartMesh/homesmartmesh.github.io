@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo workbench</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Photo workbench</h1>
+  <label class="project">Project <select id="project"></select></label>
+  <p id="progress" role="status"></p>
+  <button id="upload" class="quiet" type="button" hidden>Upload approved photos</button>
+</header>
+<p id="message" class="message" role="alert" hidden></p>
+<main id="main" hidden>
+  <nav id="strip" class="strip" aria-label="Photos"></nav>
+  <section class="photo" aria-label="Photo">
+    <div class="stage"><div id="frame" class="frame">
+      <img id="large" alt="">
+      <button id="focus" class="focus" type="button" aria-label="Focus point. Move it with the arrow keys."></button>
+    </div></div>
+    <p class="hint">Click the most important spot. Every crop keeps it in view.</p>
+    <div class="crops">
+      <figure class="wide"><img data-crop="2.4" alt=""><figcaption>Cover</figcaption></figure>
+      <figure class="card"><img data-crop="1.3333" alt=""><figcaption>Card</figcaption></figure>
+      <figure class="square"><img data-crop="1" alt=""><figcaption>Square</figcaption></figure>
+    </div>
+  </section>
+  <form id="form" class="facts" novalidate>
+    <p id="status" class="status"></p>
+    <p id="note" class="note" hidden></p>
+    <label for="caption">Caption</label>
+    <textarea id="caption" name="caption" rows="2"></textarea>
+    <label for="alt">Description <span>for people who can't see the photo</span></label>
+    <textarea id="alt" name="alt" rows="3"></textarea>
+    <fieldset><legend>What it shows</legend><div id="roles" class="roles"></div></fieldset>
+    <label for="name">Name <span>used by pages to find the photo</span></label>
+    <input id="name" name="name" autocomplete="off" spellcheck="false">
+    <p id="sizes" class="sizes"></p>
+    <div id="check" class="check">
+      <strong>Before you approve, look for</strong>
+      <span>faces, addresses, network names, screens and documents.</span>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+    <div class="actions">
+      <button id="approve" class="main" type="submit">Approve</button>
+      <button id="other" class="quiet" type="button"></button>
+    </div>
+  </form>
+</main>
+<ul id="problems" class="problems" hidden></ul>
+<script type="module" src="app.js"></script>
+</body>
+</html>
