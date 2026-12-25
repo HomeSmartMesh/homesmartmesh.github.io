@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>One at a time</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;color:#fff;font:17px/1.45 Figtree,sans-serif;background:var(--c,#1f6fd0);transition:background .6s;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+header{display:flex;gap:6px;padding:12px 24px;align-items:center}header b{margin-right:auto}button{font:inherit;color:inherit;cursor:pointer}
+.d{border:0;background:none;padding:10px 13px;border-radius:99px}.d[aria-pressed=true]{background:#fff;color:#111}
+#s{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+article{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:minmax(0,1fr)}
+.w{padding:20px 24px;display:flex;flex-direction:column;justify-content:center;gap:18px;align-items:start}h2{font:600 clamp(26px,3.7vw,56px)/1.08 Unbounded,sans-serif;margin:0;letter-spacing:-.03em}p{margin:0;font-size:20px;max-width:26em}
+.o{background:#fff;color:#111;border:0;padding:13px 22px;border-radius:99px;font-weight:600}
+article img{width:100%;height:100%;object-fit:cover;display:block;border-radius:28px 0 0 28px}
+nav{display:flex;gap:8px;padding:14px 24px;overflow-x:auto;scrollbar-width:none}nav button{flex:none;width:96px;height:62px;padding:0;border:3px solid transparent;border-radius:10px;overflow:hidden;background:none;opacity:.7}nav img{width:100%;height:100%;object-fit:cover;display:block}nav [aria-current=true]{border-color:#fff;opacity:1}
+:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+@media(max-width:700px){article{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.1fr) minmax(0,1fr)}article img{grid-row:1;border-radius:0}.w{justify-content:start;padding:18px;gap:11px}p{font-size:17px}header{padding:8px 12px;overflow-x:auto;scrollbar-width:none}header b{display:none}.d{flex:none}nav{padding:10px 14px}nav button{width:66px;height:46px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><header><b>Home Smart Mesh</b></header><main id="s" tabindex="0" aria-label="Projects"></main><nav aria-label="All projects"></nav>
+<script src="data.js"></script><script>{
+let list=[],cur=0,dom='All';const how=()=>calm()?'auto':'smooth',S=$('#s'),N=$('nav');
+const to=i=>S.scrollTo({left:i*S.clientWidth,behavior:how()});
+const mark=i=>{cur=i;document.body.style.setProperty('--c',list[i].color);const bs=$$('nav button');bs.forEach((b,j)=>b.setAttribute('aria-current',i==j));N.scrollTo({left:bs[i].offsetLeft-N.clientWidth/2+48,behavior:how()})};
+const draw=()=>{$$('.d').forEach(b=>b.remove());$('header').insertAdjacentHTML('beforeend',['All',...uniq(PROJECTS.map(p=>p.domain))].map(d=>`<button class="d" aria-pressed="${d==dom}">${d}</button>`).join(''));$$('.d').forEach(b=>b.onclick=()=>{dom=b.textContent;draw()});
+list=PROJECTS.filter(p=>dom=='All'||p.domain==dom);S.innerHTML=list.map(p=>`<article><div class="w"><h2>${p.title}</h2><p>${p.line}</p><div>${p.status}, ${p.year}. ${[...p.parts,...p.topics].join(', ')}</div><button class="o">Open project</button></div><img src="img/${p.img}" alt=""></article>`).join('');
+N.innerHTML=list.map(p=>`<button aria-label="${p.title}"><img src="img/${p.img}" alt=""></button>`).join('');$$('nav button').forEach((b,i)=>b.onclick=()=>to(i));$$('.o').forEach(b=>b.onclick=()=>go('project-c'));S.scrollLeft=0;mark(0)};
+S.onscroll=()=>{const i=Math.round(S.scrollLeft/S.clientWidth);if(i!=cur&&list[i])mark(i)};S.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();to(Math.max(0,Math.min(list.length-1,cur+d)))}};draw();
+}</script></body></html>

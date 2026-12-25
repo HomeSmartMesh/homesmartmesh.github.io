@@ -1,0 +1,28 @@
+# Decisions
+
+## Settled by the maintainer
+
+| ID | Decision | Date |
+| --- | --- | --- |
+| D-01 | New repository `smart-home-projects`, independent of the old website and its template | 2026-12-24 |
+| D-02 | No Markdown as website content | 2026-12-24 |
+| D-03 | Projects behave like a filterable database with several ways to see them | 2026-12-24 |
+| D-04 | Table of contents only when needed | 2026-12-24 |
+| D-05 | Photo management is a first-class part of the site | 2026-12-24 |
+| D-06 | The site is first deployed under a path on GitHub Pages, so every link and file must work from a sub-path. Name and final address come later | 2026-12-25 |
+| D-07 | The Cloudflare R2 bucket for media is `projects-media` | 2026-12-25 |
+
+## Open
+
+| ID | Question | Proposal |
+| --- | --- | --- |
+| Q-01 | Is the main character "database that feels like a gallery"? | Yes, see [vision](vision.md) |
+| Q-02 | Where do photos live? | Originals in a private Google Drive folder per project. Website sizes in a private Cloudflare R2 bucket, served through a small Worker. See [photos](photos.md) |
+| Q-03 | Is an own domain needed? | Not now, see D-06. Media can use a `workers.dev` address |
+| Q-04 | Which framework? | Plain Astro 7 with own components. It makes static pages and checks data. Only the framework is shared with the old site |
+| Q-05 | Which projects come first? | NFC Whale, Rovi, Retro Light and Home Automation: four very different stories |
+| Q-06 | One language or several? | English first |
+| Q-07 | Which visual direction? | Compare the [UI mocks](../docs/ui-mocks.md), then accept [design](design.md) |
+| Q-08 | Are 3D models part of the database, with their own viewer? | Yes, see [3D viewer](../docs/3d-viewer.md) |
+| Q-09 | Where do videos live? | Longer ones on YouTube, uploaded by hand. Short silent clips follow the photo flow |
+| Q-10 | What is the site called, and at which final address? | Decide after the first deployment. The maintainer considers leaving the "mesh" name behind and going beyond the home network |

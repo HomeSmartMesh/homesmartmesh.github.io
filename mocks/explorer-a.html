@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Photo wall</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font:16px/1.45 'Instrument Sans',sans-serif}
+header{display:flex;gap:24px;align-items:center;padding:14px 20px}header b{font-size:18px;margin-right:auto}
+h1{font-weight:500;font-size:clamp(28px,4.4vw,58px);line-height:1.2;letter-spacing:-.02em;margin:16px 20px 26px;max-width:19em}
+h1 select{font:inherit;letter-spacing:inherit;color:#1f6fd0;border:0;border-bottom:3px solid #1f6fd0;border-radius:0;background:none;appearance:none;padding:0;cursor:pointer;max-width:100%}
+option{font-size:16px;color:#111}
+#wall{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(60px,8.2vw,130px);grid-auto-flow:dense;gap:4px}
+a{position:relative;overflow:hidden;color:#fff;text-decoration:none;background:#ddd;grid-column:span 4;grid-row:span 2}
+a:first-child{grid-column:span 8;grid-row:span 4}
+@media(min-width:701px){a.w6{grid-column:span 6;grid-row:span 3}a.w12{grid-column:span 12;grid-row:span 4}a.tall{grid-row:span 4}}
+a img{width:100%;height:100%;object-fit:cover;transition:transform .5s}a:hover img{transform:scale(1.04)}
+a span{position:absolute;inset:auto 0 0;padding:44px 14px 12px;background:linear-gradient(transparent,#000c);font-weight:700;font-size:18px}
+a small{display:block;font-weight:400;font-size:15px;max-height:0;overflow:hidden;transition:max-height .3s}a:hover small,a:focus small,a:first-child small{max-height:4em}
+footer{padding:28px 20px 48px;color:#555}:focus-visible{outline:3px solid #1f6fd0;outline-offset:2px}
+@media(max-width:700px){#wall{grid-template-columns:repeat(2,1fr);grid-auto-rows:29vw}a,a:nth-child(n){grid-column:span 1;grid-row:span 1}a.l:nth-child(n),a:first-child{grid-column:span 2;grid-row:span 2}a span{font-size:15px;padding:30px 10px 8px}header{gap:14px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><header><b>Home Smart Mesh</b><span>Topics</span><span>About</span><span>Search</span></header>
+<h1>Show me <select id="d" aria-label="Domain"></select> made with <select id="t" aria-label="Topic or part"></select> <select id="s" aria-label="Status"></select></h1>
+<main id="wall"></main><footer id="n" aria-live="polite"></footer>
+<script src="data.js"></script><script>{
+const opt=(all,v)=>`<option value="">${all}</option>`+v.map(x=>`<option>${x}</option>`).join('');
+$('#d').innerHTML=opt('everything',uniq(PROJECTS.map(p=>p.domain)));$('#t').innerHTML=opt('anything',uniq(PROJECTS.flatMap(p=>[...p.parts,...p.topics])).sort());$('#s').innerHTML=opt('in any state',uniq(PROJECTS.map(p=>p.status)));
+const ctx=document.createElement('canvas').getContext('2d');
+const fit=e=>{const s=getComputedStyle(e);ctx.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;e.style.width=ctx.measureText(e.selectedOptions[0].text).width+6+'px'};
+const draw=()=>{const [d,t,s]=['#d','#t','#s'].map(x=>$(x).value);const r=PROJECTS.filter(p=>(!d||p.domain==d)&&(!s||p.status==s)&&(!t||[...p.parts,...p.topics].includes(t)));
+const fill=(i,n)=>n==1?'w12':n==2?(i?'tall':''):i>2&&n-i<=(n-3)%3?((n-3)%3==1?'w12':'w6'):'';
+$('#wall').innerHTML=r.map((p,i)=>`<a href="#" class="${p.lead?'l':''} ${fill(i,r.length)}"><img src="img/${p.img}" alt=""><span>${p.title}<small>${p.line}</small></span></a>`).join('');
+$('#n').textContent=r.length?`${r.length} of ${PROJECTS.length} projects`:'Nothing matches. Set one of the blue words back to its first choice.';$$('select').forEach(fit);$$('#wall a').forEach(a=>a.onclick=e=>{e.preventDefault();go('project-a')})};
+$$('select').forEach(e=>e.onchange=draw);draw();document.fonts.ready.then(()=>$$('select').forEach(fit));addEventListener('resize',()=>$$('select').forEach(fit));
+}</script></body></html>

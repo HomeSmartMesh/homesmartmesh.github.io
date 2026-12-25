@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Wall and lightbox</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font:16px/1.45 'Instrument Sans',sans-serif}button{font:inherit;color:inherit;cursor:pointer}
+header{padding:16px 20px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline}h1{font-weight:500;font-size:clamp(28px,3.6vw,46px);letter-spacing:-.02em;margin:0 auto 0 0;line-height:1.1}
+header button{border:0;background:none;padding:10px 0;color:#555;border-bottom:3px solid transparent}header [aria-pressed=true]{color:#111;border-color:#1f6fd0;font-weight:500}
+#w{display:flex;flex-wrap:wrap;gap:4px;padding:4px}#w button{position:relative;border:0;padding:0;height:clamp(150px,21vw,290px);background:#ddd;overflow:hidden}#w::after{content:'';flex-grow:1000}
+#w img{width:100%;height:100%;object-fit:cover;display:block}#w span{position:absolute;inset:auto 0 0;padding:30px 12px 9px;background:linear-gradient(transparent,#000c);color:#fff;text-align:left;opacity:0;transition:opacity .2s}#w button:hover span,#w button:focus-visible span{opacity:1}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#0b0b0b;color:#fff}dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}dialog img{width:100%;height:100%;object-fit:contain;display:block}dialog img.z{object-fit:cover}
+.f{display:flex;gap:10px;align-items:center;padding:12px 18px}.f p{margin:0 auto 0 0}.f small{display:block;color:#bbb;font-size:15px}.f button{border:1px solid #666;background:none;border-radius:99px;min-width:46px;height:46px;padding:0 15px}
+:focus-visible{outline:3px solid #4d9bff;outline-offset:-3px}@media(max-width:700px){#w button{height:33vw}#w span{display:none}h1{width:100%}.f{flex-wrap:wrap}.f p{width:100%}}
+</style></head><body><header><h1>All photos</h1><div id="r" style="display:flex;gap:18px;flex-wrap:wrap"></div></header><main id="w"></main>
+<dialog><img alt=""><div class="f"><p></p><button data-d="-1" aria-label="Previous">←</button><button data-d="1" aria-label="Next">→</button><button id="z">Zoom</button><button id="x">Close</button></div></dialog>
+<script src="data.js"></script><script>{
+let role='All',list=[],cur=0,x0=0;const D=$('dialog'),I=$('dialog img');
+const show=i=>{cur=(i+list.length)%list.length;const p=list[cur];I.className='';I.src=p.src;I.alt=p.cap;$('.f p').innerHTML=`${p.cap}<small>${byId(p.project).title}, ${cur+1} of ${list.length}</small>`;if(!D.open)D.showModal()};
+const draw=()=>{$('#r').innerHTML=['All',...uniq(PHOTOS.map(p=>p.role))].map(r=>`<button aria-pressed="${r==role}">${r}</button>`).join('');$$('#r button').forEach(b=>b.onclick=()=>{role=b.textContent;draw()});list=PHOTOS.filter(p=>role=='All'||p.role==role);
+$('#w').innerHTML=list.map(p=>`<button style="flex:${(p.w/p.h).toFixed(2)} 1 ${Math.round(p.w/p.h*(innerWidth<700?100:230))}px"><img src="${p.src}" alt="${p.cap}"><span>${p.cap}</span></button>`).join('');$$('#w button').forEach((b,i)=>b.onclick=()=>show(i))};
+$$('[data-d]').forEach(b=>b.onclick=()=>show(cur+ +b.dataset.d));$('#x').onclick=()=>D.close();$('#z').onclick=()=>I.classList.toggle('z');D.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)show(cur+d)};
+I.onpointerdown=e=>{x0=e.clientX;e.preventDefault()};I.onpointerup=e=>{const d=e.clientX-x0;if(Math.abs(d)>50)show(cur-Math.sign(d))};I.style.touchAction='pan-y';draw();
+}</script></body></html>

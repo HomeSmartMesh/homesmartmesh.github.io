@@ -1,0 +1,32 @@
+# Project pages
+
+Status: Draft
+
+A page is a story composed from building blocks, not a rendered document.
+
+## Three levels
+
+| Level | Page | Made from |
+| --- | --- | --- |
+| Lead | Own composition and one signature moment | Data, blocks and custom code |
+| Standard | A chosen sequence of blocks | Data and blocks |
+| Small | Generated automatically | Data and photos only |
+
+A signature moment is one thing only this project has: placing a figurine on the whale to hear
+its song, dimming the Retro Light bulbs, turning the robot in 3D.
+
+## Building blocks
+
+Hero, facts strip, photo story, gallery, before and after, how it works, build steps, parts list,
+3D model, video, code, problem and fix, numbers, related projects.
+
+## Requirements
+
+- **PAG-01** The first screen has the cover, the one-line description, the status and the main links.
+- **PAG-02** The page works at two depths: skimming photos and captions tells the story, and technical
+  detail is there for those who open it.
+- **PAG-03** Text is written in page components or short data fields, never in Markdown files.
+- **PAG-04** Blocks are shared. A custom block used by a second project becomes a shared one.
+- **PAG-05** Diagrams are drawn for the site, follow its colours and stay readable on a phone.
+- **PAG-06** A signature moment never blocks reading. It loads on demand and has a still fallback.
+- **PAG-07** Each page has its own title, description and share image, made from its data.

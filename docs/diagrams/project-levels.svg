@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" role="img" aria-label="Every project enters as data, its level decides how much page it gets" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a4a47"/></marker></defs>
+<rect width="1000" height="430" fill="#fff"/>
+<path d="M230 215H260V215H290" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M490 190H525V75H560" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M490 215H525V215H560" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M490 240H525V355H560" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M740 75H760V75H780" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M740 215H760V215H780" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M740 355H760V355H780" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M390 265V295H390V325" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="30" y="165" width="200" height="100" rx="6" fill="#eeeeec" stroke="#666662" stroke-width="1.5"/>
+<text x="130" y="200" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Project idea</text>
+<text x="130" y="221" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">old site, repositories,</text>
+<text x="130" y="240" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">new builds</text>
+<rect x="290" y="165" width="200" height="100" rx="6" fill="#fbf0d5" stroke="#94690f" stroke-width="1.5"/>
+<text x="390" y="200" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Ready to show?</text>
+<text x="390" y="221" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">really built, one line,</text>
+<text x="390" y="240" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">one good photo</text>
+<rect x="560" y="30" width="180" height="90" rx="6" fill="#e3edfb" stroke="#1f5fae" stroke-width="1.5"/>
+<text x="650" y="70" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Lead</text>
+<text x="650" y="91" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">about 4 projects</text>
+<rect x="560" y="170" width="180" height="90" rx="6" fill="#e3edfb" stroke="#1f5fae" stroke-width="1.5"/>
+<text x="650" y="210" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Standard</text>
+<text x="650" y="231" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">most projects</text>
+<rect x="560" y="310" width="180" height="90" rx="6" fill="#e3edfb" stroke="#1f5fae" stroke-width="1.5"/>
+<text x="650" y="350" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Small</text>
+<text x="650" y="371" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">one idea, one print</text>
+<rect x="780" y="30" width="195" height="90" rx="6" fill="#e2f1e4" stroke="#2e7440" stroke-width="1.5"/>
+<text x="877.5" y="60" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Own designed page</text>
+<text x="877.5" y="81" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">8 to 15 photos,</text>
+<text x="877.5" y="100" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">something to try</text>
+<rect x="780" y="170" width="195" height="90" rx="6" fill="#e2f1e4" stroke="#2e7440" stroke-width="1.5"/>
+<text x="877.5" y="200" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Page from data</text>
+<text x="877.5" y="221" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">3 to 6 photos,</text>
+<text x="877.5" y="240" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">facts and parts</text>
+<rect x="780" y="310" width="195" height="90" rx="6" fill="#e2f1e4" stroke="#2e7440" stroke-width="1.5"/>
+<text x="877.5" y="350" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Card that opens</text>
+<text x="877.5" y="371" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">1 or 2 photos</text>
+<text x="525" y="206" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">yes</text>
+<rect x="290" y="325" width="200" height="60" rx="6" fill="#eeeeec" stroke="#666662" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="390" y="360" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Stays a draft</text>
+<text x="426" y="300" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">not yet</text>
+</svg>

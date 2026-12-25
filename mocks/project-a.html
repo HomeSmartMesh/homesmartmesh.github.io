@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Photo story</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font:18px/1.55 'Instrument Sans',sans-serif}img{display:block;width:100%;object-fit:cover}
+.hero{position:relative;height:min(100vh,860px);color:#fff}.hero img{height:100%}.hero div{position:absolute;inset:auto 0 0;padding:140px clamp(18px,5vw,72px) 36px;background:linear-gradient(transparent,#000c)}
+h1{font-weight:500;font-size:clamp(40px,7vw,92px);line-height:1;letter-spacing:-.03em;margin:0 0 12px}.hero p{margin:0;font-size:clamp(18px,2vw,25px);max-width:30em}
+.top{position:absolute;top:14px;left:18px;z-index:2}button{font:inherit;cursor:pointer}.top button{border:0;border-radius:99px;padding:10px 18px;background:#fff;color:#111}
+.facts{display:flex;flex-wrap:wrap;gap:8px 40px;padding:22px clamp(18px,5vw,72px);background:#1f6fd0;color:#fff}.facts b{font-weight:700}
+.s{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);align-items:start}.s>div:first-child{display:grid;gap:4px}.s img{height:min(82vh,700px)}
+.t{position:sticky;top:0;padding:clamp(28px,8vh,90px) clamp(18px,3vw,48px)}h2{font-weight:500;font-size:clamp(28px,3.2vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}.t p{margin:0 0 14px;max-width:30em}
+.f>div:first-child{order:2}.f{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.end{background:#0c2d55;color:#fff;padding:56px clamp(18px,5vw,72px)}.end div{display:flex;flex-wrap:wrap;gap:12px}.end button{border:1px solid #fff8;background:none;color:#fff;padding:13px 20px;border-radius:99px}
+:focus-visible{outline:3px solid #f7b32b;outline-offset:2px}
+@media(max-width:700px){.s,.f{grid-template-columns:minmax(0,1fr)}.f>div:first-child{order:0}.s img{height:auto}.t{position:static;padding:22px 18px 40px}.hero{height:86vh}}
+</style></head><body>
+<div class="hero"><div class="top" style="inset:14px auto auto 18px;padding:0;background:none"><button id="back">All projects</button></div><img src="img/whale-owl.jpg" alt="A printed blue owl on the back of a blue whale"><div><h1>NFC Whale</h1><p>Put the owl on the whale and its song starts. Take another figurine and the song changes.</p></div></div>
+<div class="facts"><span><b>Finished</b> 2026</span><span><b>ESP32</b>, NFC, Bluetooth</span><span><b>110 mm</b> long</span><span><b>No screen</b> and no buttons</span></div>
+<section class="s"><div><img src="img/whale-parts.jpg" alt="Boards and cables on a desk"><img src="img/whale-wiring.jpg" alt="Four wires between two boards"><img src="img/whale-tag.jpg" alt="A tag held on the reader"></div><div class="t"><h2>It began with two boards and four wires</h2><p>Each figurine has a small NFC tag, and the tag only holds an ID. The reader sends that ID to the phone, where an app plays the song.</p><p>A new song needs no change to the whale.</p></div></section>
+<section class="s f"><div><img src="img/whale-manta.jpg" alt="A flat blue manta with a display"><img src="img/whale-phone.jpg" alt="The manta connected to a phone by cable"></div><div class="t"><h2>First it was a manta</h2><p>The cable was the weak point. A toy that moves around the floor should not be tied to a phone.</p></div></section>
+<section class="s"><div><img src="img/whale-box.jpg" alt="Test box, manta and whale top"><img src="img/whale-open.jpg" alt="The open whale with its electronics"><img src="img/whale-belly.jpg" alt="The white belly with three screws"></div><div class="t"><h2>Then everything moved into the belly</h2><p>Battery, charger, switch and Bluetooth went into a plain test box first. When it all fitted, the box became a whale.</p><p>The blue top closes with three screws from below.</p></div></section>
+<div class="end"><h2>Look closer</h2><div><button data-g="gallery-c">All 28 photos</button><button data-g="viewer-b">3D parts</button><button>Firmware on GitHub</button><button>Android app on GitHub</button></div></div>
+<script src="data.js"></script><script>$('#back').onclick=()=>go('explorer-a');$$('[data-g]').forEach(b=>b.onclick=()=>go(b.dataset.g))</script></body></html>

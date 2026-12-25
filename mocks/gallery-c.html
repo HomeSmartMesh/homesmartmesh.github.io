@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Slide show</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--c,#1f6fd0);color:#fff;font:17px/1.4 Figtree,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-columns:minmax(0,1fr);overflow:hidden;transition:background .5s}
+button{font:inherit;color:inherit;cursor:pointer}header{display:flex;gap:6px;padding:10px 20px;overflow-x:auto;scrollbar-width:none}header button{flex:none;border:0;background:none;border-radius:99px;padding:10px 14px}header [aria-pressed=true]{background:#fff;color:#111}
+#s{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:0 9vw;scrollbar-width:none}figure{flex:0 0 82vw;min-width:0;margin:0;scroll-snap-align:center;height:100%}figure img{width:100%;height:100%;object-fit:contain;display:block}
+.b{display:flex;align-items:center;gap:12px;padding:12px 20px}.b h1{font:600 clamp(16px,1.9vw,27px)/1.2 Unbounded,sans-serif;margin:0 auto 0 0;letter-spacing:-.02em}.b h1 small{font:400 16px Figtree,sans-serif;display:block;letter-spacing:0;margin-top:5px}.b button{border:2px solid #fff;background:none;border-radius:99px;width:52px;height:52px;flex:none;font-size:20px}
+nav{display:flex;gap:6px;padding:4px 20px 16px;overflow-x:auto;scrollbar-width:none}nav button{flex:none;border:3px solid transparent;border-radius:9px;overflow:hidden;padding:0;height:62px;background:none;opacity:.65}nav img{height:100%;display:block}nav [aria-current=true]{opacity:1;border-color:#fff}
+:focus-visible{outline:3px solid #fff;outline-offset:-3px}@media(max-width:700px){#s{padding:0}figure{flex-basis:100%}nav button{height:48px}.b button{width:46px;height:46px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><header id="h"></header><main id="s" tabindex="0" aria-label="Photos"></main><div class="b"><h1 aria-live="polite"></h1><button data-d="-1" aria-label="Previous">←</button><button data-d="1" aria-label="Next">→</button></div><nav aria-label="All photos"></nav>
+<script src="data.js"></script><script>{
+let pr='whale',list=[],cur=0;const S=$('#s'),N=$('nav'),how=()=>calm()?'auto':'smooth';
+const to=i=>{const f=$$('figure')[Math.max(0,Math.min(list.length-1,i))];S.scrollTo({left:f.offsetLeft-(S.clientWidth-f.clientWidth)/2,behavior:how()})};
+const mark=i=>{cur=i;$('h1').innerHTML=`${list[i].cap}<small>${byId(pr).title}, ${list[i].role.toLowerCase()}, ${i+1} of ${list.length}</small>`;const b=$$('nav button');b.forEach((x,j)=>x.setAttribute('aria-current',i==j));N.scrollTo({left:b[i].offsetLeft-N.clientWidth/2+40,behavior:how()})};
+const draw=()=>{document.body.style.setProperty('--c',byId(pr).color);$('#h').innerHTML=uniq(PHOTOS.map(p=>p.project)).map(i=>`<button data-p="${i}" aria-pressed="${i==pr}">${byId(i).title}</button>`).join('');$$('#h button').forEach(b=>b.onclick=()=>{pr=b.dataset.p;draw()});list=PHOTOS.filter(p=>p.project==pr);
+S.innerHTML=list.map(p=>`<figure><img src="${p.src}" alt="${p.cap}"></figure>`).join('');N.innerHTML=list.map(p=>`<button aria-label="${p.cap}"><img src="${p.src}" alt=""></button>`).join('');$$('nav button').forEach((b,i)=>b.onclick=()=>to(i));S.scrollLeft=0;mark(0)};
+S.onscroll=()=>{const f=$$('figure');if(!f.length)return;const i=Math.min(list.length-1,Math.round(S.scrollLeft/(f[0].clientWidth+16)));if(i!=cur)mark(i)};$$('[data-d]').forEach(b=>b.onclick=()=>to(cur+ +b.dataset.d));S.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();to(cur+d)}};draw();
+}</script></body></html>

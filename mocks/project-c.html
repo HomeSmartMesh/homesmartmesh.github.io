@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Play with it</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1f6fd0;color:#fff;font:18px/1.5 Figtree,sans-serif}button{font:inherit;color:inherit;cursor:pointer}
+.st{min-height:min(100vh,900px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px;align-items:center;padding:20px clamp(16px,4vw,56px)}
+h1{font:600 clamp(32px,4.4vw,64px)/1.05 Unbounded,sans-serif;letter-spacing:-.03em;margin:18px 0}h1+p{font-size:21px;margin:0 0 24px;max-width:24em}
+.back{border:2px solid #fff;background:none;border-radius:99px;padding:10px 18px}
+.pick{display:flex;gap:12px;flex-wrap:wrap}.pick button{border:3px solid transparent;background:#fff;color:#111;border-radius:20px;padding:8px 16px 8px 8px;display:flex;align-items:center;gap:12px;font-weight:600;touch-action:none}.pick span{width:62px;height:62px;border-radius:14px;background-size:cover;display:block}.pick [aria-pressed=true]{border-color:#ffd23f;background:#ffd23f}
+.stage{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:16/10;background:#164f96}.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}.stage img.on{opacity:1}
+.stage p{position:absolute;left:16px;bottom:16px;margin:0;background:#fff;color:#111;border-radius:99px;padding:9px 18px;font-weight:600}
+#bars{position:absolute;right:18px;bottom:16px;display:flex;gap:5px;align-items:end;height:54px}#bars i{width:9px;height:8px;background:#ffd23f;border-radius:5px;transition:height .15s}
+.c{background:#fff;color:#111;padding:48px clamp(16px,4vw,56px)}h2{font:600 clamp(22px,2.6vw,34px)/1.15 Unbounded,sans-serif;margin:0 0 20px;letter-spacing:-.02em}
+.r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.r img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block}.r b{display:block;margin:12px 0 2px}.r p{margin:0}
+details{border-top:1px solid #ccc;padding:16px 0}summary{cursor:pointer;font-weight:600;font-size:20px}:focus-visible{outline:4px solid #ffd23f;outline-offset:3px}
+@media(max-width:760px){.st{grid-template-columns:minmax(0,1fr);align-content:start}.stage{order:-1}h1{margin:10px 0}.r{grid-template-columns:minmax(0,1fr)}.pick button{flex:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="st"><div><button class="back" id="back">All projects</button><h1>Give the whale a friend</h1><p>Each figurine has its own song. Choose one and put it on the whale.</p><div class="pick" id="pick"></div></div>
+<div class="stage" id="stage"><img id="i-none" class="on" src="img/whale-closed.jpg" alt="The empty whale"><img id="i-owl" src="img/whale-owl.jpg" alt="The owl on the whale"><img id="i-frog" src="img/whale-frog.jpg" alt="The frog on the whale"><p id="say" aria-live="polite">Waiting for a friend</p><div id="bars" aria-hidden="true"></div></div></div>
+<div class="c"><h2>What just happened</h2><div class="r"><div><img src="img/whale-tag.jpg" alt="A tag on the reader"><b>The tag says who it is</b><p>Every figurine hides a sticker that only holds an ID.</p></div><div><img src="img/whale-open.jpg" alt="The electronics in the whale"><b>The whale passes it on</b><p>An ESP32 in the belly sends the ID over Bluetooth.</p></div><div><img src="img/whale-phone.jpg" alt="A phone next to the first version"><b>The phone plays the song</b><p>The songs are stored on the phone, so it works offline.</p></div></div>
+<div style="margin-top:36px"><details><summary>How it was built</summary><p>The first version was a flat manta with a cable. The second got a battery, a charger and Bluetooth, and became a whale.</p></details><details><summary>Parts and code</summary><p>ESP32 board, NFC reader, NTAG215 stickers, battery with charger, printed shell with three screws. Firmware and Android app are on GitHub.</p></details><details><summary>All photos and 3D parts</summary><p><button class="back" style="border-color:#111" data-g="gallery-c">Photos</button> <button class="back" style="border-color:#111" data-g="viewer-a">3D viewer</button></p></details></div></div>
+<script src="data.js"></script><script>{
+const T={owl:['The owl song',[392,330,392,330,440,392,349,330]],frog:['The frog song',[262,294,330,262,330,349,392,392]]};let ac,timer,on=null;
+$('#pick').innerHTML=[['owl','Owl','background-image:url(img/whale-owl.jpg);background-size:420%;background-position:55% 26%'],['frog','Frog','background-image:url(img/whale-frog.jpg);background-size:560%;background-position:38% 46%']].map(([k,n,s])=>`<button data-k="${k}" aria-pressed="false"><span style="${s}"></span>${n}</button>`).join('');
+$('#bars').innerHTML='<i></i>'.repeat(7);
+const beat=v=>$$('#bars i').forEach((b,i)=>b.style.height=(v?10+Math.abs(Math.sin(v/40+i*1.3))*42:8)+'px');
+const stop=()=>{clearInterval(timer);beat(0)};
+const put=k=>{stop();on=on==k?null:k;$$('.stage img').forEach(i=>i.classList.toggle('on',i.id=='i-'+(on||'none')));$$('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==on));$('#say').textContent=on?T[on][0]:'Waiting for a friend';if(!on)return;
+let n=0;const notes=T[on][1];try{ac=ac||new AudioContext;ac.resume()}catch{}const tick=()=>{if(n>=notes.length)return stop();const f=notes[n++];if(!calm())beat(f);if(ac){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.34);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.36)}};tick();timer=setInterval(tick,330)};
+$$('#pick button').forEach(b=>b.onclick=()=>put(b.dataset.k));$('#back').onclick=()=>go('explorer-c');$$('[data-g]').forEach(b=>b.onclick=()=>go(b.dataset.g));
+}</script></body></html>

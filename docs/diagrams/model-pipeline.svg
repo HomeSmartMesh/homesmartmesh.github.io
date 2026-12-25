@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" role="img" aria-label="A 3D model is exported, reduced and shown only when the visitor asks for it" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a4a47"/></marker></defs>
+<rect width="1000" height="400" fill="#fff"/>
+<path d="M230 95H260V95H290" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M490 95H520V95H550" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M750 95H770V95H790" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M880 140V197.5H880V255" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M790 300H770V300H750" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M550 300H520V300H490" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M290 300H260V300H230" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="30" y="50" width="200" height="90" rx="6" fill="#fbe6e1" stroke="#a8412c" stroke-width="1.5"/>
+<text x="130" y="90" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">CAD or Blender</text>
+<text x="130" y="111" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">one object per part</text>
+<rect x="290" y="50" width="200" height="90" rx="6" fill="#e3edfb" stroke="#1f5fae" stroke-width="1.5"/>
+<text x="390" y="90" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Export as GLB</text>
+<text x="390" y="111" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">named parts, real size</text>
+<rect x="550" y="50" width="200" height="90" rx="6" fill="#e3edfb" stroke="#1f5fae" stroke-width="1.5"/>
+<text x="650" y="90" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Reduce</text>
+<text x="650" y="111" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">goal: under 1 MB</text>
+<rect x="790" y="50" width="180" height="90" rx="6" fill="#e3edfb" stroke="#1f5fae" stroke-width="1.5"/>
+<text x="880" y="80" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Model record</text>
+<text x="880" y="101" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">project, poster,</text>
+<text x="880" y="120" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">views, parts</text>
+<rect x="790" y="255" width="180" height="90" rx="6" fill="#e2f1e4" stroke="#2e7440" stroke-width="1.5"/>
+<text x="880" y="295" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Poster picture</text>
+<text x="880" y="316" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">loads with the page</text>
+<rect x="550" y="255" width="200" height="90" rx="6" fill="#fbf0d5" stroke="#94690f" stroke-width="1.5"/>
+<text x="650" y="295" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Visitor taps "3D"</text>
+<text x="650" y="316" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">viewer loads now</text>
+<rect x="290" y="255" width="200" height="90" rx="6" fill="#e2f1e4" stroke="#2e7440" stroke-width="1.5"/>
+<text x="390" y="285" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Viewer</text>
+<text x="390" y="306" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">turn, take apart,</text>
+<text x="390" y="325" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">compare with photo</text>
+<rect x="30" y="255" width="200" height="90" rx="6" fill="#e2f1e4" stroke="#2e7440" stroke-width="1.5"/>
+<text x="130" y="295" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Print files</text>
+<text x="130" y="316" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">link to download</text>
+</svg>

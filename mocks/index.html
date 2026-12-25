@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Smart home projects mocks</title>
+<meta name="claude:search" content="Clickable website design mocks for a showcase of smart home, robotics and electronics projects. Switch between 15 variants of the project explorer, project page, photo gallery and 3D viewer, and preview each at phone or desktop width. A UI mockup board with real project photos.">
+<meta name="viewport" content="width=device-width">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#161616,#f2f2f2);--mut:light-dark(#5a5a5a,#b0b0b0);--line:light-dark(#d9d9d9,#3a3a3a);--on:light-dark(#161616,#f2f2f2);--onink:light-dark(#fff,#161616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 'Libre Franklin',sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}.r{display:flex;gap:4px;align-items:center;padding:6px 16px;overflow-x:auto;scrollbar-width:none}.r button{flex:none;padding:0 13px;min-height:44px;border-radius:6px}
+#c{border-bottom:1px solid var(--line)}#c button[aria-pressed=true]{font-weight:700;box-shadow:inset 0 -3px var(--ink);border-radius:0}#v button{border:1px solid var(--line)}#v button[aria-pressed=true]{background:var(--on);color:var(--onink)}.sp{flex:1}
+#t{margin:0;padding:2px 16px 10px;color:var(--mut);max-width:90em}#t b{color:var(--ink);font-weight:500}
+#f{background:light-dark(#cfcfcf,#000);display:grid;justify-items:center;min-height:0}iframe{border:0;width:100%;height:100%;background:#fff}#f.p{padding:12px}#f.p iframe{width:min(390px,100%);max-height:844px;border-radius:14px}
+:focus-visible{outline:3px solid #2b6bff;outline-offset:-3px}@media(max-width:700px){#w{display:none}.r{padding-inline:8px}#t{padding-inline:12px;font-size:14px}}
+</style></head><body><div><div class="r" id="c"></div><div class="r" id="v"></div><p id="t" aria-live="polite"></p></div><div id="f"><iframe title="Mock"></iframe></div>
+<script>{
+const M={explorer:['Explorer',[['Photo wall','A sentence is the filter, photos do the rest.','first impression','filters show one choice at a time'],['Living database','Gallery, list and timeline share the same counted filters.','finding and comparing','calmer, less striking'],['One at a time','Each project fills the screen in its own colour.','telling few projects well','slow with many projects'],['Connections','Parts and topics link the projects.','discovering what shares what','needs complete data']]],
+project:['Project page',[['Photo story','Full-size photos with the text beside them.','reading like a magazine','facts are spread out'],['Fact sheet','Facts, parts, photos and links in one overview.','makers and quick lookup','less emotional'],['Play with it','The project itself is the first thing you try. It plays sound.','being remembered','custom work for each project'],['Build log','Version by version, with a switch for build details.','showing how it evolved','long page']]],
+gallery:['Photos',[['Wall and lightbox','All photos edge to edge, then full screen.','browsing everything','little context'],['Light table','A library with metadata and a movable focus point.','managing photos yourself','more tool than showcase'],['Slide show','One large photo and a film strip per project.','looking closely','one project at a time'],['Parts to result','Photos sorted by their role in the build.','showing the process','needs a role for each photo']]],
+viewer:['3D viewer',[['Studio','One object on a coloured stage.','showing a finished object','little explanation'],['Take it apart','Pull parts apart, highlight or hide them.','explaining how it fits','needs models with separate parts'],['Model and reality','The model next to the photo of the real thing.','proof that it was built','needs a matching photo']]]};
+const $=s=>document.querySelector(s),L='abcd';let cur='';
+const show=()=>{let [c,l]=location.hash.slice(1).split('-');if(!M[c]||!M[c][1][L.indexOf(l)]||!l){c='explorer';l='a'}const id=c+'-'+l,m=M[c][1][L.indexOf(l)];
+$('#c').innerHTML=Object.entries(M).map(([k,v])=>`<button data-h="${k}-a" aria-pressed="${k==c}">${v[0]}</button>`).join('');
+$('#v').innerHTML=M[c][1].map((x,i)=>`<button data-h="${c}-${L[i]}" aria-pressed="${L[i]==l}">${L[i].toUpperCase()}. ${x[0]}</button>`).join('')+`<span class="sp"></span><button id="w" aria-pressed="${$('#f').className=='p'}">Phone width</button>`;
+$('#t').innerHTML=`<b>${m[1]}</b> Good for ${m[2]}. Weak point: ${m[3]}. ${c=='explorer'?'Every project opens the NFC Whale page. Some years and statuses are placeholders.':''}`;
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>location.hash=b.dataset.h);$('#w').onclick=()=>{const p=$('#f').classList.toggle('p');$('#w').setAttribute('aria-pressed',p)};
+if(cur!=id){cur=id;const o=$('iframe'),n=document.createElement('iframe');n.title=m[0];n.src=id+'.html';o.replaceWith(n)}};
+addEventListener('hashchange',show);addEventListener('message',e=>{const f=$('iframe');if(e.source==f.contentWindow&&/^(explorer|project|gallery|viewer)-[a-d]$/.test(e.data?.mock))location.hash=e.data.mock});show();
+}</script></body></html>

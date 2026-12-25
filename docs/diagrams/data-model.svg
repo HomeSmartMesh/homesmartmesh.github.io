@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" role="img" aria-label="A project points to its topics, parts, photos, 3D models and links" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a4a47"/></marker></defs>
+<rect width="1000" height="480" fill="#fff"/>
+<path d="M380 207.5H320V85H260" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M380 240H320V240H260" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M260 395H320V272.5H380" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M620 207.5H680V85H740" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M620 240H680V240H740" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M620 272.5H680V395H740" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M500 305V342.5H500V380" fill="none" stroke="#4a4a47" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="380" y="175" width="240" height="130" rx="6" fill="#e3edfb" stroke="#1f5fae" stroke-width="1.5"/>
+<text x="500" y="215" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Project</text>
+<text x="500" y="236" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">id, title, one line</text>
+<text x="500" y="255" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">domain, status, year</text>
+<text x="500" y="274" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">level, cover</text>
+<rect x="40" y="40" width="220" height="90" rx="6" fill="#e2f1e4" stroke="#2e7440" stroke-width="1.5"/>
+<text x="150" y="80" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Topic</text>
+<text x="150" y="101" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">Zigbee, NFC, ROS 2</text>
+<rect x="40" y="195" width="220" height="90" rx="6" fill="#e2f1e4" stroke="#2e7440" stroke-width="1.5"/>
+<text x="150" y="235" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Part</text>
+<text x="150" y="256" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">ESP32, Lidar, DWM1001</text>
+<rect x="40" y="350" width="220" height="90" rx="6" fill="#e2f1e4" stroke="#2e7440" stroke-width="1.5"/>
+<text x="150" y="390" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Note</text>
+<text x="150" y="411" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">know-how across projects</text>
+<rect x="740" y="40" width="220" height="90" rx="6" fill="#fbf0d5" stroke="#94690f" stroke-width="1.5"/>
+<text x="850" y="80" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Photo</text>
+<text x="850" y="101" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">role, caption, focus point</text>
+<rect x="740" y="195" width="220" height="90" rx="6" fill="#fbf0d5" stroke="#94690f" stroke-width="1.5"/>
+<text x="850" y="235" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">3D model</text>
+<text x="850" y="256" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">parts, size, poster photo</text>
+<rect x="740" y="350" width="220" height="90" rx="6" fill="#fbf0d5" stroke="#94690f" stroke-width="1.5"/>
+<text x="850" y="390" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Link</text>
+<text x="850" y="411" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">code, video, print files</text>
+<rect x="380" y="380" width="240" height="70" rx="6" fill="#eeeeec" stroke="#666662" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="500" y="410" font-size="16" font-weight="700" fill="#1c1c1a" text-anchor="middle">Story page</text>
+<text x="500" y="431" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle">lead projects only</text>
+<text x="320" y="106.25" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">uses</text>
+<text x="320" y="231" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">built with</text>
+<text x="320" y="378.75" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">about</text>
+<text x="680" y="106.25" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">shows</text>
+<text x="680" y="231" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">shows</text>
+<text x="680" y="378.75" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">points to</text>
+<text x="542" y="347.5" font-size="14" font-weight="400" fill="#3d3d3a" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">may have</text>
+<text x="500" y="70" font-size="15" font-weight="700" fill="#1c1c1a" text-anchor="middle">Each arrow is written once.</text>
+<text x="500" y="92" font-size="14" font-weight="400" fill="#1c1c1a" text-anchor="middle">The build works out the way back, such as</text>
+<text x="500" y="111" font-size="14" font-weight="400" fill="#1c1c1a" text-anchor="middle">"which projects use an ESP32".</text>
+</svg>

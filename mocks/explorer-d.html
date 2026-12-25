@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Connections</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d3b2e;color:#f1f5ea;font:16px/1.45 'Schibsted Grotesk',sans-serif;min-height:100vh}
+header{display:flex;padding:14px 24px;gap:20px;align-items:center}header b{margin-right:auto}h1{font-size:clamp(26px,3.4vw,44px);line-height:1.08;margin:12px 24px 6px;letter-spacing:-.02em}.i{margin:0 24px 14px;color:#c6d8c4;max-width:44em}
+#m{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 200px minmax(0,1fr);gap:0 clamp(40px,9vw,150px);padding:10px 24px 40px;align-items:center}svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.col{display:grid;gap:12px;position:relative;min-width:0}button{font:inherit;color:inherit;cursor:pointer}
+.p{display:flex;gap:12px;align-items:center;text-align:left;background:#134a3a;border:1px solid #2f6a55;border-radius:8px;padding:0;overflow:hidden;transition:opacity .25s;min-width:0}.p img{width:110px;height:78px;object-fit:cover;flex:none}.p span{font-weight:700;padding-right:10px;min-width:0}.p small{display:block;font-weight:400;color:#c6d8c4;font-size:14px}
+.k{border:1.5px solid #e8c35a;background:#0d3b2e;border-radius:4px;padding:10px 12px;font-weight:500;transition:opacity .25s;text-align:left}.k i{font-style:normal;color:#e8c35a;float:right}.k.on,.p.on{background:#e8c35a;color:#17271f}.k.on i,.p.on small{color:#17271f}
+.dim{opacity:.22}path{fill:none;stroke:#e8c35a;stroke-width:1.5;opacity:.38;transition:opacity .25s}path.on{opacity:1;stroke-width:2.5}path.off{opacity:.05}
+:focus-visible{outline:3px solid #fff}
+@media(max-width:700px){svg{display:none}#m{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px 16px 40px;align-items:start}#k{grid-column:span 2;order:-1;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.k i{margin-left:8px}.p{flex-direction:column;align-items:stretch;gap:0}.p img{width:100%;height:92px}.p span{padding:8px 10px}.dim.p{display:none}h1,.i{margin-inline:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><header><b>Home Smart Mesh</b><span>Projects</span><span>Topics</span></header><h1>Everything here shares parts and ideas</h1><p class="i">Choose a part or topic to see what was built with it, or a project to see what it is made of. Choose the project again to open it.</p>
+<main id="m"><svg aria-hidden="true"></svg><div class="col" id="l"></div><div class="col" id="k"></div><div class="col" id="r"></div></main>
+<script src="data.js"></script><script>{
+let sel='whale';const keys=p=>[...p.parts,...p.topics],all=uniq(PROJECTS.flatMap(keys)).map(k=>[k,PROJECTS.filter(p=>keys(p).includes(k)).length]).sort((a,b)=>b[1]-a[1]);
+const card=p=>`<button class="p" data-p="${p.id}"><img src="img/${p.img}" alt=""><span>${p.title}<small>${p.domain}, ${p.year}</small></span></button>`;
+$('#l').innerHTML=PROJECTS.filter((_,i)=>i%2==0).map(card).join('');$('#r').innerHTML=PROJECTS.filter((_,i)=>i%2).map(card).join('');$('#k').innerHTML=all.map(([k,n])=>`<button class="k" data-k="${k}">${k}<i>${n}</i></button>`).join('');
+const paint=()=>{const P=byId(sel);$$('.p').forEach(e=>{const p=byId(e.dataset.p);e.classList.toggle('on',sel==p.id);e.classList.toggle('dim',!!sel&&sel!=p.id&&!(P?keys(P).some(k=>keys(p).includes(k)):keys(p).includes(sel)))});$$('.k').forEach(e=>{const k=e.dataset.k;e.classList.toggle('on',sel==k);e.classList.toggle('dim',!!P&&!keys(P).includes(k))});$$('path').forEach(e=>{const h=e.dataset.e.split('|').includes(sel);e.classList.toggle('on',h);e.classList.toggle('off',!!sel&&!h)})};
+const lines=()=>{const o=$('#m').getBoundingClientRect();$('svg').innerHTML=PROJECTS.flatMap(p=>keys(p).map(k=>{const a=$(`[data-p="${p.id}"]`).getBoundingClientRect(),b=$(`[data-k="${k}"]`).getBoundingClientRect(),L=a.left<b.left,x1=(L?a.right:a.left)-o.left,x2=(L?b.left:b.right)-o.left,y1=a.top+a.height/2-o.top,y2=b.top+b.height/2-o.top,c=(x1+x2)/2;return `<path data-e="${p.id}|${k}" d="M${x1} ${y1}C${c} ${y1} ${c} ${y2} ${x2} ${y2}"/>`})).join('');paint()};
+$$('.p,.k').forEach(e=>e.onclick=()=>{const v=e.dataset.p||e.dataset.k;if(sel==v&&e.dataset.p)return go('project-d');sel=sel==v?null:v;paint()});const ro=new ResizeObserver(lines);ro.observe($('#m'));
+}</script></body></html>

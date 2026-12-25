@@ -1,0 +1,12 @@
+# Specs
+
+| Spec | Prefix | Status | Defines |
+| --- | --- | --- | --- |
+| [Vision](vision.md) | VIS | Draft | Who it is for and what makes it different |
+| [Data model](data-model.md) | DAT | Draft | The project database |
+| [Explorer and navigation](explorer.md) | EXP | Draft | Finding projects: views, filters, search |
+| [Project pages](project-pages.md) | PAG | Draft | How one project is told |
+| [Photos and media](photos.md) | PHO | Draft | From camera to screen |
+| [Design and quality](design.md) | DES | Draft | Visual direction, speed and accessibility |
+
+Settled and open choices are in [decisions](decisions.md).

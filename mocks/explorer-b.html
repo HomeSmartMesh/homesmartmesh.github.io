@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Living database</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4f2;color:#191919;font:15px/1.45 Geist,sans-serif}
+header{display:flex;gap:16px;align-items:center;padding:12px 24px;background:#fff;border-bottom:1px solid #deded9}header b{margin-right:auto;font-weight:600}
+input{font:inherit;font-size:16px;padding:9px 12px;border:1px solid #cfcfc9;border-radius:8px;width:min(300px,50vw);background:#fff;color:inherit}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:16px 24px 6px;align-items:center}
+button{font:inherit;cursor:pointer;color:inherit}.seg{display:flex;background:#e4e4df;border-radius:9px;padding:3px;margin-right:auto}.seg button{border:0;background:none;padding:8px 14px;border-radius:7px}.seg [aria-pressed=true]{background:#fff;box-shadow:0 1px 2px #0003;font-weight:500}
+#f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 28px;padding:12px 24px 18px}#f div{display:flex;flex-wrap:wrap;gap:6px;align-content:start}#f strong{width:100%;font-weight:500;color:#5d5d58;font-size:14px}
+.c{border:1px solid #cfcfc9;background:#fff;border-radius:99px;padding:6px 11px;font-size:14px}.c i{font-style:normal;color:#6c6c66;margin-left:4px}.c[aria-pressed=true]{background:#191919;color:#fff;border-color:#191919}.c[aria-pressed=true] i{color:#ccc}.c:disabled{opacity:.4;cursor:default}
+#n{padding:0 24px 12px;font-weight:500;min-height:44px}#n button{border:0;background:none;text-decoration:underline;padding:8px}
+#o{padding:0 24px 40px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px 16px}.g a{color:inherit;text-decoration:none}.g img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;display:block;margin-bottom:9px}.g b{font-weight:600;font-size:17px}.g span{float:right;color:#5d5d58}.g p{margin:2px 0 0;color:#4a4a45}
+table{width:100%;border-collapse:collapse;background:#fff}td,th{text-align:left;padding:9px 14px;border-bottom:1px solid #ecece8;font-weight:400}th{color:#5d5d58;font-size:14px}td img{width:64px;height:44px;object-fit:cover;border-radius:4px;display:block}td b{font-weight:600}tbody tr{cursor:pointer}tbody tr:hover{background:#fafaf7}
+.t section{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;border-top:1px solid #cfcfc9;padding:16px 0}.t h2{margin:0;font-size:26px;font-weight:500}.t section div{display:flex;flex-wrap:wrap;gap:12px}.t a{width:210px;color:inherit;text-decoration:none;font-weight:500}.t img{width:100%;height:130px;object-fit:cover;border-radius:6px;display:block;margin-bottom:5px}
+#fb{display:none}:focus-visible{outline:3px solid #2b6bff;outline-offset:1px}
+@media(max-width:700px){header,.bar,#n,#o{padding-inline:16px}#fb{display:block}#f{display:none;grid-template-columns:1fr;padding-inline:16px}#f.open{display:grid}.x{display:none}td,th{padding:8px}.t section{grid-template-columns:minmax(0,1fr)}.t a{width:calc(50% - 6px)}.g{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.g img{aspect-ratio:1}.g p{font-size:14px}.g span{float:none;display:block}}
+</style></head><body><header><b>Home Smart Mesh</b><input id="q" placeholder="Search projects and parts" aria-label="Search"></header>
+<div class="bar"><div class="seg" id="v"></div><button class="c" id="fb">Filters</button></div><div id="f"></div><div id="n" aria-live="polite"></div><main id="o"></main>
+<script src="data.js"></script><script>{
+let view='Gallery';const sel={domain:new Set,status:new Set,topics:new Set,parts:new Set},name={domain:'Domain',status:'Status',topics:'Topic',parts:'Part'};
+const vals=(p,k)=>[].concat(p[k]);
+const hit=(p,skip)=>Object.keys(sel).every(k=>k==skip||!sel[k].size||vals(p,k).some(v=>sel[k].has(v)))&&[p.title,p.line,p.domain,...p.topics,...p.parts].join(' ').toLowerCase().includes($('#q').value.toLowerCase());
+const cards=r=>r.map(p=>`<a href="#"><img src="img/${p.img}" alt=""><span>${p.year}</span><b>${p.title}</b><p>${p.line}</p></a>`).join('');
+const rows=r=>`<table><thead><tr><th></th><th>Project</th><th class="x">Domain</th><th>Status</th><th class="x">Made with</th><th>Year</th><th class="x">Photos</th></tr></thead><tbody>${r.map(p=>`<tr tabindex="0"><td><img src="img/${p.img}" alt=""></td><td><b>${p.title}</b></td><td class="x">${p.domain}</td><td>${p.status}</td><td class="x">${[...p.parts,...p.topics].join(', ')}</td><td>${p.year}</td><td class="x">${p.n}</td></tr>`).join('')}</tbody></table>`;
+const years=r=>uniq(r.map(p=>p.year)).map(y=>`<section><h2>${y}</h2><div>${r.filter(p=>p.year==y).map(p=>`<a href="#"><img src="img/${p.img}" alt="">${p.title}</a>`).join('')}</div></section>`).join('');
+const draw=()=>{
+$('#v').innerHTML=['Gallery','List','Timeline'].map(x=>`<button aria-pressed="${x==view}">${x}</button>`).join('');$$('#v button').forEach(b=>b.onclick=()=>{view=b.textContent;draw()});
+$('#f').innerHTML=Object.keys(sel).map(k=>`<div><strong>${name[k]}</strong>${uniq(PROJECTS.flatMap(p=>vals(p,k))).map(v=>{const c=PROJECTS.filter(p=>hit(p,k)&&vals(p,k).includes(v)).length,on=sel[k].has(v);return `<button class="c" data-k="${k}" data-v="${v}" aria-pressed="${on}" ${!c&&!on?'disabled':''}>${v}<i>${c}</i></button>`}).join('')}</div>`).join('');
+$$('#f .c').forEach(b=>b.onclick=()=>{const s=sel[b.dataset.k],v=b.dataset.v;s.has(v)?s.delete(v):s.add(v);draw()});
+const r=PROJECTS.filter(p=>hit(p)).sort((a,b)=>b.year-a.year),any=Object.values(sel).some(s=>s.size)||$('#q').value;
+$('#n').innerHTML=(r.length==1?'1 project':r.length+' projects')+(any?' <button>Clear all</button>':'');if(any)$('#n button').onclick=()=>{Object.values(sel).forEach(s=>s.clear());$('#q').value='';draw()};
+$('#o').className={Gallery:'g',List:'',Timeline:'t'}[view];$('#o').innerHTML={Gallery:cards,List:rows,Timeline:years}[view](r);
+$$('#o a,#o tbody tr').forEach(a=>{a.onclick=e=>{e.preventDefault();go('project-b')};a.onkeydown=e=>{if(e.key=='Enter')go('project-b')}})};
+$('#q').oninput=draw;$('#fb').onclick=()=>$('#f').classList.toggle('open');draw();
+}</script></body></html>
