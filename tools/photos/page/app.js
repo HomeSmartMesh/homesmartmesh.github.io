@@ -85,7 +85,7 @@ async function open(project) {
   const { photos, problems } = await call(`api/projects/${project}`);
   Object.assign(state, { project, photos });
   history.replaceState(null, "", `#${project}`);
-  say(photos.length ? "" : `The folder ${project} has no photos yet. ${$("pick").hidden ? "Add some" : "Pick some, or put them there"} and reload this page.`);
+  say(photos.length ? "" : `The folder ${project} has no photos yet. Put some in it and reload this page${$("pick").hidden ? "" : ", or pick some from Google Photos"}.`);
   $("problems").replaceChildren(...problems.map(({ file, reason }) =>
     Object.assign(document.createElement("li"), { textContent: `${file}: ${reason}` })));
   $("problems").hidden = !problems.length;
