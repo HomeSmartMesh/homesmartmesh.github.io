@@ -71,6 +71,8 @@ fieldset { border: 0; padding: 0; margin: 0 0 .75rem; }
 .roles input:focus-visible + span { outline: 3px solid var(--mark); outline-offset: 2px; }
 .sizes { margin: 0 0 .75rem; color: var(--soft); font-size: .875rem; }
 .check { padding-top: .75rem; border-top: 1px solid var(--line); }
+.saved { margin: .5rem 0 0; color: var(--good); font-weight: 600; }
+.saved:empty { display: none; }
 .error { margin: .5rem 0 0; color: var(--warn); font-weight: 600; }
 .actions { display: flex; gap: .75rem; margin-top: .75rem; }
 .main, .quiet { min-height: 2.75rem; padding: 0 1.1rem; border-radius: 4px; cursor: pointer; border: 1px solid transparent; }

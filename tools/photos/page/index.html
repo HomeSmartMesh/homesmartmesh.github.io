@@ -39,9 +39,9 @@
   <form id="form" class="facts" novalidate>
     <p id="status" class="status"></p>
     <p id="note" class="note" hidden></p>
-    <label for="caption">Caption</label>
+    <label for="caption">Caption <span>shown under the photo</span></label>
     <textarea id="caption" name="caption" rows="2"></textarea>
-    <label for="alt">Description <span>for people who can't see the photo</span></label>
+    <label for="alt">Description <span>not shown, read aloud to people who can't see the photo</span></label>
     <textarea id="alt" name="alt" rows="3"></textarea>
     <fieldset><legend>What it shows</legend><div id="roles" class="roles"></div></fieldset>
     <label for="name">Name <span>used by pages to find the photo</span></label>
@@ -52,6 +52,7 @@
       <span>faces, addresses, network names, screens and documents.</span>
     </div>
     <p id="error" class="error" role="alert" hidden></p>
+    <p id="saved" class="saved" role="status"></p>
     <div class="actions">
       <button id="approve" class="main" type="submit">Approve</button>
       <button id="other" class="quiet" type="button"></button>

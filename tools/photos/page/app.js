@@ -156,6 +156,7 @@ function drawFocus() {
 }
 
 function fail(text) {
+  $("saved").textContent = "";
   $("error").textContent = text;
   $("error").hidden = !text;
 }
@@ -203,8 +204,17 @@ const nextDraft = () => {
 $("form").onsubmit = async (event) => {
   event.preventDefault();
   const wasReady = state.current.status === "approved" || isPublic(state.current);
-  if (await send(wasReady ? "save" : "approve")) show(wasReady ? state.current : nextDraft() ?? state.current);
+  if (!wasReady) {
+    if (await send("approve")) show(nextDraft() ?? state.current);
+    return;
+  }
+  const changed = isChanged();
+  if (changed && !(await send("save"))) return;
+  show(state.current);
+  $("saved").textContent = changed ? "✓ Saved" : "Nothing changed, everything is already saved.";
 };
+
+$("form").oninput = () => fail("");
 
 $("other").onclick = async () => {
   const leavingOut = state.current.status === "draft";
@@ -228,6 +238,7 @@ $("rotate").onclick = async () => {
 function setFocus(x, y) {
   const inside = (n) => Math.round(Math.min(1, Math.max(0, n)) * 100) / 100;
   state.focus = [inside(x), inside(y)];
+  fail("");
   drawFocus();
 }
 
