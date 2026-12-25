@@ -42,10 +42,12 @@ main { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) minmax(18rem,
 .frame img { width: 100%; height: 100%; }
 .focus { position: absolute; width: 2.75rem; height: 2.75rem; margin: -1.375rem; padding: 0; border: 3px solid #fff; border-radius: 50%; background: none; box-shadow: 0 0 0 1.5px #000a, inset 0 0 0 1.5px #000a; cursor: grab; }
 .hint { color: var(--soft); margin: .5rem 0 1rem; text-align: center; }
-.crops { display: flex; justify-content: center; gap: 1rem; }
-.crops figure { margin: 0; }
-.crops img { height: 6.5rem; object-fit: cover; }
-.wide img { aspect-ratio: 2.4; } .card img { aspect-ratio: 4 / 3; } .square img { aspect-ratio: 1; }
+/* Each crop takes a share of the row equal to its shape, so all have the same height and always fit. */
+.crops { display: flex; gap: 1rem; max-width: 33rem; margin: 0 auto; }
+.crops figure { margin: 0; min-width: 0; }
+.crops img { width: 100%; object-fit: cover; }
+.wide { flex: 2.4 1 0; } .card { flex: 1.3333 1 0; } .square { flex: 1 1 0; }
+.wide img { aspect-ratio: 2.4; } .card img { aspect-ratio: 1.3333; } .square img { aspect-ratio: 1; }
 figcaption { color: var(--soft); font-size: .875rem; margin-top: .25rem; }
 
 .facts { background: var(--sheet); border-radius: 6px; padding: 1.25rem; display: grid; gap: .35rem; }
@@ -78,6 +80,5 @@ button:disabled { opacity: .5; }
   .strip { display: flex; overflow-x: auto; max-height: none; }
   .strip button { flex: 0 0 4.5rem; }
   .crops { gap: .6rem; }
-  .crops img { height: clamp(3.5rem, 17.5vw, 6.5rem); }
   .roles span { padding: .55rem .8rem; }
 }
