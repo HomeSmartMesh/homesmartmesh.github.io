@@ -146,7 +146,7 @@ test("a turn makes new pictures, moves the focus point and leaves the original a
   const turned = await store.rotate("turn", photo.hash, 90);
   assert.deepEqual([turned.width, turned.height, turned.rotate, turned.focus, turned.caption], [400, 600, 90, [0.7, 0.1], "Kept"]);
   assert.deepEqual(turned.widths, [400]);
-  const { data, info } = await sharp(store.pictureFile("turn", turned, 400)).raw().toBuffer({ resolveWithObject: true });
+  const { data, info } = await sharp(await readFile(store.pictureFile("turn", turned, 400))).raw().toBuffer({ resolveWithObject: true });
   const at = (x, y) => data[(y * info.width + x) * info.channels] > 128 ? "red" : "blue";
   assert.deepEqual([info.height, at(200, 50), at(200, 550)], [600, "red", "blue"]);
   assert.deepEqual(await readFile(file), original);
