@@ -12,11 +12,17 @@
   <h1>Photo workbench</h1>
   <label class="project">Project <select id="project"></select></label>
   <p id="progress" role="status"></p>
+  <button id="pick" class="quiet" type="button" hidden>Pick from Google Photos</button>
   <button id="upload" class="quiet" type="button" hidden>Upload approved photos</button>
 </header>
 <div id="connection" class="connection" role="alert" hidden>
   <p id="connection-text"></p>
   <button id="reload" class="quiet" type="button">Reload</button>
+</div>
+<div id="picking" class="picking" hidden>
+  <p id="picking-text" role="status"></p>
+  <a id="picking-link" target="_blank" rel="noopener">Open Google Photos</a>
+  <button id="picking-cancel" class="quiet" type="button">Cancel</button>
 </div>
 <p id="message" class="message" role="alert" hidden></p>
 <main id="main" hidden>

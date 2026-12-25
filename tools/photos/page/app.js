@@ -59,7 +59,7 @@ async function checkConnection() {
 }
 
 async function start() {
-  const { projects, roles, canUpload } = await call("api/projects");
+  const { projects, roles, canUpload, canPick } = await call("api/projects");
   Object.assign(state, { roles, canUpload });
   if (!projects.length) {
     return say("No project folders yet. Create one next to your originals, such as nfc-whale, and put photos in it.");
@@ -73,7 +73,9 @@ async function start() {
     label.append(input, Object.assign(document.createElement("span"), { textContent: role }));
     return label;
   }));
+  $("pick").hidden = !canPick;
   await open($("project").value);
+  if (canPick) await followPick(true);
 }
 
 async function open(project) {
@@ -83,7 +85,7 @@ async function open(project) {
   const { photos, problems } = await call(`api/projects/${project}`);
   Object.assign(state, { project, photos });
   history.replaceState(null, "", `#${project}`);
-  say(photos.length ? "" : `The folder ${project} has no photos yet. Add some and reload this page.`);
+  say(photos.length ? "" : `The folder ${project} has no photos yet. ${$("pick").hidden ? "Add some" : "Pick some, or put them there"} and reload this page.`);
   $("problems").replaceChildren(...problems.map(({ file, reason }) =>
     Object.assign(document.createElement("li"), { textContent: `${file}: ${reason}` })));
   $("problems").hidden = !problems.length;
@@ -270,6 +272,76 @@ $("project").onchange = async () => {
   }
   open(wanted).catch((error) => say(error.message));
 };
+
+const amount = (number, thing) => `${number} ${thing}${number === 1 ? "" : "s"}`;
+
+const pickTexts = {
+  "signing-in": () => "Sign in to Google in the other tab, then choose your photos there.",
+  picking: () => "Choose photos in the Google Photos tab, then press Done there.",
+  saving: ({ total, saved, known, skipped }) =>
+    total ? `Saving photo ${Math.min(saved.length + known + skipped.length + 1, total)} of ${total}…` : "Saving your photos…",
+};
+
+/** Shows how picking goes until it ends. After a reload it only continues a pick that is still going. */
+async function followPick(afterReload = false) {
+  let pick = await call("api/pick");
+  if (afterReload && !pickTexts[pick?.state]) return;
+  $("pick").disabled = true;
+  $("picking").hidden = false;
+  try {
+    while (pickTexts[pick?.state]) {
+      const text = pickTexts[pick.state](pick);
+      if ($("picking-text").textContent !== text) $("picking-text").textContent = text;
+      $("picking-link").hidden = pick.state === "saving";
+      $("picking-link").href = pick.url;
+      await new Promise((resume) => setTimeout(resume, 1000));
+      pick = await call("api/pick");
+    }
+  } finally {
+    $("pick").disabled = false;
+    $("picking").hidden = true;
+  }
+  await endPick(pick);
+}
+
+async function endPick(pick) {
+  if (!pick) return say("Picking was interrupted. Start again.");
+  if (pick.state === "failed") return say(pick.error);
+  const { project, saved, known, skipped } = pick;
+  if (saved.length && project === state.project) {
+    if (!$("main").hidden && isChanged() && !(await send("save"))) return say("The new photos are saved. Reload this page to see them.");
+    await open(project);
+    const first = state.photos.find(({ hash }) => hash === saved[0]);
+    if (first) show(first);
+  }
+  const reasons = [...new Set(skipped.map(({ reason }) => reason))];
+  say([
+    saved.length ? `${amount(saved.length, "photo")} added to ${project}.` : pick.state === "cancelled" ? "Cancelled, nothing was added." : "No new photos were added.",
+    known ? `${amount(known, "photo")} already in the folder.` : "",
+    ...reasons.map((reason) => `${amount(skipped.filter((item) => item.reason === reason).length, "item")} left out: ${reason}`),
+  ].filter(Boolean).join(" "));
+}
+
+$("pick").onclick = async () => {
+  say("");
+  $("pick").disabled = true;
+  // Opened right away, because browsers block tabs that open later.
+  const tab = window.open("", "_blank");
+  try {
+    const { url } = await call(`api/projects/${state.project ?? $("project").value}/pick`, {});
+    if (tab) {
+      tab.opener = null;
+      tab.location = url;
+    }
+  } catch (error) {
+    tab?.close();
+    $("pick").disabled = false;
+    return say(error.message);
+  }
+  await followPick().catch((error) => say(error.message));
+};
+
+$("picking-cancel").onclick = () => call("api/pick/cancel", {}).catch((error) => say(error.message));
 
 $("upload").onclick = async () => {
   $("upload").disabled = true;

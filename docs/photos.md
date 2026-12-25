@@ -9,8 +9,8 @@ storage options: [photo spec](../specs/photos.md).
 The originals stay in Google Drive. If R2 is ever replaced, every published size can be made again from them.
 
 The spec is still a draft. Built so far, as [the photo tool](../tools/photos/README.md): the local page with
-the preview, a command line for agents, the three sizes and the upload. For now, photos are dropped into the
-Drive folder by hand. Google's photo picker and short clips are not built yet.
+the preview, a command line for agents, the three sizes and the upload. Photos come
+from Google's photo picker, or are dropped into the Drive folder by hand. Short clips are not built yet.
 
 ## Sizes
 

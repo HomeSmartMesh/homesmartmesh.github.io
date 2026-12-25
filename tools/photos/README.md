@@ -20,7 +20,28 @@ Needs Node.js 22 or newer.
 Keep the terminal open while you use the page. If the tool stops or is restarted, the page says so.
 
 New photos appear when you reload the page. JPG, PNG, WebP, AVIF and TIFF work. HEIC photos from an
-iPhone can't be read yet and are listed at the bottom of the page.
+iPhone can't be read from the folder yet and are listed at the bottom of the page.
+
+## Google Photos
+
+**Pick from Google Photos** opens Google's own picker. Choose photos there and press Done: the originals land
+in the folder of the project that is open on the page, and the page shows them as new drafts. The tool sees
+only what you pick, and nothing else in your library. Google leaves the location out of the files. HEIC photos arrive as JPG.
+Videos and animations are left out for now. A photo that is already in the folder isn't added twice, if the file is the same.
+
+Set it up once, with the Google account that holds the photos:
+
+1. Open <https://console.cloud.google.com/auth/overview/personal>, select or create a Personal mode project, choose
+   **Desktop app**, accept the terms and click **Continue**. In this mode only your own account can sign in, and
+   Google asks for no review.
+2. Copy the client ID and the client secret into `.env` as `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. The secret
+   is shown only once.
+3. Open <https://console.cloud.google.com/apis/library/photospicker.googleapis.com>, check that the same project is
+   selected, and click **Enable** for the *Google Photos Picker API*.
+4. Restart the tool. The button appears, and the first pick asks you to sign in to Google.
+
+The sign-in is kept in `work/.google.json`, which git ignores. Delete that file to sign out here. To withdraw the
+permission itself, use <https://myaccount.google.com/connections>.
 
 ## What happens to a photo
 
@@ -105,7 +126,8 @@ Limits:
 - Don't edit `work/` or `data/photos/` by hand. The commands also keep the author's own edits safe.
 - Texts that are already filled in may be the author's. Change them only when asked.
 - Run `upload` only when the author asks for it.
-- Never print, copy or commit the keys in `.env`.
+- Picking from Google Photos needs the author's own sign-in, so it exists only on the page.
+- Never print, copy or commit the keys in `.env` or the sign-in in `work/.google.json`.
 
 ## Tests
 

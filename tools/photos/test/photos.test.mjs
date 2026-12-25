@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import sharp from "sharp";
 import { parse } from "yaml";
+import { GooglePhotos } from "../lib/google.mjs";
 import { publish } from "../lib/publish.mjs";
 import { nameFrom, Store } from "../lib/store.mjs";
 import { assertClean, widthsFor } from "../lib/pictures.mjs";
@@ -199,6 +200,114 @@ test("the command line changes drafts only and can't approve", async () => {
   assert.match(await run("rotate", "whale/sideways", "90"), /3000x2000/);
   assert.match(await run("approve", "whale/sideways"), /Only the author/);
   assert.match(await run("set", "whale/red-part", "--caption", "x"), /"published"/);
+});
+
+/** Stands in for Google: sign-in tokens, picker sessions and photo downloads. */
+async function fakeGoogle({ disabled = false } = {}) {
+  const seen = { tokens: [], deleted: [], downloads: [], polls: 0, refresh: "ok" };
+  const picture = (color) => sharp({ create: { width: 700, height: 500, channels: 3, background: color } }).jpeg().toBuffer();
+  const files = { a: await picture("#aa0000"), b: await picture("#00aa00") };
+  const server = createServer(async (request, response) => {
+    const { pathname, searchParams } = new URL(request.url, "http://x");
+    let body = "";
+    for await (const chunk of request) body += chunk;
+    const send = (value, status = 200) => response.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(value));
+    if (pathname === "/token") {
+      const fields = Object.fromEntries(new URLSearchParams(body));
+      seen.tokens.push(fields);
+      if (fields.grant_type === "refresh_token" && seen.refresh !== "ok") return send({ error: "invalid_grant" }, 400);
+      return send({ access_token: "access", expires_in: 3600, ...(fields.code && { refresh_token: "lasting" }) });
+    }
+    if (request.headers.authorization !== "Bearer access") return send({ error: { message: "no access" } }, 401);
+    if (disabled) return send({ error: { message: "Google Photos Picker API has not been used in project 1 before or it is disabled." } }, 403);
+    const session = { id: "s1", pickerUri: "https://photos.example/pick", pollingConfig: { pollInterval: "0.02s", timeoutIn: "5s" } };
+    if (pathname === "/v1/sessions") return send(session);
+    if (request.method === "DELETE") return seen.deleted.push(pathname), send({});
+    if (pathname === "/v1/sessions/s1") return send(seen.polls++ < 1 ? session : { id: "s1", mediaItemsSet: true });
+    if (pathname === "/v1/mediaItems") {
+      const item = (type, name, mimeType, filename) =>
+        ({ type, mediaFile: { baseUrl: `http://127.0.0.1:${server.address().port}/file/${name}`, mimeType, filename } });
+      return send(searchParams.get("pageToken")
+        ? { mediaItems: [item("PHOTO", "b", "image/heic", "../b:2.HEIC"), item("VIDEO", "v", "video/mp4", "v.mp4")] }
+        : { mediaItems: [item("PHOTO", "a", "image/jpeg", "PXL_1.jpg"), item("PHOTO", "a", "image/jpeg", "again.jpg")], nextPageToken: "2" });
+    }
+    const [, name, size] = pathname.match(/^\/file\/(\w)=(.+)$/);
+    seen.downloads.push(size);
+    response.writeHead(200, { "content-type": "image/jpeg" }).end(files[name]);
+  });
+  await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  return { seen, server, google: { clientId: "id", clientSecret: "hush", signIn: "https://sign-in.example/", token: `${base}/token`, picker: `${base}/v1` } };
+}
+const ended = async (photos) => {
+  while (["signing-in", "picking", "saving"].includes(photos.status().state)) await new Promise((resume) => setTimeout(resume, 10));
+  return photos.status();
+};
+
+test("photos picked at Google land in the project folder once", async () => {
+  const { seen, server, google } = await fakeGoogle();
+  const work = path.join(root, "google-work");
+  await mkdir(path.join(config.originals, "picked"));
+  const settings = { ...config, work, google };
+  const page = createPhotoServer(settings);
+  await new Promise((ready) => page.listen(0, "127.0.0.1", ready));
+  const base = `http://127.0.0.1:${page.address().port}`;
+  const post = (address) => fetch(base + address, { method: "POST", headers: { origin: base }, body: "{}" }).then((response) => response.json());
+  const status = async () => (await fetch(`${base}/api/pick`)).json();
+  try {
+    const signIn = new URL((await post("/api/projects/picked/pick")).url);
+    assert.equal(signIn.searchParams.get("redirect_uri"), `${base}/google/callback`);
+    assert.ok(!signIn.href.includes("hush"));
+    const back = (state) => fetch(`${base}/google/callback?${new URLSearchParams({ code: "c", state })}`, { redirect: "manual" });
+    assert.equal((await back("wrong")).status, 400);
+    assert.equal(seen.tokens.length, 0);
+    const answer = await back(signIn.searchParams.get("state"));
+    assert.deepEqual([answer.status, answer.headers.get("location")], [302, "https://photos.example/pick/autoclose"]);
+    assert.equal(seen.tokens[0].client_secret, "hush");
+    assert.ok(seen.tokens[0].code_verifier.length >= 43);
+
+    let pick;
+    while ((pick = await status()).state !== "done") await new Promise((resume) => setTimeout(resume, 10));
+    assert.deepEqual([pick.saved.length, pick.known, pick.skipped.map(({ file }) => file)], [2, 1, ["v.mp4"]]);
+    assert.ok(!JSON.stringify(pick).match(/access|lasting|hush/));
+    assert.deepEqual(seen.downloads, ["d", "d", "w16383-h16383"]);
+    assert.deepEqual((await readdir(path.join(config.originals, "picked"))).sort(), ["PXL_1.jpg", "b-2.jpg"]);
+    assert.deepEqual(seen.deleted, ["/v1/sessions/s1"]);
+    assert.equal((await (await fetch(`${base}/api/projects/picked`)).json()).photos.length, 2);
+
+    // After a restart the sign-in is still there, and the same photos are not added again.
+    const later = new GooglePhotos(settings, new Store(settings));
+    assert.equal((await later.start("picked", base)).url, "https://photos.example/pick/autoclose");
+    const second = await ended(later);
+    assert.deepEqual([second.state, second.saved.length, second.known], ["done", 0, 3]);
+
+    // A sign-in that Google withdrew leads to signing in again.
+    seen.refresh = "withdrawn";
+    const last = new GooglePhotos(settings, new Store(settings));
+    assert.equal((await last.start("picked", base)).state, "signing-in");
+    await last.cancel();
+    assert.equal(last.status().state, "cancelled");
+    await assert.rejects(last.finishSignIn(new URLSearchParams({ state: "x", code: "c" })), /no longer open/);
+  } finally {
+    page.close();
+    server.close();
+  }
+});
+
+test("a pick at Google that can't work says why", async () => {
+  const { server, google } = await fakeGoogle({ disabled: true });
+  const settings = { ...config, work: path.join(root, "google-work-2"), google };
+  try {
+    await assert.rejects(new GooglePhotos(config, store).start("whale", "x"), /not set up/);
+    const photos = new GooglePhotos(settings, store);
+    const state = async () => new URL((await photos.start("whale", "x")).url).searchParams.get("state");
+    await assert.rejects(photos.finishSignIn(new URLSearchParams({ state: await state(), error: "access_denied" })), /nothing was added/);
+    assert.equal(photos.status().state, "failed");
+    await assert.rejects(photos.finishSignIn(new URLSearchParams({ state: await state(), code: "c" })), /not switched on/);
+    await assert.rejects(photos.start("..", "x"), /Unknown project/);
+  } finally {
+    server.close();
+  }
 });
 
 test("small rules", () => {

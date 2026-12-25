@@ -47,6 +47,28 @@ export class Store {
     return this.#oneAtATime(() => this.#rotate(project, hash, degrees));
   }
 
+  /** Saves a new original, unless the folder already has exactly this photo. Never replaces a file. */
+  addOriginal(project, name, bytes) {
+    return this.#oneAtATime(async () => {
+      await this.#assertProject(project);
+      const hash = hashOf(bytes);
+      const folder = path.join(this.#config.originals, project);
+      const entries = await readdir(folder, { withFileTypes: true });
+      for (const entry of entries) {
+        if (!entry.isFile() || !PICTURES.has(path.extname(entry.name).toLowerCase())) continue;
+        const { size } = await stat(path.join(folder, entry.name));
+        if (size === bytes.length && hashOf(await readFile(path.join(folder, entry.name))) === hash) return { hash, isNew: false };
+      }
+      const { name: stem, ext } = path.parse(name);
+      const safe = stem.replace(/[^\p{L}\p{N} _-]+/gu, "-").replace(/^[ -]+|[ -]+$/g, "").slice(0, 100) || "photo";
+      const taken = new Set(entries.map((entry) => entry.name.toLowerCase()));
+      let file = safe + ext;
+      for (let n = 2; taken.has(file.toLowerCase()); n++) file = `${safe}-${n}${ext}`;
+      await writeFile(path.join(folder, file), bytes, { flag: "wx" });
+      return { hash, isNew: true };
+    });
+  }
+
   /** Skips a photo that was turned during its upload; it stays waiting. */
   markPublished(project, { hash, rotate }) {
     return this.#oneAtATime(async () => {

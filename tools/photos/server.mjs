@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadConfig } from "./lib/config.mjs";
+import { GooglePhotos } from "./lib/google.mjs";
 import { publish } from "./lib/publish.mjs";
 import { Store, UserError } from "./lib/store.mjs";
 
@@ -18,6 +19,7 @@ const pageFiles = {
 
 export function createPhotoServer(config) {
   const store = new Store(config);
+  const google = new GooglePhotos(config, store);
   const run = randomUUID(); // Tells an open page that the server was restarted since.
 
   async function answer(request) {
@@ -27,7 +29,7 @@ export function createPhotoServer(config) {
     const { origin } = request.headers;
     if (request.method !== "GET" && origin !== `http://${host}`) return [403, "text/plain", "Forbidden"];
 
-    const { pathname } = new URL(request.url, `http://${host}`);
+    const { pathname, searchParams } = new URL(request.url, `http://${host}`);
     if (request.method === "GET" && Object.hasOwn(pageFiles, pathname)) {
       const [file, type] = pageFiles[pathname];
       return [200, type, await readFile(path.join(pageFolder, file))];
@@ -41,8 +43,24 @@ export function createPhotoServer(config) {
     const json = (value) => [200, "application/json", JSON.stringify(value)];
     if (request.method === "GET" && pathname === "/api/run") return json({ run });
     if (request.method === "GET" && pathname === "/api/projects") {
-      return json({ projects: await store.projects(), roles: config.roles, canUpload: Boolean(config.storage) });
+      return json({ projects: await store.projects(), roles: config.roles, canUpload: Boolean(config.storage), canPick: Boolean(config.google) });
     }
+    if (request.method === "GET" && pathname === "/google/callback") {
+      try {
+        return [302, "text/plain", "", { location: await google.finishSignIn(searchParams) }];
+      } catch (error) {
+        if (!(error instanceof UserError)) console.error(error);
+        return [400, "text/plain; charset=utf-8", `${error.message}\n\nYou can close this tab and go back to the photo page.`];
+      }
+    }
+    if (request.method === "GET" && pathname === "/api/pick") return json(google.status());
+    if (request.method === "POST" && pathname === "/api/pick/cancel") return json(await google.cancel().then(() => google.status()));
+    const [, pickProject] = pathname.match(/^\/api\/projects\/([a-z0-9-]+)\/pick$/) ?? [];
+    if (pickProject && request.method === "POST") {
+      // Google sends desktop apps back to 127.0.0.1, on any port.
+      return json(await google.start(pickProject, `http://127.0.0.1:${host.split(":")[1]}`));
+    }
+
     const [, project, hash] = pathname.match(/^\/api\/projects\/([a-z0-9-]+)(?:\/photos\/([0-9a-f]{16}))?$/) ?? [];
     if (project && !hash && request.method === "GET") return json(await store.open(project));
     if (project && hash && request.method === "POST") {
@@ -68,8 +86,8 @@ export function createPhotoServer(config) {
         result = [known ? 400 : 500, "application/json", JSON.stringify({ error: message })];
       }
     }
-    const [status, type, body] = result;
-    response.writeHead(status, { "content-type": type, "cache-control": "no-store", "x-content-type-options": "nosniff" });
+    const [status, type, body, headers] = result;
+    response.writeHead(status, { "content-type": type, "cache-control": "no-store", "x-content-type-options": "nosniff", ...headers });
     response.end(body);
   });
 }

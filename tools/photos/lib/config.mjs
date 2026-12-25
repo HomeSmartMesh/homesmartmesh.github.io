@@ -41,5 +41,7 @@ export function loadConfig() {
           secretAccessKey: R2_SECRET_ACCESS_KEY,
         }
       : null;
+  const { GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET } = process.env;
+  config.google = GOOGLE_CLIENT_ID ? { clientId: GOOGLE_CLIENT_ID, clientSecret: GOOGLE_CLIENT_SECRET } : null;
   return config;
 }
