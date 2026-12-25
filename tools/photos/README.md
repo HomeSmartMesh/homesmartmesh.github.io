@@ -12,7 +12,8 @@ originals/<project>/  ->  clean + 3 sizes  ->  you approve  ->  data/photos/<pro
 
 Needs Node.js 22 or newer.
 
-1. Copy `photos.example.json` to `photos.local.json` and set `originals` to your Drive folder.
+1. Copy `photos.example.json` to `photos.local.json` and set `originals` to your Drive folder. Write the
+   path with `/`, also on Windows.
 2. In that folder, make one folder per project, such as `nfc-whale`, and drop photos in it.
 3. Run `npm install` once, then `npm start`, and open <http://localhost:4010>.
 
