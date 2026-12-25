@@ -82,13 +82,22 @@ node cli.mjs upload <project>                    upload what the author approved
 1. Run `list` for the project. It imports new photos and shows what each one still needs.
 2. Run `show` for a photo and look at one of the pictures it lists. Take a larger one to read small text.
 3. If the photo lies on its side, run `rotate`.
-4. Fill in the rest with `set`:
-   - `--caption`: one short sentence that adds something the photo doesn't say by itself.
-   - `--alt`: what can be seen, for someone who can't see it.
+4. Find out what the parts in the photo are, before writing about them:
+   - Look for the exact models of boards, sensors, modules, batteries and materials. Start with the project's
+     own pages, wiring notes, parts lists and firmware, here and in the project's other repositories.
+   - Name a model only when such a source confirms it for this version of the project. The look of a part in
+     the photo is a hint of what to search for, not a proof.
+   - If nothing confirms it, use the general word, such as "NFC reader", and tell the author what is open.
+5. Fill in the rest with `set`:
+   - `--caption`: one short, informative sentence that adds something the photo doesn't say by itself. Name
+     the models of the parts that can be seen: "an ESP32-C3 board with a 0.42-inch OLED display and a PN532
+     NFC reader", not "a board and a reader".
+   - `--alt`: what can be seen, for someone who can't see it. Keep it about the picture; models belong in the caption.
    - `--role`, `--focus` (from the left and from the top, 0 to 1) and a telling `--name`.
    - `--note`: a warning for the author about faces, addresses, network names, screens or documents. It is
      shown on the page and removed on approval.
-5. Ask the author to review the photos on the page.
+6. Ask the author to review the photos on the page. Tell them where each model name comes from, and what you
+   couldn't confirm.
 
 Limits:
 

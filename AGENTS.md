@@ -22,5 +22,6 @@ clean, resized pictures with a description. It runs only on the maintainer's com
 - The command line, for agents: `node cli.mjs --help` in `tools/photos`. It lists, describes, turns, leaves
   out and uploads photos.
 
-Read "For an agent" in its README before using it. Agents prepare drafts; only the maintainer approves a
+Read "For an agent" in its README before using it. Before writing a photo's texts, research which parts it
+shows and name their models in the caption, as far as a source confirms them. Agents prepare drafts; only the maintainer approves a
 photo, on the page. Upload only when the maintainer asks.
