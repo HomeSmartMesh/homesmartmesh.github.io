@@ -24,9 +24,10 @@
 ## Photo tool
 
 [tools/photos](tools/photos/README.md) turns the original photos in the maintainer's Drive folder into
-clean, resized pictures with a description. It runs only on the maintainer's computer, in two forms:
+clean, resized pictures with a description. Since 2026-12-26 it runs on the home server silent, the only place
+for approving photos. See [The page on silent](tools/photos/README.md#the-page-on-silent). It has two forms:
 
-- The page, for the maintainer: `npm start` in `tools/photos`, then <http://localhost:4010>.
+- The page, for the maintainer, opened through an SSH tunnel at <http://localhost:4011>.
 - The command line, for agents: `node cli.mjs --help` in `tools/photos`. It lists, describes, turns, leaves
   out and uploads photos.
 

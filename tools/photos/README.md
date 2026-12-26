@@ -1,7 +1,7 @@
 # Photo page
 
 Turns a folder of original photos into clean, resized pictures with a description, and lets you approve
-each one before it can become public. It runs only on your computer.
+each one before it can become public. It is private to you, and today it runs on [silent](#the-page-on-silent).
 
 ```text
 originals/<project>/  ->  clean + 3 sizes  ->  you approve  ->  data/photos/<project>.yaml + upload
@@ -21,6 +21,27 @@ Keep the terminal open while you use the page. If the tool stops or is restarted
 
 New photos appear when you reload the page. JPG, PNG, WebP, AVIF and TIFF work. HEIC photos from an
 iPhone can't be read from the folder yet and are listed at the bottom of the page.
+
+## The page on silent
+
+Since 2026-12-26 the maintainer uses the page on the home server silent. **It is the only place for approving photos.** A second copy would change the same records, so don't start the page on a PC again.
+
+1. Run `ssh -N -L 4011:127.0.0.1:4010 silent` and leave the window open. It shows nothing while it works.
+2. Open <http://localhost:4011>.
+
+| What | Where on silent |
+| --- | --- |
+| Checkout, on `main` | `~/apps/smart-home-projects` |
+| The page | user service `photo-page`, with Node 22 from `~/.local/opt/media-library-node` |
+| Original photos | user service `photo-page-drive`, which mounts the Drive folder `website-photos` with rclone at `~/mnt/website-photos` |
+| Only on the machine, not in git | `.env`, `photos.local.json`, `work/` with the drafts and the Google sign-in |
+
+- The page has no login and can approve and upload. It therefore listens on 127.0.0.1 only. Add a login before giving it an address of its own.
+- An approval changes `data/photos/*.yaml` in that checkout. Commit and push it from there when the maintainer has finished a batch.
+- After a code change, pull there and run `systemctl --user restart photo-page`.
+- Run the tests in a copy without `.env`, all together, because the command line test fails when run alone.
+
+Open on 2026-12-26: three Voronoi story photos wait for approval, the lamp shade photo is missing because its site blocks downloads, nobody has tried a real pick from Google Photos yet, and the branch `photo-blur` with a command that blurs a number plate or face is not merged.
 
 ## Google Photos
 
