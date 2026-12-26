@@ -5,6 +5,7 @@ import Facts from './Facts.astro';
 import Lightbox from './Lightbox.astro';
 import Links from './Links.astro';
 import Picture from './Picture.astro';
+import SheetsLink from './SheetsLink.astro';
 import Shot from './Shot.astro';
 import Shots from './Shots.astro';
 import Stories from './Stories.astro';
@@ -45,6 +46,7 @@ const calm = project.level === 'small' || !cover || shape(cover) < 1.3;
                 <h1>{project.title}</h1>
                 <p class="line">{project.line}</p>
                 {project.intro.map((text) => <p>{text}</p>)}
+                <SheetsLink id={project.id} />
                 <Facts project={project} />
                 <Links project={project} />
             </div>
@@ -56,6 +58,7 @@ const calm = project.level === 'small' || !cover || shape(cover) < 1.3;
                 <div>
                     <h1>{project.title}</h1>
                     <p>{project.line}</p>
+                    <SheetsLink id={project.id} />
                 </div>
             </div>
             <div class="facts"><Facts project={project} /></div>
@@ -92,6 +95,8 @@ const calm = project.level === 'small' || !cover || shape(cover) < 1.3;
     .hero > :global(img) { max-height: 88vh; }
     .hero > div { position: absolute; inset: auto 0 0; padding: 9rem var(--edge) var(--m); background: linear-gradient(transparent, #0008 45%, #000b); }
     .hero p { font-size: clamp(1.2rem, 2vw, 1.7rem); line-height: 1.35; margin: .8rem 0 0; max-width: 28em; }
+
+    .hero div > :global(a) { margin-top: 1.25rem; }
 
     .facts, .about { background: var(--accent); color: var(--on-accent); }
     .facts { padding: var(--m) var(--edge) calc(var(--m) * 1.2); }

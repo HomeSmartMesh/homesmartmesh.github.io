@@ -1,0 +1,109 @@
+# Shown on /projects/rovi/schematics-and-pins/. Copy only what rarely changes, and link the rest.
+main:
+  title: Control board schematic
+  line: "Yahboom YB-ERF01, version 3.0, May 2025. Compare it with the version printed on the board."
+  url: "https://cdn.jsdelivr.net/gh/HomeSmartMesh/homesmartmesh.github.io@b09d06b/content/robotics/rovi/motors-control-board/ROS-ExpansionboardV3.0-en-new-20250509.svg"
+sheets:
+  - id: motor-plugs
+    title: Motor plugs
+    text:
+      - "All four motors have the same plug, PH with 6 pins. The encoder runs on 3.3 V."
+    drawing: rovi-motor-plug
+    head: [Motor, Plug, "Driver inputs", "Encoder, plug pin 2", "Encoder, plug pin 1"]
+    rows:
+      - [M1, J8, "PC6 and PC7", PA15, PB3]
+      - [M2, J9, "PC8 and PC9", PB7, PB6]
+      - [M3, J4, "PA11 and PA8", PA0, PA1]
+      - [M4, J6, "PB0 and PB1", PA7, PA6]
+    notes:
+      - "Each motor has its own AM2861 driver and an nSMD150 fuse that resets itself."
+    source: { title: "Full schematic", url: "https://cdn.jsdelivr.net/gh/HomeSmartMesh/homesmartmesh.github.io@b09d06b/content/robotics/rovi/motors-control-board/ROS-ExpansionboardV3.0-en-new-20250509.svg" }
+  - id: other-plugs
+    title: Other plugs on the board
+    head: [Plug, Pin 1, Pin 2, Pin 3, Pin 4]
+    rows:
+      - ["Power in, J1", "12 V", GND]
+      - ["Serial servo, J10", GND, "6.8 V", Signal]
+      - ["OLED, J2", SDA, SCL, "5 V", GND]
+      - ["Programming, J16", "3.3 V", SWCLK, GND, SWDIO]
+      - ["CAN, J11", CANL, CANH]
+      - ["LED strip, J15", "5 V", Signal, GND]
+      - ["Radio receiver SBUS, U4", Signal, "5 V", GND]
+    source: { title: "Full schematic", url: "https://cdn.jsdelivr.net/gh/HomeSmartMesh/homesmartmesh.github.io@b09d06b/content/robotics/rovi/motors-control-board/ROS-ExpansionboardV3.0-en-new-20250509.svg" }
+  - id: controller
+    title: Pins of the controller
+    text:
+      - "The schematic names two possible chips, APM32E103RET6 and STM32F103RCT6."
+    head: [Function, Pins]
+    rows:
+      - ["PWM servos S1 to S4", "PC3, PC2, PC1, PC0"]
+      - ["I²C for the OLED", "SCL PB10, SDA PB11"]
+      - ["Motion sensor ICM20948, by SPI", "NSS PB12, SCLK PB13, SDO PB14, SDI PB15, interrupt PA4"]
+      - ["USB serial CH340N", "TX PA9, RX PA10"]
+      - ["Serial servo", "TX PC10, RX PC11"]
+      - ["CAN", "Receive PB8, send PB9"]
+      - ["Battery voltage", "PC4, through 10 kΩ and 3.3 kΩ. 12.6 V reads as 3.126 V"]
+      - ["Buzzer, LED, button, LED strip", "PC5, PC13, PD2, PB5"]
+    source: { title: "Board at Yahboom, with the maker's notes", url: "https://www.yahboom.net/study/ROS-Driver-Board" }
+  - id: power
+    title: Power
+    text:
+      - "Two separate supplies. An empty motor battery doesn't switch off the computer."
+    drawing: rovi-power
+    head: [Motor battery, Whole pack, Per cell]
+    rows:
+      - [Full, "12.6 V", "4.2 V"]
+      - [Middle, "11.1 V", "3.7 V"]
+      - [Charge now, "10.95 to 11.1 V", "3.65 to 3.7 V"]
+      - [Low but safe, "10.5 V", "3.5 V"]
+      - [Never below, "9 V", "3 V"]
+    source: { title: "Battery table in rovi_control_board", url: "https://github.com/Roblibs/rovi_control_board#battery-voltage" }
+  - id: usb-names
+    title: USB devices and their names
+    text:
+      - "The setup script gives each serial device a fixed name. Control board and lidar use the same USB chip, so the script asks which one answers as the control board."
+    head: [Device, USB ID, Fixed name]
+    rows:
+      - [Control board, "1a86:7523", /dev/robot_control]
+      - [Lidar, "1a86:7523", /dev/robot_lidar]
+      - [Display, "303a:1001", /dev/robot_display]
+      - ["Depth camera, depth", "2bc5:0614", "Through OpenNI2"]
+      - ["Depth camera, colour", "2bc5:0511", "/dev/v4l/by-id/…"]
+    code: "sudo python3 tools/rovi_usb_setup.py"
+    source: { title: "USB notes in rovi_ros_ws", url: "https://github.com/Roblibs/rovi_ros_ws/blob/main/docs/usb.md" }
+  - id: display
+    title: Display pins
+    text:
+      - "ESP32-S3 with a 3.5 inch touch display, 320 × 480."
+    head: [Function, GPIO]
+    rows:
+      - ["Display ST7796, by SPI", "SCLK 5, MOSI 1, MISO 2, DC 3"]
+      - [Backlight, "6"]
+      - ["Touch and port expander, by I²C", "SDA 8, SCL 7"]
+      - [Memory card, "CLK 11, CMD 10, D0 9"]
+    source: { title: "Pins in robot_serial_display", url: "https://github.com/ESP32Home/robot_serial_display/blob/HEAD/lib/WsLcd35S3Hal/src/WsLcd35S3Hal.cpp" }
+  - id: topics
+    title: ROS topics
+    head: [Topic, From, Content]
+    rows:
+      - [/cmd_vel, twist_mux, "Speed command. Chosen from joystick, keyboard and Nav2"]
+      - [/vel_raw, rosmaster_driver, "Measured speed"]
+      - [/odom_raw, rovi_odom_integrator, "Position from the wheels"]
+      - [/imu/data_raw, rosmaster_driver, "Motion sensor"]
+      - [/voltage, rosmaster_driver, "Motor battery"]
+      - [/scan, rplidar_ros, "Lidar"]
+      - [/map, slam_toolbox, "The map"]
+    source: { title: "All diagrams in rovi_ros_ws", url: "https://github.com/Roblibs/rovi_ros_ws/blob/main/docs/diagrams.md" }
+  - id: commands
+    title: Start it
+    head: [Command, Where, What it does]
+    rows:
+      - [teleop, Robot, "Drive with the joystick"]
+      - [mapping, Robot, "Draw a map"]
+      - [nav, Robot, "Drive to a goal"]
+      - [camera, Robot, "Joystick, depth and colour"]
+      - [view, PC, "Show the robot in RViz"]
+      - [sim, PC, "Simulation without the robot"]
+      - [check, Robot, "State of each service"]
+      - [stop, Robot, "Stop everything"]
+    source: { title: "All commands in rovi_ros_ws", url: "https://github.com/Roblibs/rovi_ros_ws/blob/main/docs/reference.md#commands" }

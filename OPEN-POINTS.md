@@ -33,7 +33,7 @@ Rules for the agent:
 | OP-02 | In which year did these start? Kayak Trailer, House Model, Wall Switch Cover, Under-desk Shelf, Dongle Programmer, Handbag Hanger, Cable Clips, Wire Spools, Charging Cable Holder, Icon Buttons | The line below each title |
 | OP-03 | Are these start years right? They come from repository dates: LED Panel 2018, Simple Mesh SensorTag 2018, Motor Test Bench 2019, ESP32 Remote 2020, Voronoi Shapes 2020 | Correct facts |
 | OP-04 | Which projects should be large on the start page, and in which order? | The first impression |
-| OP-06 | Does the [proposal for the site, electro-context and the repositories](docs/site-and-repositories.md) fit, and is Rovi the right first page for "Schematics and pins"? | The site as a tool, not only a gallery |
+| OP-06 | Does the [proposal for the site, electro-context and the repositories](docs/site-and-repositories.md) fit, and does [Schematics and pins of Rovi](https://homesmartmesh.github.io/smart-home-projects/projects/rovi/schematics-and-pins/) help at the desk? What is missing or too much? | The site as a tool, not only a gallery |
 | OP-07 | Should some ideas stay private? | What goes on the pages |
 | OP-05 | Which project is missing completely? | The collection |
 

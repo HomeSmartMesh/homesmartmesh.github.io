@@ -1,0 +1,23 @@
+---
+/** The PH plug of a motor on the control board, in the order of its pin numbers. */
+const pins = [['Encoder A', 'signal'], ['Encoder B', 'signal'], ['3.3 V', 'power'], ['GND', 'ground'], ['Motor −', 'motor'], ['Motor +', 'motor']];
+---
+<svg viewBox="0 0 360 204" role="img" aria-label="Motor plug: pin 1 encoder A, pin 2 encoder B, pin 3 3.3 V, pin 4 GND, pin 5 motor minus, pin 6 motor plus">
+    <rect class="body" x="4" y="4" width="112" height="196" rx="6" />
+    {pins.map(([name, kind], i) => (
+        <g transform={`translate(0 ${20 + i * 33})`}>
+            <text x="28" y="5" class="number">{i + 1}</text>
+            <rect x="56" y="-9" width="44" height="18" rx="2" class={kind} />
+            <path d="M100 0H150" class={kind} />
+            <text x="162" y="5">{name}</text>
+        </g>
+    ))}
+</svg>
+<style>
+    text { fill: var(--ink); font-size: 16px; font-weight: 550; }
+    .body { fill: var(--sheet); stroke: var(--soft); stroke-width: 1.5; }
+    .signal { --wire: light-dark(#1b62ba, #84b6f5); } .power { --wire: light-dark(#c0392b, #ff8a7a); }
+    .ground { --wire: light-dark(#4a4f52, #a9aeb0); } .motor { --wire: light-dark(#a86400, #f0b04f); }
+    rect:not(.body) { fill: var(--wire); }
+    path { stroke: var(--wire); stroke-width: 4; }
+</style>

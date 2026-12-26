@@ -11,7 +11,7 @@ the state of everything, think about the next step, and get to a schematic quick
 | --- | --- | --- | --- |
 | Look | Anyone, also without technical knowledge | Photos, a short story, something to try | From the top, as today |
 | Think | The maintainer, and curious makers | State, the reason for it, next ideas, what replaced it | Directly below the facts |
-| Work | The maintainer at the desk, and technical visitors | Schematic, pinout, wiring, datasheet, commands | One button in the first screen: **Schematics and pins** |
+| Work | The maintainer at the desk, and technical visitors | Schematic, pinout, wiring, datasheet, commands | A page of its own, behind one button in the first screen: **Schematics and pins** |
 
 A visitor who only wants to look never has to read a pin number. Someone with a soldering iron gets there
 with one click, and from there to the exact file in the repository with one more.
@@ -35,11 +35,12 @@ copy. It changes rarely, and it names its source and version.
 
 ## Example: Rovi at the desk
 
-What **Schematics and pins** would open. Most of it exists already, spread over the old site and the repositories.
+Built on 2026-12-26 as the first example, see [Schematics and pins of Rovi](https://homesmartmesh.github.io/smart-home-projects/projects/rovi/schematics-and-pins/).
+The facts come from drawings and notes that were spread over the old site and the repositories:
 
 | Sheet | Exists today |
 | --- | --- |
-| Motor control board, full schematic V3.0 | On the old site |
+| Motor control board, full schematic V3.0 | Made by Yahboom, copy on the old site. Pins are tables now, the drawing is linked |
 | Power: 12 V battery, power bank, USB hub | Diagram on the old site |
 | ROS 2 packages and topics | Diagram on the old site, more in `rovi_ros_ws` |
 | Start commands | `rovi_ros_ws`, README |
@@ -87,7 +88,7 @@ how to control the home without a phone.
 ## Steps
 
 1. States, reasons and next ideas for all projects. **Done on 2026-12-26.**
-2. Rovi gets **Schematics and pins**, as the first page to try the idea on.
+2. Rovi gets **Schematics and pins**, as the first page to try the idea on. **Built on 2026-12-26, waiting for a reaction.**
 3. The overview by state.
 4. The sensor tags, the NFC Whale and the shared boards.
 5. The connection to electro-context, in both directions.

@@ -1,0 +1,13 @@
+---
+import {sheetsOf, sheetsPath} from '../lib/sheets';
+import {href} from '../site';
+/** The short way from a project to its schematics and pins. */
+const {id} = Astro.props as {id: string};
+---
+{sheetsOf(id) && <a href={href(sheetsPath(id))}>Schematics and pins</a>}
+
+<style>
+    a { display: inline-block; justify-self: start; padding: .7rem 1.1rem; border-radius: 4px; background: #fff; color: #131516; font-weight: 600; text-decoration: none; }
+    a:hover { background: #e4e8e6; }
+    a:focus-visible { outline-color: #fff; }
+</style>

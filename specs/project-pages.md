@@ -30,3 +30,5 @@ Hero, facts strip, photo story, gallery, before and after, how it works, build s
 - **PAG-05** Diagrams are drawn for the site, follow its colours and stay readable on a phone.
 - **PAG-06** A signature moment never blocks reading. It loads on demand and has a still fallback.
 - **PAG-07** Each page has its own title, description and share image, made from its data.
+- **PAG-08** A project with electronics can have a page "Schematics and pins", one click from its first screen. It has no
+  photos, works on a phone, and each sheet links to its source. Rovi is the first example.
