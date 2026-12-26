@@ -1,0 +1,73 @@
+# Shown on /projects/nfc-whale/schematics-and-pins/. Copy only what rarely changes, and link the rest.
+schematics:
+  - id: whale-wiring
+    title: Wires inside the whale
+    text:
+      - "Drawn while planning the case. The lengths are estimates, so measure before cutting."
+    alt: "Whale from above with battery, charger, switch, PN532 reader and ESP32-C3, and the wires between them in five colours."
+    file: nfc-whale.svg
+    size: [1080, 740]
+    source: { title: "Notes on the battery version", url: "https://github.com/VectorMind/electro-context/blob/main/projects/nfc-reader/version-2.md" }
+  - id: manta-wiring
+    title: Wires inside the manta
+    alt: "ESP32-C3 with display and PN532: GPIO0 to SDA, GPIO1 to SCL, GND to GND, 5V to VCC."
+    file: nfc-manta.svg
+    size: [960, 486]
+    source: { title: "Notes on the reader", url: "https://github.com/VectorMind/electro-context/blob/main/projects/nfc-reader/README.md#c3-wiring" }
+  - id: display-board
+    title: Schematic of the manta's board
+    text:
+      - "ESP32-C3 with 0.42-inch OLED. The whale has an ESP32-C3 SuperMini instead."
+    alt: "Schematic of the ESP32-C3 board with USB-C, voltage regulator, OLED, two buttons and two rows of pins."
+    file: esp32-c3-oled.svg
+    size: [1122.6667, 793.33331]
+    source: { title: "Example for this board", url: "https://github.com/ESP32Home/oled_042" }
+sheets:
+  - id: reader
+    title: Reader wiring
+    text:
+      - "Set the small switch on the PN532 to I²C, 1 ON and 2 OFF, while the power is off."
+    head: ["PN532", "Whale, SuperMini", "Manta, with display"]
+    rows:
+      - [GND, GND, GND]
+      - [VCC, 3V3, 5V]
+      - [SDA, GPIO4, GPIO0]
+      - [SCL, GPIO3, GPIO1]
+    notes:
+      - "I²C address 0x24, at 100 kHz. The manta's display has its own pins, SDA on GPIO5 and SCL on GPIO6."
+      - "PN532 modules differ. Before connecting SDA and SCL, check that both lines idle at 3.3 V. The pins of the ESP32-C3 are not made for 5 V."
+    source: { title: "Specification of the reader firmware", url: "https://github.com/ESP32Home/nfc-reader/blob/HEAD/specification/reader.md" }
+  - id: battery
+    title: Battery, charger and switch
+    text:
+      - "The switch cuts the plus wire of the battery. It has to be ON to charge."
+    head: [From, To]
+    rows:
+      - ["Battery +", "Switch, then BAT+ of the charger"]
+      - ["Battery −", "BAT− of the charger"]
+      - ["Charger 5V and G", "ESP32-C3 5V and G"]
+    notes:
+      - "Check the polarity of the battery plug with a meter before plugging it in. Plugs that fit can still be wired the other way round."
+    source: { title: "Notes on the battery version", url: "https://github.com/VectorMind/electro-context/blob/main/projects/nfc-reader/version-2.md" }
+  - id: console
+    title: Commands of the reader
+    text:
+      - "Over USB at 115200 baud, one command per line."
+    head: [Command, What it does]
+    rows:
+      - [mode typea, "Scan for NTAG215 and other Type A tags, the default"]
+      - [mode jewel, "Scan for Topaz tags"]
+      - [mode mixed, "Scan for both"]
+      - [status, "Show the mode and whether the reader is ready"]
+      - [debug, "Show diagnostics until the next restart"]
+      - [debug off, "Hide them again"]
+    source: { title: "Reader firmware", url: "https://github.com/ESP32Home/nfc-reader#readme" }
+  - id: build
+    title: Build the firmware
+    head: [For, Environment]
+    rows:
+      - ["Whale, Bluetooth", esp32c3_supermini]
+      - ["Manta, USB", esp32c3]
+      - ["Manta, USB and Bluetooth", esp32c3_ble]
+    code: "pio run -e esp32c3_supermini -t upload"
+    source: { title: "platformio.ini", url: "https://github.com/ESP32Home/nfc-reader/blob/HEAD/platformio.ini" }

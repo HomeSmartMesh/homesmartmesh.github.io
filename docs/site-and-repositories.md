@@ -40,7 +40,7 @@ The facts come from drawings and notes that were spread over the old site and th
 
 | Sheet | Exists today |
 | --- | --- |
-| Motor control board, full schematic V3.0 | Made by Yahboom, copy on the old site. Pins are tables now, the drawing is linked |
+| Motor control board, full schematic V3.0 | Made by Yahboom, copy on the old site. Pins are tables, and the drawing is on the page |
 | Power: 12 V battery, power bank, USB hub | Diagram on the old site |
 | ROS 2 packages and topics | Diagram on the old site, more in `rovi_ros_ws` |
 | Start commands | `rovi_ros_ws`, README |
@@ -88,9 +88,10 @@ how to control the home without a phone.
 ## Steps
 
 1. States, reasons and next ideas for all projects. **Done on 2026-12-26.**
-2. Rovi gets **Schematics and pins**, as the first page to try the idea on. **Built on 2026-12-26, waiting for a reaction.**
+2. Rovi gets **Schematics and pins**, as the first page to try the idea on. **Done on 2026-12-26.** Small changes follow little by little.
 3. The overview by state.
-4. The sensor tags, the NFC Whale and the shared boards.
+4. The sensor tags and the NFC Whale. **Done on 2026-12-26.** Next: Indoor Positioning, Retro Light, Dongle Programmer and
+   the shared boards.
 5. The connection to electro-context, in both directions.
 
 Each step goes online alone, so it can be changed after seeing it.
@@ -102,5 +103,4 @@ They are asked one at a time, see [open points](../OPEN-POINTS.md).
 - Does the split in "What lives where" fit?
 - Should every idea be public? The site has no private area. An idea that should stay private would live in a
   private place, because electro-context is public too.
-- Drawings of bought boards: show a copy, or only link to the maker? Proposal: link to the maker when that link is
-  stable, and show own drawings directly.
+- Drawings of bought boards: **decided**, they are shown on the page, with a link to the maker.

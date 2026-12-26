@@ -24,7 +24,7 @@ Rules for the agent:
 
 ## Next question
 
-**OP-06**
+**OP-04**
 
 ## All projects
 
@@ -33,7 +33,6 @@ Rules for the agent:
 | OP-02 | In which year did these start? Kayak Trailer, House Model, Wall Switch Cover, Under-desk Shelf, Dongle Programmer, Handbag Hanger, Cable Clips, Wire Spools, Charging Cable Holder, Icon Buttons | The line below each title |
 | OP-03 | Are these start years right? They come from repository dates: LED Panel 2018, Simple Mesh SensorTag 2018, Motor Test Bench 2019, ESP32 Remote 2020, Voronoi Shapes 2020 | Correct facts |
 | OP-04 | Which projects should be large on the start page, and in which order? | The first impression |
-| OP-06 | Does the [proposal for the site, electro-context and the repositories](docs/site-and-repositories.md) fit, and does [Schematics and pins of Rovi](https://homesmartmesh.github.io/smart-home-projects/projects/rovi/schematics-and-pins/) help at the desk? What is missing or too much? | The site as a tool, not only a gallery |
 | OP-07 | Should some ideas stay private? | What goes on the pages |
 | OP-05 | Which project is missing completely? | The collection |
 
@@ -67,6 +66,7 @@ Ideas for one project are in its data file, as `next`, and show on its page. Ide
 
 | ID | Point | Answer | Date |
 | --- | --- | --- | --- |
+| OP-06 | Does the page with schematics and pins of Rovi help at the desk? | More or less. Go on with the next projects, small changes follow. Schematics have to be visible, with pan, zoom and full screen | 2026-12-26 |
 | OP-01 | Which projects are still in use? | A new state, sleeping, for projects that are not in use but not given up. Deprecated means replaced, or a reason against it. States and reasons are on the pages | 2026-12-26 |
 | OP-20 | Solar FireBeetle: is sleeping right? | No, deprecated. The solar panel is too big for a use at home. A plant sensor on the balcony could bring it back | 2026-12-26 |
 | OP-24 | Thread SensorTag: what could bring it back? | Light sensors, longer battery life with the new firmware by Informaticore, and interest in Thread. See the [plan in electro-context](https://github.com/VectorMind/electro-context/blob/main/plans/2026-12/26/thread-sensortag-revival/plan.md) | 2026-12-26 |

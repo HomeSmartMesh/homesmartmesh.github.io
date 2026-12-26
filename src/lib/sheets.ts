@@ -4,9 +4,20 @@ import {projects} from './db';
 
 /** Reference sheets for work at the desk: schematics, pins, wiring and commands of a project. One file per project in data/sheets. */
 const link = z.strictObject({title: z.string(), url: z.url()});
+const stored = new Set(Object.keys(import.meta.glob('/public/schematics/*.svg', {query: '?url'})).map((path) => path.split('/').at(-1)!));
 const schema = z.strictObject({
-    /** The drawing that is needed most, opened from the top of the page. */
-    main: z.strictObject({title: z.string(), line: z.string(), url: z.url()}).optional(),
+    /** Schematics, board views and wiring drawings to pan and zoom. Copies in public/schematics, since the server for repository files refuses large repositories. */
+    schematics: z.array(z.strictObject({
+        id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+        title: z.string(),
+        text: z.array(z.string()).default([]),
+        /** What the drawing shows, for those who can't see it. */
+        alt: z.string(),
+        file: z.string().refine((name) => stored.has(name), 'is not in public/schematics'),
+        /** Width and height, in any unit. */
+        size: z.array(z.number().positive()).length(2),
+        source: link,
+    })).default([]),
     sheets: z.array(z.strictObject({
         id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
         title: z.string(),
@@ -17,8 +28,8 @@ const schema = z.strictObject({
         rows: z.array(z.array(z.string()).min(2)).min(1),
         notes: z.array(z.string()).default([]),
         code: z.string().optional(),
-        /** Where the facts come from, as close as a link can get. */
-        source: link,
+        /** Where the facts come from, as close as a link can get, or the id of a schematic on the same page. */
+        source: z.union([link, z.strictObject({title: z.string(), schematic: z.string()})]),
     })).min(1),
 });
 export type Sheets = z.infer<typeof schema>;
@@ -31,6 +42,8 @@ const all = new Map(files.map(([file, text]) => {
     if (!result.success) throw new Error(`${file}\n${z.prettifyError(result.error)}`);
     for (const {title, head, rows} of result.data.sheets)
         if (rows.some((row) => row.length > head.length)) throw new Error(`${file}: a row of "${title}" has more cells than the head.`);
+    for (const {source} of result.data.sheets)
+        if ('schematic' in source && !result.data.schematics.some((one) => one.id === source.schematic)) throw new Error(`${file}: there is no schematic "${source.schematic}".`);
     return [id, result.data] as const;
 }));
 

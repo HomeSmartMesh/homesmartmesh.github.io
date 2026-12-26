@@ -32,3 +32,6 @@ Hero, facts strip, photo story, gallery, before and after, how it works, build s
 - **PAG-07** Each page has its own title, description and share image, made from its data.
 - **PAG-08** A project with electronics can have a page "Schematics and pins", one click from its first screen. It has no
   photos, works on a phone, and each sheet links to its source. Rovi is the first example.
+- **PAG-09** Schematics, board views and wiring drawings are visible on that page. They can be moved and zoomed with
+  mouse, touch and keyboard, and a click opens them in full screen, where Escape, Close and the back button lead back.
+  Moving stays smooth with the largest drawing, and the lines are sharp when it rests.

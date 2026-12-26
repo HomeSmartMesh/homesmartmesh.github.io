@@ -1,0 +1,62 @@
+# Shown on /projects/thread-sensortag/schematics-and-pins/. Copy only what rarely changes, and link the rest.
+schematics:
+  - id: schematic
+    title: Schematic
+    text:
+      - "Version 1.1 with the colour LED, on one sheet."
+    alt: "Schematic of the tag: radio module MS88SF2, battery, two buttons, pull-ups, colour LED, debug connector, MS8607 and VEML6030."
+    file: thread-sensortag.svg
+    size: [29.70022, 21.00072]
+    source: { title: "KiCad project and manufacturing files", url: "https://github.com/HomeSmartMesh/nrf52_thread_sensortag/tree/HEAD/hardware" }
+sheets:
+  - id: debug-connector
+    title: Debug connector
+    text:
+      - "J3, 7 pins in one row. The printed adapter presses its spring pins onto it."
+    head: [Pin, Signal]
+    rows:
+      - ["1", SWDCLK]
+      - ["2", SWDIO]
+      - ["3", VCC]
+      - ["4 and 5", GND]
+      - ["6", RX]
+      - ["7", TX]
+    source: { title: "Schematic", schematic: schematic }
+  - id: pins
+    title: Pins of the radio module
+    head: [Function, "nRF52840 pin", "Pad on the MS88SF2"]
+    rows:
+      - ["Sensor bus SCL", P1.13, "2"]
+      - ["Sensor bus SDA", P1.15, "3"]
+      - [RX, P0.02, "4"]
+      - [TX, P0.29, "5"]
+      - ["LED red", P0.04, "8"]
+      - ["LED green", P0.06, "9"]
+      - ["LED blue", P0.08, "10"]
+      - ["User button S2", P1.09, "11"]
+      - ["Light sensor interrupt", P0.12, "12"]
+      - ["Reset button S1", P0.18, "23"]
+      - ["Sensor supply through JP1", P0.31, "6"]
+      - ["Sensor supply through JP2", P1.00, "19"]
+    notes:
+      - "LEDs and buttons are active when low."
+      - "The solder jumpers choose where a sensor gets its power, from the battery or from a pin. JP1 is for the MS8607, JP2 for the VEML6030."
+    source: { title: "Schematic", schematic: schematic }
+  - id: sensors
+    title: Sensors
+    head: [Sensor, Measures, "I²C address"]
+    rows:
+      - [MS8607, "Pressure and temperature", "0x76"]
+      - [MS8607, Humidity, "0x40"]
+      - [VEML6030, Light, "0x48"]
+    notes:
+      - "The newer schematic in the repository lists an LTR-308 as light sensor. The boards that exist carry a VEML6030."
+    source: { title: "Board definition of the new firmware", url: "https://github.com/HomeSmartMesh/nrf52_thread_sensortag/blob/HEAD/firmware/boards/hsm/sensortag/README.md" }
+  - id: build
+    title: Build the new firmware
+    head: [Tool, Version]
+    rows:
+      - ["nRF Connect SDK", "3.4.3"]
+      - [Board name, sensortag/nrf52840]
+    code: "west build -b sensortag/nrf52840 -d build/release sensortag/firmware/app"
+    source: { title: "Development notes, with the setup", url: "https://github.com/HomeSmartMesh/nrf52_thread_sensortag/blob/HEAD/docs/development.md" }

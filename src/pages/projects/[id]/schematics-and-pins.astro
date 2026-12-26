@@ -1,4 +1,5 @@
 ---
+import Zoom from '../../../components/Zoom.astro';
 import Page from '../../../layouts/Page.astro';
 import {projectsWithSheets, sheetsOf} from '../../../lib/sheets';
 import {href} from '../../../site';
@@ -6,7 +7,7 @@ import {href} from '../../../site';
 export const getStaticPaths = () => projectsWithSheets.map((project) => ({params: {id: project.id}, props: {project}}));
 
 const {project} = Astro.props;
-const {main, sheets} = sheetsOf(project.id)!;
+const {schematics, sheets} = sheetsOf(project.id)!;
 const drawings = import.meta.glob<{default: any}>('/src/drawings/*.astro', {eager: true});
 const shown = sheets.map((sheet) => {
     const Drawing = sheet.drawing && drawings[`/src/drawings/${sheet.drawing}.astro`]?.default;
@@ -18,17 +19,22 @@ const shown = sheets.map((sheet) => {
     return {...sheet, Drawing, blocks, rows};
 });
 ---
-<Page title={`${project.title}: schematics and pins`} description={`Schematic, pinouts, power, USB names and commands of ${project.title}.`} color={project.color}>
+<Page title={`${project.title}: schematics and pins`} description={`${[...schematics, ...sheets].map(({title}) => title).join(', ')} of ${project.title}.`} color={project.color}>
     <header>
         <p><a href={href(`projects/${project.id}/`)}>{project.title}</a></p>
         <h1>Schematics and pins</h1>
-        {main && (
-            <a class="main" href={main.url}><strong>{main.title}</strong><span>{main.line}</span></a>
-        )}
     </header>
     <div class="desk">
-        <nav aria-label="On this page"><ul>{sheets.map(({id, title}) => <li><a href={`#${id}`}>{title}</a></li>)}</ul></nav>
+        <nav aria-label="On this page"><ul>{[...schematics, ...sheets].map(({id, title}) => <li><a href={`#${id}`}>{title}</a></li>)}</ul></nav>
         <div>
+            {schematics.map(({id, title, text, alt, file, size, source}) => (
+                <section id={id}>
+                    <h2>{title}</h2>
+                    {text.map((line) => <p>{line}</p>)}
+                    <Zoom {...{id, title, alt, size}} url={href(`schematics/${file}`)} />
+                    <p class="source">Source: <a href={source.url}>{source.title}</a></p>
+                </section>
+            ))}
             {shown.map(({id, title, text, Drawing, head, rows, notes, code, source, blocks}) => (
                 <section id={id}>
                     <h2>{title}</h2>
@@ -44,7 +50,9 @@ const shown = sheets.map((sheet) => {
                     </table>
                     {notes.map((line) => <p>{line}</p>)}
                     {code && <pre><code>{code}</code></pre>}
-                    <p class="source">Source: <a href={source.url}>{source.title}</a></p>
+                    <p class="source">Source: {'schematic' in source
+                        ? <a href={href(`schematics/${schematics.find(({id}) => id === source.schematic)!.file}`)} data-see={source.schematic}>{source.title}</a>
+                        : <a href={source.url}>{source.title}</a>}</p>
                 </section>
             ))}
         </div>
@@ -57,9 +65,6 @@ const shown = sheets.map((sheet) => {
     header p a { color: inherit; }
     header :focus-visible { outline-color: #fff; }
     h1 { font-size: clamp(2.2rem, 5vw, 4rem); }
-    .main { display: inline-grid; margin-top: var(--m); padding: .9rem 1.2rem; border-radius: 4px; background: #fff; color: #131516; text-decoration: none; max-width: 34rem; }
-    .main:hover { background: #e4e8e6; }
-    .main strong { font-size: var(--title-3); }
 
     .desk { display: grid; grid-template-columns: 15rem minmax(0, 58rem); gap: var(--l); padding: 0 var(--edge) var(--l); }
     nav ul { position: sticky; top: 0; list-style: none; margin: 0; padding: var(--l) 0 0; }
@@ -67,7 +72,7 @@ const shown = sheets.map((sheet) => {
     section { padding-top: var(--l); }
     h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin-bottom: .8rem; }
     section p { max-width: 42em; margin: 0 0 1rem; }
-    section :global(svg) { display: block; width: 100%; max-width: 30rem; height: auto; margin: 0 0 1.25rem; }
+    section > :global(svg) { display: block; width: 100%; max-width: 30rem; height: auto; margin: 0 0 1.25rem; }
 
     table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; font-variant-numeric: tabular-nums; }
     th, td { text-align: left; vertical-align: top; padding: .55rem 1.25rem .55rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }

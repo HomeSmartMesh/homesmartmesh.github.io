@@ -1,0 +1,283 @@
+---
+/** A drawing to pan and zoom, in the page and in full screen. Without JavaScript, a click opens the file itself. */
+interface Props { id: string; title: string; alt: string; url: string; size: number[] }
+const {id, title, alt, url, size} = Astro.props;
+const ratio = size[0] / size[1];
+---
+<div class="place" style={`--ratio: ${ratio}`} data-place={id}>
+    <div class="viewer" data-ratio={ratio}>
+        <a class="stage" href={url} draggable="false" aria-label={`${title}, open in full screen`}>
+            <img src={url} alt={alt} loading="lazy" draggable="false" />
+        </a>
+        <div class="bar">
+            <span>{title}</span>
+            <button type="button" data-do="out" aria-label="Zoom out">−</button>
+            <button type="button" data-do="in" aria-label="Zoom in">+</button>
+            <button type="button" data-do="fit">Fit</button>
+            <button type="button" data-do="full">Full screen</button>
+        </div>
+    </div>
+</div>
+<dialog class="full" aria-label={title}></dialog>
+
+<script>
+    const most = 24;
+    const between = (low: number, value: number, high: number) => Math.min(high, Math.max(low, value));
+
+    function start(place: HTMLElement) {
+        const name = `#see-${place.dataset.place}`;
+        const dialog = place.nextElementSibling as HTMLDialogElement;
+        const viewer = place.querySelector<HTMLElement>('.viewer')!;
+        const stage = viewer.querySelector<HTMLAnchorElement>('.stage')!;
+        const image = stage.querySelector('img')!;
+        const fullButton = viewer.querySelector<HTMLButtonElement>('[data-do=full]')!;
+        const ratio = Number(viewer.dataset.ratio);
+        // At scale 1 the whole drawing fits. x and y are where its corner stands on the stage.
+        let scale = 1, x = 0, y = 0, width = 1, height = 1, stageWidth = 0, stageHeight = 0;
+        let resting = 0, moving = 0;
+
+        // Drawing all lines again takes too long for every step of a movement. So two pictures are kept: the whole drawing,
+        // and the last sharp view. While it moves they are shifted and scaled, and at rest the lines are drawn again.
+        const canvas = document.createElement('canvas'), pen = canvas.getContext('2d', {alpha: false})!;
+        const whole = document.createElement('canvas'), sharp = document.createElement('canvas');
+        let sharpAt: {scale: number; x: number; y: number} | undefined;
+        let dots = 1;
+        function lines(on: HTMLCanvasElement, wide: number, high: number, factor: number, left: number, top: number) {
+            on.width = wide;
+            on.height = high;
+            const ink = on.getContext('2d', {alpha: false})!;
+            ink.fillStyle = '#fff';
+            ink.fillRect(0, 0, wide, high);
+            ink.setTransform(factor, 0, 0, factor, left, top);
+            ink.drawImage(image, 0, 0, width, height);
+        }
+        function paint() {
+            if (!whole.width || !canvas.isConnected) return;
+            pen.fillStyle = '#fff';
+            pen.fillRect(0, 0, canvas.width, canvas.height);
+            pen.drawImage(whole, x * dots, y * dots, width * scale * dots, height * scale * dots);
+            if (!sharpAt) return;
+            const grown = scale / sharpAt.scale;
+            pen.drawImage(sharp, (x - sharpAt.x * grown) * dots, (y - sharpAt.y * grown) * dots, sharp.width * grown, sharp.height * grown);
+        }
+        function sharpen() {
+            if (!whole.width) return;
+            lines(sharp, canvas.width, canvas.height, scale * dots, x * dots, y * dots);
+            sharpAt = {scale, x, y};
+            paint();
+        }
+        function ready() {
+            const wide = Math.min(2560, 2560 * ratio);
+            whole.width = 0;
+            lines(whole, Math.round(wide), Math.round(wide / ratio), wide / width, 0, 0);
+            stage.append(canvas);
+            image.style.opacity = '0';
+            sharpen();
+        }
+
+        function show() {
+            const fit = (at: number, size: number, room: number) => size <= room ? (room - size) / 2 : between(room - size, at, 0);
+            x = fit(x, width * scale, stageWidth);
+            y = fit(y, height * scale, stageHeight);
+            clearTimeout(resting);
+            resting = window.setTimeout(sharpen, 140);
+            paint();
+            stage.classList.toggle('near', scale > 1.001);
+        }
+        function zoom(factor: number, atX = stageWidth / 2, atY = stageHeight / 2) {
+            const next = between(1, scale * factor, most);
+            x = atX - (atX - x) * next / scale;
+            y = atY - (atY - y) * next / scale;
+            scale = next;
+            show();
+        }
+        /** A step in a few pictures, so that the eye can follow. */
+        function glide(step: (part: number) => void) {
+            cancelAnimationFrame(moving);
+            const time = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 180;
+            let done = 0, began = 0;
+            const next = (now: number) => {
+                began ||= now;
+                const part = Math.min(1, (now - began + 16) / time);
+                step(part - done);
+                done = part;
+                if (part < 1) moving = requestAnimationFrame(next);
+            };
+            moving = requestAnimationFrame(next);
+        }
+        const zoomTo = (goal: number, atX?: number, atY?: number) => {
+            const by = Math.log(between(1, goal, most) / scale);
+            glide((part) => zoom(Math.exp(by * part), atX, atY));
+        };
+        function measure() {
+            const {clientWidth, clientHeight} = stage;
+            if (!clientWidth || !clientHeight) return;
+            // The same spot stays in the middle when the stage changes its size.
+            const middleX = (stageWidth / 2 - x) / (width * scale), middleY = (stageHeight / 2 - y) / (height * scale);
+            const first = !stageWidth;
+            [stageWidth, stageHeight] = [clientWidth, clientHeight];
+            width = Math.min(stageWidth, stageHeight * ratio);
+            height = width / ratio;
+            dots = Math.min(devicePixelRatio || 1, 3);
+            canvas.width = Math.round(stageWidth * dots);
+            canvas.height = Math.round(stageHeight * dots);
+            sharpAt = undefined;
+            if (!first) {
+                x = stageWidth / 2 - middleX * width * scale;
+                y = stageHeight / 2 - middleY * height * scale;
+            }
+            show();
+        }
+        new ResizeObserver(measure).observe(stage);
+        measure();
+        const loaded = () => image.naturalWidth && setTimeout(ready, 50);
+        if (image.complete) loaded();
+        else image.addEventListener('load', loaded, {once: true});
+
+        // One finger or the mouse moves the drawing, two fingers zoom it.
+        const fingers = new Map<number, {x: number; y: number}>();
+        let moved = false, from = {x: 0, y: 0}, before = {x: 0, y: 0, apart: 0};
+        function hold() {
+            const all = [...fingers.values()], box = stage.getBoundingClientRect();
+            const middle = (axis: 'x' | 'y') => all.reduce((sum, finger) => sum + finger[axis], 0) / all.length;
+            return {x: middle('x') - box.left, y: middle('y') - box.top, apart: all.length > 1 ? Math.hypot(all[0].x - all[1].x, all[0].y - all[1].y) : 0};
+        }
+        stage.addEventListener('pointerdown', (event) => {
+            if (event.button) return;
+            cancelAnimationFrame(moving);
+            if (!fingers.size) { moved = false; from = {x: event.clientX, y: event.clientY}; }
+            else moved = true;
+            fingers.set(event.pointerId, {x: event.clientX, y: event.clientY});
+            before = hold();
+        });
+        stage.addEventListener('pointermove', (event) => {
+            if (!fingers.has(event.pointerId)) return;
+            fingers.set(event.pointerId, {x: event.clientX, y: event.clientY});
+            if (!moved && Math.hypot(event.clientX - from.x, event.clientY - from.y) < 6) return;
+            moved = true;
+            stage.setPointerCapture(event.pointerId);
+            const now = hold();
+            x += now.x - before.x;
+            y += now.y - before.y;
+            if (now.apart && before.apart) zoom(now.apart / before.apart, now.x, now.y);
+            else show();
+            before = now;
+        });
+        for (const type of ['pointerup', 'pointercancel'] as const) stage.addEventListener(type, (event) => {
+            fingers.delete(event.pointerId);
+            if (fingers.size) before = hold();
+        });
+        for (const type of ['touchstart', 'touchmove'] as const) stage.addEventListener(type, (event) => {
+            if (event.touches.length > 1 && event.cancelable) event.preventDefault();
+        }, {passive: false});
+        stage.addEventListener('dragstart', (event) => event.preventDefault());
+
+        // In the page the wheel scrolls the page, unless Ctrl is held. A pinch on a touchpad arrives as a wheel with Ctrl.
+        stage.addEventListener('wheel', (event) => {
+            const pinch = event.ctrlKey || event.metaKey;
+            if (!dialog.open && !pinch) return;
+            event.preventDefault();
+            cancelAnimationFrame(moving);
+            const {left, top} = stage.getBoundingClientRect();
+            const turn = between(-60, event.deltaY * (event.deltaMode ? 20 : 1), 60);
+            zoom(Math.exp(-turn * (pinch ? .008 : .004)), event.clientX - left, event.clientY - top);
+        }, {passive: false});
+
+        function open() {
+            if (dialog.open) return;
+            place.style.height = `${place.offsetHeight}px`;
+            dialog.append(viewer);
+            dialog.showModal();
+            document.documentElement.style.overflow = 'hidden';
+            fullButton.textContent = 'Close';
+            stage.setAttribute('aria-label', 'Drawing. Plus and minus zoom, arrow keys move.');
+            stage.focus({preventScroll: true});
+            measure();
+        }
+        function ask() {
+            if (location.hash !== name) history.pushState({see: true}, '', name);
+            open();
+        }
+        // The back button closes the full screen, and closing goes back.
+        dialog.addEventListener('close', () => {
+            document.documentElement.style.overflow = '';
+            place.append(viewer);
+            place.style.height = '';
+            fullButton.textContent = 'Full screen';
+            stage.setAttribute('aria-label', `${dialog.getAttribute('aria-label')}, open in full screen`);
+            measure();
+            stage.focus({preventScroll: true});
+            if (location.hash !== name) return;
+            if (history.state?.see) history.back();
+            else history.replaceState(null, '', location.pathname + location.search);
+        });
+        addEventListener('popstate', () => {
+            if (location.hash === name) open();
+            else if (dialog.open) dialog.close();
+        });
+
+        let last = {time: 0, x: 0, y: 0};
+        stage.addEventListener('click', (event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey) { if (moved) event.preventDefault(); return; }
+            event.preventDefault();
+            if (moved && event.detail) return;
+            if (!dialog.open) return ask();
+            const twice = event.timeStamp - last.time < 350 && Math.hypot(event.clientX - last.x, event.clientY - last.y) < 24;
+            last = {time: twice ? 0 : event.timeStamp, x: event.clientX, y: event.clientY};
+            const {left, top} = stage.getBoundingClientRect();
+            if (twice) zoomTo(scale * 2.5, event.clientX - left, event.clientY - top);
+        });
+        const actions: Record<string, () => void> = {
+            in: () => zoomTo(scale * 1.6),
+            out: () => zoomTo(scale / 1.6),
+            fit: () => zoomTo(1),
+            full: () => (dialog.open ? dialog.close() : ask()),
+        };
+        for (const button of viewer.querySelectorAll<HTMLButtonElement>('[data-do]')) button.onclick = actions[button.dataset.do!];
+        viewer.addEventListener('keydown', (event) => {
+            if (event.ctrlKey || event.metaKey || event.altKey) return;
+            const action = {'+': 'in', '=': 'in', '-': 'out', '0': 'fit'}[event.key];
+            const step = {ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1]}[event.key];
+            if (action) actions[action]();
+            else if (step && scale > 1) {
+                glide((part) => {
+                    x += part * step[0] * stageWidth / 5;
+                    y += part * step[1] * stageHeight / 5;
+                    show();
+                });
+            } else return;
+            event.preventDefault();
+        });
+        for (const link of document.querySelectorAll<HTMLAnchorElement>(`[data-see="${place.dataset.place}"]`)) link.onclick = (event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+            event.preventDefault();
+            ask();
+        };
+        if (location.hash === name) open();
+    }
+    document.querySelectorAll<HTMLElement>('[data-place]').forEach(start);
+</script>
+
+<style>
+    .place { margin: 0 0 1rem; }
+    .viewer { display: grid; grid-template-rows: minmax(0, 1fr) auto; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--sheet); }
+    /* Drawings are made for white paper, also when the page is dark. */
+    .stage { display: block; position: relative; overflow: hidden; background: #fff; aspect-ratio: var(--ratio); max-height: 80vh; width: 100%; cursor: zoom-in; touch-action: pan-x pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    .stage.near { cursor: grab; touch-action: none; }
+    .stage:active { cursor: grabbing; }
+    .stage:focus-visible { outline-offset: -3px; }
+    img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .stage :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .bar { display: flex; align-items: center; gap: .4rem; padding: .4rem .5rem .4rem .9rem; }
+    .bar span { margin-right: auto; font-size: var(--small); line-height: 1.25; }
+    button { min-width: 2.75rem; min-height: 2.75rem; padding: 0 .8rem; border: 1.5px solid var(--line); border-radius: 4px; background: var(--ground); color: var(--ink); white-space: nowrap; }
+    button:hover { border-color: var(--soft); }
+
+    .full { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--sheet); color: var(--ink); }
+    .full .viewer { height: 100%; border: 0; border-radius: 0; }
+    .full .stage { aspect-ratio: auto; height: 100%; max-height: none; cursor: grab; touch-action: none; }
+    .full .stage:active { cursor: grabbing; }
+    .full .bar { padding-bottom: max(.4rem, env(safe-area-inset-bottom)); }
+    @media (max-width: 640px) { .place .bar span { display: none; } .place .bar button:last-child { margin-left: auto; } }
+    @media print { .bar { display: none; } }
+</style>

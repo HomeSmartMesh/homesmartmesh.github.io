@@ -1,0 +1,55 @@
+# Shown on /projects/simple-mesh-sensortag/schematics-and-pins/. Copy only what rarely changes, and link the rest.
+schematics:
+  - id: schematic
+    title: Schematic
+    text:
+      - "The drawing shows an APDS9960 as light sensor. The board is labelled for the MAX44009, on the same bus."
+    alt: "Schematic of the tag: nRF52832 module, light sensor, BME280, debug connector and two sizes of coin cell."
+    file: simple-mesh-sensortag.svg
+    size: [800, 500]
+    source: { title: "Eagle files of the board", url: "https://github.com/nRFMesh/nRF52_Mesh/tree/master/boards/nrf52_sensortag/pcb" }
+  - id: board-front
+    title: Board, front
+    alt: "Front of the board: BME280 and MAX44009 connectors on the left, nRF52832 module on the right, serial and debug pins below."
+    file: simple-mesh-sensortag-front.svg
+    size: [105, 78]
+    source: { title: "Eagle files of the board", url: "https://github.com/nRFMesh/nRF52_Mesh/tree/master/boards/nrf52_sensortag/pcb" }
+  - id: board-back
+    title: Board, back
+    alt: "Back of the board: the round contact of the coin cell between two plus contacts."
+    file: simple-mesh-sensortag-back.svg
+    size: [104, 77]
+    source: { title: "Eagle files of the board", url: "https://github.com/nRFMesh/nRF52_Mesh/tree/master/boards/nrf52_sensortag/pcb" }
+sheets:
+  - id: debug-pins
+    title: Serial and debug pins
+    text:
+      - "One row at the lower edge of the front, from left to right."
+    head: ["On the board", Signal]
+    rows:
+      - [Tx, "Serial, P0.06"]
+      - [Rx, "Serial, P0.07"]
+      - [G, GND]
+      - [G, GND]
+      - [V, VCC]
+      - [D, SWDIO]
+      - [C, SWCLK]
+    source: { title: "Schematic", schematic: schematic }
+  - id: pins
+    title: Pins of the nRF52832
+    head: [Function, Pin]
+    rows:
+      - ["Sensor bus SCL", P0.29]
+      - ["Sensor bus SDA", P0.30]
+      - ["Light sensor interrupt", P0.31]
+      - ["Serial TX", P0.06]
+      - ["Serial RX", P0.07]
+      - ["Free for debugging, no LED fitted", P0.11]
+    source: { title: "Board file of the firmware", url: "https://github.com/nRFMesh/nRF52_Mesh/blob/master/boards/nrf52_sensortag.h" }
+  - id: sensors
+    title: Sensors
+    head: [Sensor, Measures, "I²C address"]
+    rows:
+      - [BME280, "Temperature, humidity and pressure", "0x76"]
+      - [MAX44009, Light, "0x4A"]
+    source: { title: "Drivers of the firmware", url: "https://github.com/nRFMesh/nRF52_Mesh/tree/master/drivers" }

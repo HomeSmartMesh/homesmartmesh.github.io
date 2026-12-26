@@ -1,8 +1,13 @@
 # Shown on /projects/rovi/schematics-and-pins/. Copy only what rarely changes, and link the rest.
-main:
-  title: Control board schematic
-  line: "Yahboom YB-ERF01, version 3.0, May 2025. Compare it with the version printed on the board."
-  url: "https://cdn.jsdelivr.net/gh/HomeSmartMesh/homesmartmesh.github.io@b09d06b/content/robotics/rovi/motors-control-board/ROS-ExpansionboardV3.0-en-new-20250509.svg"
+schematics:
+  - id: control-board
+    title: Control board schematic
+    text:
+      - "Yahboom YB-ERF01, version 3.0, May 2025. Compare it with the version printed on the board."
+    alt: "Schematic of the control board on one sheet: controller, motor drivers, plugs, sensors and power supplies."
+    file: rovi-control-board.svg
+    size: [1122.6667, 793.33331]
+    source: { title: "Board at Yahboom, with the maker's notes", url: "https://www.yahboom.net/study/ROS-Driver-Board" }
 sheets:
   - id: motor-plugs
     title: Motor plugs
@@ -17,7 +22,7 @@ sheets:
       - [M4, J6, "PB0 and PB1", PA7, PA6]
     notes:
       - "Each motor has its own AM2861 driver and an nSMD150 fuse that resets itself."
-    source: { title: "Full schematic", url: "https://cdn.jsdelivr.net/gh/HomeSmartMesh/homesmartmesh.github.io@b09d06b/content/robotics/rovi/motors-control-board/ROS-ExpansionboardV3.0-en-new-20250509.svg" }
+    source: { title: "Full schematic", schematic: control-board }
   - id: other-plugs
     title: Other plugs on the board
     head: [Plug, Pin 1, Pin 2, Pin 3, Pin 4]
@@ -29,7 +34,7 @@ sheets:
       - ["CAN, J11", CANL, CANH]
       - ["LED strip, J15", "5 V", Signal, GND]
       - ["Radio receiver SBUS, U4", Signal, "5 V", GND]
-    source: { title: "Full schematic", url: "https://cdn.jsdelivr.net/gh/HomeSmartMesh/homesmartmesh.github.io@b09d06b/content/robotics/rovi/motors-control-board/ROS-ExpansionboardV3.0-en-new-20250509.svg" }
+    source: { title: "Full schematic", schematic: control-board }
   - id: controller
     title: Pins of the controller
     text:

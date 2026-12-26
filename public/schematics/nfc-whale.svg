@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 740" width="1080" height="740">
+<title>Whale harness layout</title>
+<rect width="1080" height="740" fill="#fbf8f2"/>
+<text x="30.0" y="44.0" font-family="Segoe UI,Arial,sans-serif" font-size="26" font-weight="700" fill="#17313a" text-anchor="start">Harness in the whale layout</text>
+<text x="30.0" y="72.0" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#3d5560" text-anchor="start">Placement first. The I²C wires get shorter, the 5 V pair gets longer, and the battery lead with its switch stays at the head.</text>
+<polygon points="519.88,290.00 519.82,280.01 519.65,272.97 519.36,266.75 518.95,261.01 518.43,255.61 517.79,250.47 517.04,245.55 516.17,240.80 515.19,236.22 514.09,231.78 512.88,227.46 511.55,223.27 510.11,219.19 508.56,215.21 506.89,211.34 505.11,207.56 503.21,203.88 501.20,200.29 499.08,196.79 496.85,193.38 494.50,190.05 492.05,186.81 489.48,183.65 486.80,180.57 484.01,177.58 481.12,174.67 478.11,171.85 474.99,169.10 471.76,166.44 468.42,163.86 464.98,161.36 461.42,158.94 457.76,156.61 453.98,154.35 450.10,152.18 446.10,150.09 442.00,148.09 437.78,146.16 433.45,144.33 429.01,142.57 424.45,140.90 419.78,139.31 414.98,137.80 410.07,136.39 405.03,135.05 399.85,133.80 394.55,132.64 389.10,131.56 383.50,130.56 377.74,129.65 371.81,128.83 365.69,128.10 359.35,127.45 352.78,126.88 345.91,126.40 338.70,126.01 331.04,125.71 322.73,125.49 313.34,125.36 300.00,125.32 281.35,125.36 270.39,125.47 261.22,125.66 253.05,125.92 245.55,126.26 238.57,126.67 231.99,127.16 225.74,127.73 219.78,128.37 214.06,129.08 208.57,129.87 203.28,130.74 198.18,131.68 193.24,132.70 188.47,133.79 183.84,134.95 179.36,136.20 175.01,137.51 170.79,138.91 166.70,140.38 162.73,141.92 158.88,143.55 155.14,145.24 151.52,147.02 148.01,148.87 144.61,150.80 141.31,152.81 138.12,154.89 135.04,157.05 132.05,159.29 129.17,161.61 126.39,164.02 123.72,166.50 121.14,169.06 118.66,171.71 116.28,174.45 114.00,177.26 111.82,180.17 109.73,183.17 107.75,186.26 105.86,189.44 104.07,192.72 102.38,196.11 100.78,199.60 99.28,203.20 97.88,206.91 96.57,210.76 95.36,214.73 94.25,218.85 93.23,223.12 92.32,227.56 91.49,232.20 90.77,237.07 90.14,242.19 89.61,247.63 89.17,253.46 88.84,259.82 88.59,266.96 88.45,275.48 88.40,290.00 88.45,304.52 88.59,313.04 88.84,320.18 89.17,326.54 89.61,332.37 90.14,337.81 90.77,342.93 91.49,347.80 92.32,352.44 93.23,356.88 94.25,361.15 95.36,365.27 96.57,369.24 97.88,373.09 99.28,376.80 100.78,380.40 102.38,383.89 104.07,387.28 105.86,390.56 107.75,393.74 109.73,396.83 111.82,399.83 114.00,402.74 116.28,405.55 118.66,408.29 121.14,410.94 123.72,413.50 126.39,415.98 129.17,418.39 132.05,420.71 135.04,422.95 138.12,425.11 141.31,427.19 144.61,429.20 148.01,431.13 151.52,432.98 155.14,434.76 158.88,436.45 162.73,438.08 166.70,439.62 170.79,441.09 175.01,442.49 179.36,443.80 183.84,445.05 188.47,446.21 193.24,447.30 198.18,448.32 203.28,449.26 208.57,450.13 214.06,450.92 219.78,451.63 225.74,452.27 231.99,452.84 238.57,453.33 245.55,453.74 253.05,454.08 261.22,454.34 270.39,454.53 281.35,454.64 300.00,454.68 313.34,454.64 322.73,454.51 331.04,454.29 338.70,453.99 345.91,453.60 352.78,453.12 359.35,452.55 365.69,451.90 371.81,451.17 377.74,450.35 383.50,449.44 389.10,448.44 394.55,447.36 399.85,446.20 405.03,444.95 410.07,443.61 414.98,442.20 419.78,440.69 424.45,439.10 429.01,437.43 433.45,435.67 437.78,433.84 442.00,431.91 446.10,429.91 450.10,427.82 453.98,425.65 457.76,423.39 461.42,421.06 464.98,418.64 468.42,416.14 471.76,413.56 474.99,410.90 478.11,408.15 481.12,405.33 484.01,402.42 486.80,399.43 489.48,396.35 492.05,393.19 494.50,389.95 496.85,386.62 499.08,383.21 501.20,379.71 503.21,376.12 505.11,372.44 506.89,368.66 508.56,364.79 510.11,360.81 511.55,356.73 512.88,352.54 514.09,348.22 515.19,343.78 516.17,339.20 517.04,334.45 517.79,329.53 518.43,324.39 518.95,318.99 519.36,313.25 519.65,307.03 519.82,299.99" fill="#2f8f95" stroke="#1f6b70" stroke-width="2" fill-opacity="0.12"/>
+<rect x="233.8" y="170.4" width="153.6" height="239.2" rx="3" fill="#fff0d3" stroke="#ad7938" stroke-width="2" />
+<rect x="98.5" y="246.3" width="135.2" height="87.4" rx="3" fill="#e2ebfb" stroke="#627fa0" stroke-width="2" />
+<rect x="415.0" y="234.8" width="82.8" height="110.4" rx="3" fill="#e1f1f0" stroke="#50827f" stroke-width="2" />
+<rect x="134.4" y="354.4" width="90.2" height="48.3" rx="3" fill="#e6e1f0" stroke="#6c5a92" stroke-width="2" />
+<rect x="201.6" y="196.6" width="196.9" height="186.8" rx="5" fill="none" stroke="#b1594b" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="421.44" cy="329.1" r="4" fill="#50827f"/>
+<text x="429.4" y="333.1" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="600" fill="#50827f" text-anchor="start">5V</text>
+<circle cx="421.44" cy="317.6" r="4" fill="#50827f"/>
+<text x="429.4" y="321.6" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="600" fill="#50827f" text-anchor="start">G</text>
+<circle cx="421.44" cy="305.64" r="4" fill="#50827f"/>
+<text x="429.4" y="309.6" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="600" fill="#50827f" text-anchor="start">3V3</text>
+<circle cx="421.44" cy="294.14" r="4" fill="#50827f"/>
+<text x="429.4" y="298.1" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="600" fill="#50827f" text-anchor="start">4</text>
+<circle cx="421.44" cy="282.18" r="4" fill="#50827f"/>
+<text x="429.4" y="286.2" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="600" fill="#50827f" text-anchor="start">3</text>
+<rect x="380.64" y="306.7" width="8" height="8" fill="#e0b64a" stroke="#8a6d2b"/>
+<rect x="380.64" y="295.2" width="8" height="8" fill="#e0b64a" stroke="#8a6d2b"/>
+<rect x="380.64" y="283.7" width="8" height="8" fill="#e0b64a" stroke="#8a6d2b"/>
+<rect x="380.64" y="272.2" width="8" height="8" fill="#e0b64a" stroke="#8a6d2b"/>
+<path d="M384.6 310.7 L403.5 310.7 L408.1 317.6 L421.4 317.6" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M384.6 299.2 L403.5 299.2 L408.1 305.6 L421.4 305.6" fill="none" stroke="#d33" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M384.6 287.7 L403.5 287.7 L408.1 294.1 L421.4 294.1" fill="none" stroke="#2a2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M384.6 276.2 L403.5 276.2 L408.1 282.2 L421.4 282.2" fill="none" stroke="#26c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M198.8 262.4 L244.8 271.6 L244.8 336.0 L401.2 336.0 L412.7 329.1 L421.4 329.1" fill="none" stroke="#7a3fb0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 0"/>
+<path d="M198.8 267.9 L244.8 277.1 L244.8 341.5 L401.2 341.5 L412.7 340.1 L421.4 317.6" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 0"/>
+<text x="192.8" y="252.4" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#627fa0" text-anchor="end">5V / G out</text>
+<path d="M242.5 409.6 L233.3 418.8 L180.4 418.8 L180.4 402.7" fill="none" stroke="#d33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M180.4 354.4 L180.4 342.9 L162.0 333.7" fill="none" stroke="#d33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M247.1 409.6 L247.1 425.7 L125.2 425.7 L125.2 345.2 L152.8 333.7" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="143.4" y="326.7" width="28" height="12" fill="#f4f4f4" stroke="#777"/>
+<text x="157.4" y="321.7" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#555" text-anchor="middle">JST-PH</text>
+<text x="30.0" y="500.0" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#17313a" text-anchor="start">Estimated runs · measure the actual pads and pins before cutting</text>
+<text x="30.0" y="532.0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#17313a" text-anchor="start">I²C + power to PN532</text>
+<text x="260.0" y="532.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">G · 3V3 · SDA (4) · SCL (3)</text>
+<text x="260.0" y="550.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">about 30–40 mm each, with a drop of 12 mm</text>
+<text x="700.0" y="532.0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#2a7a3a" text-anchor="start">shorten</text>
+<text x="30.0" y="582.0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#17313a" text-anchor="start">5 V pair to ESP32</text>
+<text x="260.0" y="582.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">Charger 5V / G to ESP32 5V / G</text>
+<text x="260.0" y="600.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">about 70–80 mm, over the battery and under the reader</text>
+<text x="700.0" y="582.0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#b1594b" text-anchor="start">lengthen</text>
+<text x="30.0" y="632.0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#17313a" text-anchor="start">Battery lead</text>
+<text x="260.0" y="632.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">Pack + through the floor switch, pack − direct</text>
+<text x="260.0" y="650.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">about 40–50 mm to the JST-PH</text>
+<text x="700.0" y="632.0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#555" text-anchor="start">reuse</text>
+<text x="30.0" y="690.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">Lead exit: place the pouch so its leads leave from the head-side corner on the face side. Flip the pouch if needed.</text>
+<text x="30.0" y="706.2" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">A plug on the 5 V pair (as in the V2 notes) lets the ESP32 come out for USB programming.</text>
+<path d="M780 130h26" stroke="#d33" stroke-width="3"/>
+<text x="814.0" y="135.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#3d5560" text-anchor="start">battery + and 3V3</text>
+<path d="M780 154h26" stroke="#222" stroke-width="3"/>
+<text x="814.0" y="159.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#3d5560" text-anchor="start">ground</text>
+<path d="M780 178h26" stroke="#7a3fb0" stroke-width="3"/>
+<text x="814.0" y="183.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#3d5560" text-anchor="start">5 V</text>
+<path d="M780 202h26" stroke="#2a2" stroke-width="3"/>
+<text x="814.0" y="207.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#3d5560" text-anchor="start">SDA</text>
+<path d="M780 226h26" stroke="#26c" stroke-width="3"/>
+<text x="814.0" y="231.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#3d5560" text-anchor="start">SCL</text>
+</svg>
