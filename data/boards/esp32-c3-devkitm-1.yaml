@@ -1,0 +1,13 @@
+id: esp32-c3-devkitm-1
+title: ESP32-C3-DevKitM-1
+chip: esp32-c3
+order: 130
+maker: Espressif
+buttons: 1
+light: Colour light
+usb: Micro-USB
+memory: 4 MB flash
+source:
+  name: Espressif
+  url: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html
+  read: 2026-12-26

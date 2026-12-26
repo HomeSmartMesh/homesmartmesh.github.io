@@ -1,0 +1,27 @@
+id: esp32-c3
+title: ESP32-C3
+family: esp32-c
+order: 60
+arch: RISC-V
+core: 32-bit RISC-V
+cores: 1
+mhz: 160
+coremark: 483
+ram: 400
+sleepRam: 8
+flash: up to 8 MB inside, 16 MB outside
+wifi: Wi-Fi 4, 2.4 GHz
+bluetooth: 5, LE
+uart: "2"
+spi: "1"
+i2c: "1"
+i2s: "1"
+can: "1"
+usbSerial: true
+pins: 22
+analogIn: 6
+asleep: 5
+source:
+  name: Espressif datasheet, version 2.5
+  url: https://documentation.espressif.com/esp32-c3_datasheet_en.pdf
+  read: 2026-12-26

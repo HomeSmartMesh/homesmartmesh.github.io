@@ -1,0 +1,19 @@
+id: dwm1001
+title: DWM1001-DEV
+chip: nrf52832
+order: 150
+maker: Qorvo
+buttons: 1
+light: LEDs
+motion: 3 axes
+uwb: true
+power: charger
+usb: Micro-USB
+more:
+  - Programmer on the board
+  - Fits on a Raspberry Pi
+pins: indoor-positioning
+source:
+  name: Qorvo
+  url: https://www.qorvo.com/products/p/DWM1001-DEV
+  read: 2026-12-26

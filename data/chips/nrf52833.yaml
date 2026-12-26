@@ -1,0 +1,27 @@
+id: nrf52833
+title: nRF52833
+family: nrf52
+order: 140
+arch: Arm
+core: Arm Cortex-M4
+cores: 1
+mhz: 64
+coremark: 217
+fpu: true
+ram: 128
+sleepRam: all
+flash: 512 KB inside
+bluetooth: 5.1, LE with direction finding
+thread: true
+uart: "2"
+spi: "4"
+i2c: "2"
+i2s: "1"
+usb: Full speed
+pins: 42
+analogIn: 8
+asleep: 1.5
+source:
+  name: Nordic product specification
+  url: https://docs.nordicsemi.com/bundle/ps_nrf52833/page/keyfeatures_html5.html
+  read: 2026-12-26

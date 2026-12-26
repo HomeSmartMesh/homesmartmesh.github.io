@@ -1,0 +1,13 @@
+---
+import {blockClass, say} from '../lib/compare';
+/** A block diagram drawn from the data. Missing blocks stay in their place, dashed. */
+const {item, zones, arch} = Astro.props as {item: any; zones: {title: string; blocks: [string, (item: any) => any][]}[]; arch: string};
+---
+<div class={`diagram ${arch}`}>
+    {zones.map(({title, blocks}) => (
+        <div class="zone">
+            <h3>{title}</h3>
+            {blocks.map(([name, value]) => <p class={`block ${blockClass(value(item))}`}><span>{name}</span> <b>{say(value(item))}</b></p>)}
+        </div>
+    ))}
+</div>

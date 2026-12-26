@@ -1,5 +1,5 @@
 ---
-import {domains, statusOf, termsOf, type Project} from '../lib/db';
+import {domains, namedBy, statusOf, type Project} from '../lib/db';
 import {href} from '../site';
 import Out from './Out.astro';
 
@@ -12,7 +12,7 @@ const repositories = code ? project.links.filter(({url}) => /^https:\/\/github\.
     {project.facts.map(({label, value}) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
     <div>
         <dt>Made with</dt>
-        <dd>{termsOf(project).map((term, i) => <Fragment>{i > 0 && ', '}<a href={href(`${term.kind}/${term.id}/`)}>{term.title}</a></Fragment>)}</dd>
+        <dd>{namedBy(project).map((term, i) => <Fragment>{i > 0 && ', '}<a href={href(`${term.kind}/${term.id}/`)}>{term.title}</a></Fragment>)}</dd>
     </div>
     <div>
         <dt>Kind</dt>

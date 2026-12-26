@@ -1,0 +1,26 @@
+id: stm32f103rc
+title: STM32F103RC
+family: stm32f1
+order: 190
+arch: Arm
+core: Arm Cortex-M3
+cores: 1
+mhz: 72
+coremark: null
+ram: 48
+flash: 256 KB inside
+uart: "5"
+spi: "3"
+i2c: "2"
+i2s: 2, shared with SPI
+can: "1"
+usb: Full speed
+pins: 51
+analogIn: 16
+analogOut: 2
+motorPwm: true
+asleep: 3.6
+source:
+  name: ST datasheet DS5792, revision 13
+  url: https://www.st.com/resource/en/datasheet/stm32f103rc.pdf
+  read: 2026-12-26

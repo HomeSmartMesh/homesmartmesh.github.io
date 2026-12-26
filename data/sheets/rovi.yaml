@@ -38,7 +38,7 @@ sheets:
   - id: controller
     title: Pins of the controller
     text:
-      - "The schematic names two possible chips, APM32E103RET6 and STM32F103RCT6."
+      - "The schematic names two possible chips, APM32E103RET6 and STM32F103RCT6. Rovi has the STM32."
     head: [Function, Pins]
     rows:
       - ["PWM servos S1 to S4", "PC3, PC2, PC1, PC0"]

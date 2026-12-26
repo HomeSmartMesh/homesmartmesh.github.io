@@ -1,0 +1,63 @@
+---
+import '../../styles/catalog.css';
+import Filters from '../../components/Filters.astro';
+import Glyph from '../../components/Glyph.astro';
+import Page from '../../layouts/Page.astro';
+import {boards, boardsWith, chipOf, chips, extensions} from '../../lib/catalog';
+import {boardFilter, displayOf, lightsOf, powerOf, radiosOf, sensesOf} from '../../lib/compare';
+import {parts, projects, projectsWith, usedTerms} from '../../lib/db';
+import {href} from '../../site';
+
+const used = chips.filter((chip) => boardsWith(chip).length);
+const data = {chips: used, boards};
+const term = (id: string) => parts.find((part) => part.id === id)!;
+const project = (id: string) => {
+    const found = projects.find((one) => one.id === id);
+    if (!found) throw new Error(`data/extensions.yaml: unknown project "${id}".`);
+    return found;
+};
+for (const {part} of extensions) if (part && !usedTerms.some(({id}) => id === part)) throw new Error(`data/extensions.yaml: "${part}" has no page.`);
+---
+<Page title="Boards I use" description="The controller boards behind the projects, with their chip, display, buttons, sensors and power, and the extension boards next to them.">
+    <div class="catalog" id="catalog" data-view="boards">
+        <Filters view="boards" title="Boards I use" line="Each board brings a chip and adds something to it, such as a display or a battery." filter={boardFilter(used)} />
+        <div class="table board-table" role="table" aria-label="Controller boards" id="table">
+            <div class="head" role="row">{['Board', 'Chip', 'Display', 'Buttons, light', 'Senses, sound', 'Power', 'Used in'].map((name) => <span role="columnheader">{name}</span>)}</div>
+            <div role="rowgroup">
+                {boards.map((board) => {
+                    const chip = chipOf(board);
+                    const cells: [string, string | null | undefined][] = [['Display', displayOf(board)], ['Buttons, light', lightsOf(board)], ['Senses, sound', sensesOf(board)], ['Power', powerOf(board)]];
+                    const found = projectsWith(term(board.id));
+                    return (
+                        <div class="row" role="row" data-id={board.id} data-used>
+                            <div role="cell" class="who"><input type="checkbox" value={board.id} aria-label={`Compare ${board.title}`} data-compare hidden /><div><a href={href(`parts/${board.id}/`)}>{board.title}</a><span class="why"></span></div></div>
+                            <div role="cell" class="chip"><Glyph chip={chip} /><div><a href={href(`parts/${chip.id}/`)}>{chip.title}</a><span class="soft">{radiosOf(chip).map((radio) => radio.replace(/ \d.*/, '')).join(', ')}</span></div></div>
+                            {cells.map(([name, value]) => <div role="cell" data-name={name}>{value === null ? <span class="soft">Not confirmed</span> : value || <span class="soft">–</span>}</div>)}
+                            <div role="cell" data-name="Used in"><div>{found.map(({id, title}, i) => <>{i > 0 && ', '}<a href={href(`projects/${id}/`)}>{title}</a></>)}{!found.length && <span class="soft">–</span>}</div></div>
+                        </div>
+                    );
+                })}
+            </div>
+        </div>
+        <section id="compare" aria-label="Comparison" hidden></section>
+        <section class="extensions" aria-labelledby="extensions">
+            <h2 id="extensions">Extension boards</h2>
+            <p>They run no program of their own and need a controller board next to them.</p>
+            <table>
+                <thead><tr><th scope="col">Board</th><th scope="col">What it does</th><th scope="col">Connected by</th><th scope="col">Used in</th></tr></thead>
+                <tbody>
+                    {extensions.map(({title, does, connected, part, project: id}) => (
+                        <tr>
+                            <th scope="row">{part ? <a href={href(`parts/${part}/`)}>{title}</a> : title}</th>
+                            <td data-name="What it does">{does}</td>
+                            <td data-name="Connected by">{connected ?? <span class="soft">Not confirmed</span>}</td>
+                            <td data-name="Used in"><a href={href(`projects/${id}/`)}>{project(id).title}</a></td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </section>
+    </div>
+    <script type="application/json" id="data" is:inline set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />
+</Page>
+<script>import '../../lib/catalog-page';</script>

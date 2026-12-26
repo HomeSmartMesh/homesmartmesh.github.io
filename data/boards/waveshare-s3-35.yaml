@@ -1,0 +1,24 @@
+id: waveshare-s3-35
+title: Waveshare 3.5-inch display
+chip: esp32-s3
+order: 100
+maker: Waveshare
+display:
+  inch: 3.5
+  text: 3.5-inch colour, 320 × 480
+  touch: true
+buttons: 2
+light: null
+camera: Plug for a camera
+motion: 6 axes
+sound: Microphone, speaker plug
+power: charger
+usb: USB-C
+memory: 16 MB flash, 8 MB extra RAM
+card: true
+more:
+  - Clock chip
+source:
+  name: Waveshare
+  url: https://www.waveshare.com/esp32-s3-touch-lcd-3.5.htm
+  read: 2026-12-26

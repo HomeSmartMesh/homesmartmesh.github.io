@@ -1,0 +1,18 @@
+id: dwm3001cdk
+title: DWM3001CDK
+chip: nrf52833
+order: 180
+maker: Qorvo
+buttons: 1
+light: LEDs
+motion: 3 axes
+uwb: true
+power: plug
+usb: Two Micro-USB
+more:
+  - Programmer on the board
+  - Fits on a Raspberry Pi
+source:
+  name: Qorvo
+  url: https://www.qorvo.com/products/p/DWM3001CDK
+  read: 2026-12-26

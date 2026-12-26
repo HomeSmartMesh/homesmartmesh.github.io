@@ -1,0 +1,34 @@
+id: esp32-s3
+title: ESP32-S3
+family: esp32-s
+order: 30
+arch: Xtensa
+core: Xtensa LX7
+cores: 2
+mhz: 240
+coremark: 1330
+companion: ULP, RISC-V or simple
+fpu: true
+special: Vector instructions
+ram: 512
+sleepRam: 16
+extraRam: up to 16 MB inside, more outside
+flash: up to 8 MB inside, more outside
+wifi: Wi-Fi 4, 2.4 GHz
+bluetooth: 5, LE
+uart: "3"
+spi: "2"
+i2c: "2"
+i2s: "2"
+can: "1"
+usb: Full speed
+pins: 45
+analogIn: 20
+touch: 14
+camera: DVP
+motorPwm: true
+asleep: 7
+source:
+  name: Espressif datasheet, version 2.2
+  url: https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+  read: 2026-12-26

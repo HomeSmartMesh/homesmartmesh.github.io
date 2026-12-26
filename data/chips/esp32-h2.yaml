@@ -1,0 +1,28 @@
+id: esp32-h2
+title: ESP32-H2
+family: esp32-h
+order: 100
+arch: RISC-V
+core: 32-bit RISC-V
+cores: 1
+mhz: 96
+coremark: 303
+ram: 320
+sleepRam: 4
+flash: 2 or 4 MB inside
+bluetooth: 5.3, LE
+thread: true
+uart: "2"
+spi: "1"
+i2c: "2"
+i2s: "1"
+can: "1"
+usbSerial: true
+pins: 19
+analogIn: 5
+motorPwm: true
+asleep: 7
+source:
+  name: Espressif datasheet, version 1.3
+  url: https://documentation.espressif.com/esp32-h2_datasheet_en.pdf
+  read: 2026-12-26

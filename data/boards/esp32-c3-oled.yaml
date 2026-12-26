@@ -1,0 +1,17 @@
+id: esp32-c3-oled
+title: ESP32-C3 with small display
+chip: esp32-c3
+order: 110
+maker: Several
+display:
+  inch: 0.42
+  text: 0.42-inch one colour, 72 × 40
+buttons: 1
+light: One LED
+usb: USB-C
+memory: null
+pins: esp32-c3
+source:
+  name: ESP32Home
+  url: https://github.com/ESP32Home/oled_042
+  read: 2026-12-26

@@ -1,0 +1,41 @@
+---
+import type {Filter} from '../lib/compare';
+import {steps} from '../lib/compare';
+import {href} from '../site';
+/** The tabs, the title and the filters above a table of chips or boards. Without JavaScript only the filters are missing. */
+const {view, title, line, filter} = Astro.props as {view: 'chips' | 'boards'; title: string; line: string; filter: Filter<any>};
+const tabs = [['chips', 'Chips'], ['boards', 'Boards']];
+---
+<nav class="tabs" aria-label="Chips or boards">{tabs.map(([id, name]) => <a href={href(`${id}/`)} aria-current={id === view ? 'page' : undefined}>{name}</a>)}</nav>
+<h1>{title}</h1>
+<p class="lead">{line}</p>
+<form class="filters" id="filters" aria-label={`Filter ${view}`} hidden>
+    <div class="line presets" role="group" aria-label="Start with">{filter.presets.map(({title}) => <button type="button" data-preset={title}>{title}</button>)}</div>
+    <div class="line">
+        <div class="drops">
+            {filter.drops.map(({id, title, groups}) => (
+                <details data-drop={id}>
+                    <summary><span>{title}</span></summary>
+                    <div class="pop">
+                        {groups.map((group) => (
+                            <fieldset>
+                                <legend class:list={{say: !group.title}}>{group.title ?? title}</legend>
+                                {group.wishes.map((wish) => <label><input type="checkbox" value={wish.id} data-wish />{wish.title}<small></small></label>)}
+                            </fieldset>
+                        ))}
+                    </div>
+                </details>
+            ))}
+        </div>
+        {filter.limits.filter(({id}) => id !== 'ram').map(({id, title}) => (
+            <div class="slider"><label for={id}>{title}</label><input id={id} type="range" min="0" max={steps[id].length - 1} step="1" value="0" data-limit /><output id={`${id}-says`} for={id}>any</output></div>
+        ))}
+        <button type="button" class="reset" id="reset" disabled>Reset filters</button>
+    </div>
+    <div class="status">
+        <p id="answer" role="status"></p>
+        {view === 'chips' && <a class="button" id="to-boards" href={href('boards/')} hidden></a>}
+        <label><input type="checkbox" id="only" />Show only what fits</label>
+        <slot />
+    </div>
+</form>

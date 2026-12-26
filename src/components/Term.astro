@@ -1,16 +1,20 @@
 ---
+import {chips, familyOf} from '../lib/catalog';
 import type {Term} from '../lib/db';
 import {projectsWith} from '../lib/db';
+import {href} from '../site';
 import Page from '../layouts/Page.astro';
 import SheetsLink from './SheetsLink.astro';
 import Wall from './Wall.astro';
 const {term} = Astro.props as {term: Term};
 const found = projectsWith(term);
+const family = term.kind === 'parts' ? chips.filter((chip) => familyOf(chip).page === term.id) : [];
 ---
 <Page title={term.title} description={`${term.line} Used in ${found.map(({title}) => title).join(', ')}.`}>
     <div>
         <h1>{term.title}</h1>
         <p>{term.line} Used in {found.length === 1 ? 'one project' : `${found.length} projects`}.</p>
+        {family.length > 0 && <p class="family">Chips: {family.map(({id, title}, i) => <>{i > 0 && ', '}<a href={href(`parts/${id}/`)}>{title}</a></>)}</p>}
         <SheetsLink of={term} />
     </div>
     <Wall projects={found} />

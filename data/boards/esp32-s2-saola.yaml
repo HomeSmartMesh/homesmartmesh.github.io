@@ -1,0 +1,13 @@
+id: esp32-s2-saola
+title: ESP32-S2-Saola-1
+chip: esp32-s2
+order: 80
+maker: Espressif
+buttons: 1
+light: Colour light
+usb: Micro-USB
+memory: 4 MB flash, 2 MB extra RAM
+source:
+  name: Espressif
+  url: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s2/esp32-s2-saola-1/user_guide_v1.2.html
+  read: 2026-12-26

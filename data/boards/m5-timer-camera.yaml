@@ -1,0 +1,18 @@
+id: m5-timer-camera
+title: M5 Timer Camera
+chip: esp32
+order: 50
+maker: M5Stack
+light: One LED
+camera: 3 megapixels, 120° view
+power: battery
+battery: 270
+usb: USB-C
+memory: 4 MB flash, 8 MB extra RAM
+more:
+  - Clock chip that wakes it
+  - Grove plug
+source:
+  name: M5Stack
+  url: https://docs.m5stack.com/en/unit/timercam_f
+  read: 2026-12-26

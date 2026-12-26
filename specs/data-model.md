@@ -10,7 +10,9 @@ for the browser. Nothing else holds facts.
 | Entity | What it is | Examples |
 | --- | --- | --- |
 | Project | Something that was built | NFC Whale, Rovi, Retro Light |
-| Part | Hardware used by projects | M5 Atom Lite, RPLidar A1 |
+| Chip | A microcontroller, one file in `data/chips` | ESP32-C3, nRF52840 |
+| Board | A controller board with a chip, one file in `data/boards` | M5 Atom Lite, Blue Pill |
+| Part | Other hardware used by projects | RPLidar A1, NTAG215 |
 | Topic | A technology or protocol | Zigbee, Thread, ROS 2, NFC |
 | Photo | A picture with its meaning | see [photos](photos.md) |
 | Note | Know-how that is not one project | Thread field notes |
@@ -38,7 +40,7 @@ The values illustrate the format and are not checked project data.
 
 - **DAT-01** Each entity has a schema. The build fails on an unknown field, value or reference.
 - **DAT-02** Links between entities are stored once. The reverse is derived, so a part lists the
-  projects that use it.
+  projects that use it. A project names its board, and the board names its chip.
 - **DAT-03** Filter values come from controlled lists. A new value is added on purpose.
 - **DAT-04** Only id, title, line, domain, status and cover are required. The site hides missing
   fields instead of showing empty ones.

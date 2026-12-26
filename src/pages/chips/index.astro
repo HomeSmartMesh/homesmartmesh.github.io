@@ -1,0 +1,48 @@
+---
+import '../../styles/catalog.css';
+import Filters from '../../components/Filters.astro';
+import Glyph from '../../components/Glyph.astro';
+import Page from '../../layouts/Page.astro';
+import {boards, boardsWith, chips, familyOf} from '../../lib/catalog';
+import {chipFilter, kb, place, radiosOf, scale} from '../../lib/compare';
+import {href} from '../../site';
+
+const unused = chips.filter((chip) => !boardsWith(chip).length).length;
+const data = {chips, boards: boards.map(({id, chip}) => ({id, chip}))};
+---
+<Page title="Chips I use" description="The microcontrollers behind the projects, side by side: cores, RAM, radio and the boards that carry them.">
+    <div class="catalog" id="catalog" data-view="chips">
+        <Filters view="chips" title="Chips I use" line="The microcontrollers behind my projects, side by side." filter={chipFilter}>
+            <label><input type="checkbox" id="all" />Add {unused} chips I have not used</label>
+        </Filters>
+        <div class="table chips" role="table" aria-label="Chips" id="table">
+            <div class="head" role="row">
+                <span role="columnheader">Supplier</span><span role="columnheader">Chip</span><span role="columnheader">Cores</span>
+                <div class="scale" role="columnheader">
+                    <label for="ram" id="ram-says">RAM</label>
+                    <input id="ram" type="range" min={scale.min} max={scale.max} step="0.01" value={scale.min} hidden />
+                    <div class="ticks" aria-hidden="true">{scale.ticks.map((size) => <span style={`left:${place(size)}%`}>{kb(size)}</span>)}</div>
+                </div>
+                <span role="columnheader" class="wide">Radio</span><span role="columnheader" class="wide">Boards</span>
+            </div>
+            <div role="rowgroup">
+                {chips.map((chip) => {
+                    const own = boardsWith(chip), family = familyOf(chip), inside = place(chip.ram) > 80;
+                    return (
+                        <div class="row" role="row" data-id={chip.id} data-used={own.length ? '' : undefined} hidden={!own.length}>
+                            <div role="cell" class="supplier"><b>{family.maker}</b><span>{family.title}</span></div>
+                            <div role="cell" class="who"><input type="checkbox" value={chip.id} aria-label={`Compare ${chip.title}`} data-compare hidden /><div><a href={href(`parts/${chip.id}/`)}>{chip.title}</a><span class="why"></span></div></div>
+                            <div role="cell" class="cores"><Glyph chip={chip} /><span>{chip.cores} × {chip.arch}<br />{chip.mhz} MHz{chip.companion && <><br />+ helper</>}</span></div>
+                            <div role="cell" class="ram"><div class={`bar ${chip.arch}`} style={`width:${place(chip.ram)}%`} /><span class:list={['size', {inside}]} style={`left:${place(chip.ram)}%`}>{kb(chip.ram)}{chip.extraRam && <em> + extra</em>}</span></div>
+                            <div role="cell" class="radios">{radiosOf(chip).map((radio) => <span>{radio}</span>)}{!radiosOf(chip).length && <span class="soft">No radio</span>}</div>
+                            <div role="cell" class="boards"><div>{own.map(({id, title}, i) => <>{i > 0 && ', '}<a href={href(`parts/${id}/`)}>{title}</a></>)}{!own.length && <span class="soft">Not used yet</span>}</div></div>
+                        </div>
+                    );
+                })}
+            </div>
+        </div>
+        <section id="compare" aria-label="Comparison" hidden></section>
+    </div>
+    <script type="application/json" id="data" is:inline set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />
+</Page>
+<script>import '../../lib/catalog-page';</script>

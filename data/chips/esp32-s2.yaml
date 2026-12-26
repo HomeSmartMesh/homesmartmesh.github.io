@@ -1,0 +1,31 @@
+id: esp32-s2
+title: ESP32-S2
+family: esp32-s
+order: 20
+arch: Xtensa
+core: Xtensa LX7
+cores: 1
+mhz: 240
+coremark: 543
+companion: ULP, RISC-V or simple
+ram: 320
+sleepRam: 16
+extraRam: up to 2 MB inside, more outside
+flash: up to 4 MB inside, more outside
+wifi: Wi-Fi 4, 2.4 GHz
+uart: "2"
+spi: "2"
+i2c: "2"
+i2s: "1"
+can: "1"
+usb: Full speed
+pins: 43
+analogIn: 20
+analogOut: 2
+touch: 14
+camera: DVP
+asleep: 20
+source:
+  name: Espressif datasheet, version 1.9
+  url: https://documentation.espressif.com/esp32-s2_datasheet_en.pdf
+  read: 2026-12-26

@@ -1,0 +1,34 @@
+id: esp32-p4
+title: ESP32-P4
+family: esp32-p
+order: 120
+arch: RISC-V
+core: 32-bit RISC-V
+cores: 2
+mhz: 400
+coremark: 2768
+companion: RISC-V, 40 MHz
+fpu: true
+special: Vector instructions, H.264 video, MIPI display
+ram: 768
+sleepRam: 32
+extraRam: 16 or 32 MB inside
+flash: outside, up to 64 MB
+ethernet: 100 Mbit/s
+uart: 5 + 1 small
+spi: 2 + 1 small
+i2c: 2 + 1 small
+i2s: 3 + 1 small
+can: "3"
+usb: High speed
+pins: 55
+analogIn: 14
+touch: 14
+camera: MIPI and DVP
+motorPwm: true
+asleep: 12
+note: The datasheet is still marked as a pre-release. The speed is calculated from its 6.92 CoreMark per MHz.
+source:
+  name: Espressif datasheet, version 0.7, pre-release
+  url: https://documentation.espressif.com/esp32-p4_datasheet_en.pdf
+  read: 2026-12-26

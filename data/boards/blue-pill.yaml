@@ -1,0 +1,14 @@
+id: blue-pill
+title: Blue Pill
+chip: stm32f103c8
+order: 220
+maker: Several
+light: One LED
+usb: Micro-USB
+more:
+  - 53 × 23 mm
+pins: retro-light
+source:
+  name: STM32-base
+  url: https://stm32-base.org/boards/STM32F103C8T6-Blue-Pill.html
+  read: 2026-12-26

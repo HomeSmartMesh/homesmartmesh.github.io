@@ -19,6 +19,7 @@ npm run check    specs, build, links and size budgets, as before each deployment
 | --- | --- |
 | `data/projects/` | One file per project: facts, status, topics, parts and links |
 | `data/topics.yaml`, `data/parts.yaml` | What the filters and the topic and part pages offer |
+| `data/chips/`, `data/boards/` | One file per microcontroller and per controller board. `data/families.yaml` and `data/extensions.yaml` go with them |
 | `data/photos/` | Photo records, written only by the photo tool |
 | `src/moments/` | Something to try on a project page, one file per project |
 | `src/components/`, `src/styles/` | The building blocks and the design values |

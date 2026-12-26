@@ -1,0 +1,25 @@
+id: m5stickv
+title: M5StickV
+chip: k210
+order: 260
+maker: M5Stack
+display:
+  inch: 1.14
+  text: 1.14-inch colour, 135 × 240
+buttons: 2
+light: Colour light
+camera: 0.3 megapixels
+motion: 6 axes
+sound: Microphone, in later versions
+power: battery
+battery: 200
+usb: USB-C
+memory: 16 MB flash
+card: true
+more:
+  - Grove plug
+  - Case, 48 × 24 mm
+source:
+  name: M5Stack
+  url: https://docs.m5stack.com/en/core/m5stickv
+  read: 2026-12-26

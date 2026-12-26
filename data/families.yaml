@@ -1,0 +1,47 @@
+# Families of chips, in the order of the table. A family with a `page` is also listed on the page of that part.
+- id: esp32-first
+  maker: Espressif
+  title: ESP32
+  line: Two Xtensa cores, classic Bluetooth and Ethernet, but no USB.
+- id: esp32-s
+  maker: Espressif
+  title: ESP32-S
+  line: For screens, cameras and USB. More pins than the others, and touch.
+- id: esp32-c
+  maker: Espressif
+  title: ESP32-C
+  line: "Small: one RISC-V main core with Wi-Fi and Bluetooth."
+- id: esp32-h
+  maker: Espressif
+  title: ESP32-H
+  line: No Wi-Fi. Thread, Zigbee and Bluetooth only.
+- id: esp32-p
+  maker: Espressif
+  title: ESP32-P
+  line: Computing power without any radio. Wi-Fi needs a second chip.
+- id: nrf52
+  maker: Nordic
+  title: nRF52
+  line: One Arm Cortex-M4. Sleeps below 2 µA with its clock running. No Wi-Fi.
+- id: nrf53
+  maker: Nordic
+  title: nRF53
+  line: A second Arm core that only looks after the radio.
+- id: nrf54l
+  maker: Nordic
+  title: nRF54L
+  line: "The step after nRF52: twice the clock, and a RISC-V helper."
+- id: stm32f1
+  maker: ST
+  title: STM32F1
+  line: No radio. Cortex-M3 without a floating-point unit.
+  page: stm32
+- id: stm32f4
+  maker: ST
+  title: STM32F4
+  line: No radio. Cortex-M4 with a floating-point unit, at 100 MHz or more.
+  page: stm32
+- id: kendryte
+  maker: Canaan
+  title: Kendryte K210
+  line: 64-bit RISC-V with a unit for neural networks. No radio.

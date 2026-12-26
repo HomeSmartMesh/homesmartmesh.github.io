@@ -1,0 +1,49 @@
+---
+import '../styles/catalog.css';
+import {boards, chipOf, type Board} from '../lib/catalog';
+import {boardZones, displayOf, kb, phrase, powerOf, radiosOf} from '../lib/compare';
+import {projectsWith, type Term} from '../lib/db';
+import Page from '../layouts/Page.astro';
+import {href} from '../site';
+import {pinsOf, sheetsPath} from '../lib/sheets';
+import Diagram from './Diagram.astro';
+import Out from './Out.astro';
+import Wall from './Wall.astro';
+
+const {board, term} = Astro.props as {board: Board; term: Term};
+const chip = chipOf(board);
+const others = boards.filter((other) => other !== board && other.chip === board.chip);
+const found = projectsWith(term);
+const pins = pinsOf(board.id);
+const day = board.source && new Intl.DateTimeFormat('en-GB', {dateStyle: 'long', timeZone: 'UTC'}).format(new Date(board.source.read));
+---
+<Page title={board.title} description={term.line}>
+    <article class="item">
+        <p class="crumb"><a href={href('boards/')}>Boards</a> / {board.maker ?? 'My own'}</p>
+        <h1>{board.title}</h1>
+        <p class="lead">Board with the <a href={href(`parts/${chip.id}/`)}>{chip.title}</a>: {[`${kb(chip.ram)} of RAM`, ...radiosOf(chip)].join(', ')}.</p>
+        {board.note && <p class="note">{board.note}</p>}
+        {pins && <p><a class="button strong" href={href(sheetsPath(pins))}>Schematics and pins</a></p>}
+
+        <h2>What is on it</h2>
+        <Diagram item={board} zones={boardZones} arch={chip.arch} />
+        {board.more && <p>Also: {phrase(board.more)}.</p>}
+        <p class="soft">Dashed blocks are missing on this board.</p>
+        {board.source && <p>Facts from <Out href={board.source.url} title={board.source.name} />, read on {day}.</p>}
+
+        {others.length > 0 && <h2>Other boards with the {chip.title}</h2>}
+        {others.length > 0 && (
+            <ul class="rows">
+                {others.map((other) => (
+                    <li>
+                        <strong><a href={href(`parts/${other.id}/`)}>{other.title}</a></strong>
+                        <span>{phrase([displayOf(other), other.camera && 'Camera', other.power && powerOf(other), other.light]) || 'Plain board'}</span>
+                        <a class="button" href={`${href('boards/')}?compare=${board.id},${other.id}`}>Compare</a>
+                    </li>
+                ))}
+            </ul>
+        )}
+        {found.length > 0 && <h2>Projects with it</h2>}
+    </article>
+    {found.length > 0 && <Wall projects={found} heading="h3" />}
+</Page>

@@ -1,0 +1,24 @@
+id: esp32-c2
+title: ESP32-C2
+family: esp32-c
+order: 50
+arch: RISC-V
+core: 32-bit RISC-V
+cores: 1
+mhz: 120
+coremark: 370
+ram: 272
+flash: 2 or 4 MB inside
+wifi: Wi-Fi 4, 2.4 GHz
+bluetooth: 5.3, LE
+uart: "2"
+spi: "1"
+i2c: "1"
+pins: 14
+analogIn: 5
+asleep: 5
+note: Also sold as ESP8684.
+source:
+  name: Espressif datasheet, version 2.3
+  url: https://documentation.espressif.com/esp8684_datasheet_en.pdf
+  read: 2026-12-26

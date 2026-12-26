@@ -8,6 +8,12 @@
     --soft: light-dark(#565b5e, #a9aeb0);
     --line: light-dark(#d5d8d6, #353a3e);
     --link: light-dark(#1b62ba, #84b6f5);
+    /* The frame of a table, and the three kinds of processor cores. Checked for colour blindness in both modes. */
+    --frame: light-dark(#8d9391, #5c6367);
+    --fits: light-dark(#e6eefb, #17263b);
+    --xtensa: light-dark(#c2571a, #d9702f);
+    --risc-v: light-dark(#1f6fd0, #4a8fe6);
+    --arm: light-dark(#0f8a5f, #1fa374);
     --accent: #1f6fd0;
     --on-accent: #ffffff;
 

@@ -1,8 +1,14 @@
 ---
+import BoardPage from '../../components/BoardPage.astro';
+import ChipPage from '../../components/ChipPage.astro';
 import Term from '../../components/Term.astro';
-import {usedTerms} from '../../lib/db';
+import {boards, chips} from '../../lib/catalog';
+import {parts, usedTerms} from '../../lib/db';
 
 export const getStaticPaths = () =>
-    usedTerms.filter((term) => term.kind === 'parts').map((term) => ({params: {id: term.id}, props: {term}}));
+    parts.filter((term) => term.group !== 'part' || usedTerms.includes(term)).map((term) => ({params: {id: term.id}, props: {term}}));
+const {term} = Astro.props;
+const chip = chips.find(({id}) => id === term.id);
+const board = boards.find(({id}) => id === term.id);
 ---
-<Term term={Astro.props.term} />
+{chip ? <ChipPage chip={chip} term={term} /> : board ? <BoardPage board={board} term={term} /> : <Term term={term} />}

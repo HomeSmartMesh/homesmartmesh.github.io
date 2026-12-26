@@ -1,0 +1,35 @@
+id: esp32
+title: ESP32
+family: esp32-first
+order: 10
+arch: Xtensa
+core: Xtensa LX6
+cores: 2
+mhz: 240
+coremark: 1080
+companion: ULP, a very small helper
+fpu: true
+ram: 520
+sleepRam: 16
+extraRam: up to 8 MB, 4 MB at a time
+flash: up to 4 MB inside, 16 MB outside
+wifi: Wi-Fi 4, 2.4 GHz
+bluetooth: 4.2, with Classic
+bluetoothClassic: true
+ethernet: 100 Mbit/s
+uart: "3"
+spi: "2"
+i2c: "2"
+i2s: "2"
+can: "1"
+pins: 34
+analogIn: 18
+analogOut: 2
+touch: 10
+camera: over I²S
+motorPwm: true
+asleep: 10
+source:
+  name: Espressif datasheet, version 5.3
+  url: https://documentation.espressif.com/esp32_datasheet_en.pdf
+  read: 2026-12-26

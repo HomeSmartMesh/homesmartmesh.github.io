@@ -1,0 +1,16 @@
+id: esp32-c3-supermini
+title: ESP32-C3 SuperMini
+chip: esp32-c3
+order: 120
+maker: Several
+buttons: 1
+light: One LED
+usb: USB-C
+memory: 4 MB flash
+more:
+  - 22.5 × 18 mm
+pins: esp32-c3
+source:
+  name: nologo.tech
+  url: https://www.nologo.tech/en/product/esp32/esp32c3SuperMini/esp32C3SuperMini.html
+  read: 2026-12-26

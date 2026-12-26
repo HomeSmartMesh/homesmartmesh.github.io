@@ -1,0 +1,35 @@
+# Boards without a program of their own. They need a controller board next to them. `part` leads to their page.
+- title: PN532 NFC Module V3
+  does: Reads NFC tags
+  connected: I²C
+  part: pn532
+  project: nfc-whale
+- title: USB-C battery charger
+  does: Charges the battery
+  connected: Power only
+  project: nfc-whale
+- title: 5 V boost board
+  does: Makes 5 V from the battery
+  connected: Power only
+  project: nfc-whale
+- title: Dimmer board, two pieces
+  does: Dims four mains bulbs each, and reports the zero crossing
+  connected: One pin per bulb
+  project: retro-light
+- title: Relay board
+  does: Switches the mains
+  connected: One pin
+  project: retro-light
+- title: Solar charger board
+  does: Charges a battery from a solar panel
+  connected: Power only
+  project: solar-firebeetle
+- title: Current sensor board
+  does: Shows what really flows
+  connected: null
+  project: solar-firebeetle
+- title: BME280 module
+  does: Temperature, humidity and pressure, for the test on the breadboard
+  connected: null
+  part: bme280
+  project: thread-sensortag

@@ -1,0 +1,6 @@
+---
+import type {Chip} from '../lib/catalog';
+/** The cores of a chip as squares: a large one for each main core, a small one for a companion. */
+const {chip} = Astro.props as {chip: Chip};
+---
+<span class={`glyph ${chip.arch}`} aria-hidden="true">{Array.from({length: chip.cores}, () => <i />)}{chip.companion && <b />}</span>

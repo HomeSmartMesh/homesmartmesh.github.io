@@ -1,0 +1,27 @@
+id: nrf52832
+title: nRF52832
+family: nrf52
+order: 130
+arch: Arm
+core: Arm Cortex-M4
+cores: 1
+mhz: 64
+coremark: 215
+fpu: true
+special: NFC tag
+ram: 64
+sleepRam: all
+flash: 512 KB inside
+bluetooth: 5.4, LE
+uart: "1"
+spi: "3"
+i2c: "2"
+i2s: "1"
+pins: 32
+analogIn: 8
+asleep: 1.9
+note: A smaller version has 256 KB flash and 32 KB RAM.
+source:
+  name: Nordic product specification, with the Bluetooth version from the product page
+  url: https://docs.nordicsemi.com/r/bundle/ps_nrf52832/page/nrf52832_ps.html
+  read: 2026-12-26

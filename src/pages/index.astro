@@ -8,7 +8,10 @@ const inUse = <T extends string>(list: Record<T, string>, used: T[]) =>
     (Object.entries(list) as [T, string][]).filter(([id]) => used.includes(id));
 const usedDomains = inUse(domains, projects.flatMap(({domain}) => domain));
 const usedStatuses = inUse(statuses, projects.flatMap(({status}) => status ?? []));
-const groups = [['Parts', parts], ['Topics', topics]] as const;
+const groups = [
+    ['Chips', parts.filter(({group}) => group === 'chip')], ['Boards', parts.filter(({group}) => group === 'board')],
+    ['Other parts', parts.filter(({group}) => group === 'part')], ['Topics', topics],
+] as const;
 const cover = projects.map(coverOf).find(Boolean);
 ---
 <Page image={cover && pictureUrl(cover, 1280)}>

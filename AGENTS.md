@@ -8,6 +8,8 @@
 - Website content is never Markdown. Markdown is only for specs, changes and agent files.
 - A new project is one file in `data/projects/`. That alone gives it a tile, a page and its filters. A project
   with a story gets `sections` with photos and `details` in the same file.
+- A new chip or controller board is one file in `data/chips/` or `data/boards/`. Its facts come from the maker's current
+  document, with a link and the date. See [chips and boards](specs/chips.md).
 - Something to try on a page goes into `src/moments/<id>.astro`. It must also make sense without JavaScript.
 - Use a photo by its id through `Picture` or `Shot`. The build refuses photos that are not published.
 - Make links with `href()` from `src/site.ts`, because the site lives under a sub-path.

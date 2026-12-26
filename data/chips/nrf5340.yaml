@@ -1,0 +1,30 @@
+id: nrf5340
+title: nRF5340
+family: nrf53
+order: 160
+arch: Arm
+core: Arm Cortex-M33
+cores: 1
+mhz: 128
+coremark: 514
+companion: Arm Cortex-M33 for the radio, 64 MHz
+fpu: true
+special: NFC tag
+ram: 512
+sleepRam: all
+flash: 1 MB inside, 256 KB for the radio core
+bluetooth: LE with LE Audio
+thread: true
+uart: "4"
+spi: "5"
+i2c: "4"
+i2s: "1"
+usb: Full speed
+pins: 48
+analogIn: 8
+asleep: 1.5
+note: The radio core has 64 KB of RAM of its own.
+source:
+  name: Nordic product brief, version 2.2
+  url: https://www.nordicsemi.com/-/media/Software-and-other-downloads/Product-Briefs/nRF5340-SoC-PB.pdf
+  read: 2026-12-26

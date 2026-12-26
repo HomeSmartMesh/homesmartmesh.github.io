@@ -1,0 +1,27 @@
+id: esp32-c61
+title: ESP32-C61
+family: esp32-c
+order: 90
+arch: RISC-V
+core: 32-bit RISC-V
+cores: 1
+mhz: 160
+coremark: 554
+ram: 320
+sleepRam: null
+extraRam: up to 8 MB inside
+flash: 4 MB inside, more outside
+wifi: Wi-Fi 6, 2.4 GHz
+bluetooth: LE, certified for 6.0
+uart: "3"
+spi: "1"
+i2c: "1"
+i2s: "1"
+usbSerial: true
+pins: 30
+analogIn: 4
+asleep: 10
+source:
+  name: Espressif datasheet, version 1.1
+  url: https://documentation.espressif.com/esp32-c61_datasheet_en.pdf
+  read: 2026-12-26

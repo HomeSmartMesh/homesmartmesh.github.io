@@ -10,7 +10,7 @@ level: standard
 order: 13
 color: "#28527a"
 topics: [3d-printing]
-parts: [nrf52840, spring-pins]
+parts: [nrf52840-dongle, spring-pins]
 cover: clip-on-the-dongle
 facts:
   - { label: For, value: "Nordic nRF52840 dongle, PCA10059" }

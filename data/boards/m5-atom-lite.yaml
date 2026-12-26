@@ -1,0 +1,18 @@
+id: m5-atom-lite
+title: M5 Atom Lite
+chip: esp32
+order: 20
+maker: M5Stack
+buttons: 1
+light: Colour light
+infrared: true
+usb: USB-C
+memory: 4 MB flash
+more:
+  - Infrared sender
+  - Grove plug
+  - Case, 24 × 24 mm
+source:
+  name: M5Stack
+  url: https://docs.m5stack.com/en/core/ATOM%20Lite
+  read: 2026-12-26

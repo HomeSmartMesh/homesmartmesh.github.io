@@ -1,5 +1,7 @@
 import {parse} from 'yaml';
 import {z} from 'astro/zod';
+import {boards, chipOf, chips, familyOf} from './catalog';
+import {kb, radiosOf} from './compare';
 
 /**
  * The project database: YAML files in data/, checked once here. A wrong field, value or reference stops the
@@ -40,6 +42,7 @@ const projectSchema = z.strictObject({
     color: z.string().regex(/^#[0-9a-f]{6}$/).refine((hex) => onWhite(hex) >= 4.5, 'white text is not readable on this colour'),
     from: z.number().int().optional(),
     topics: z.array(id).default([]),
+    /** Parts, controller boards and chips. A board brings its chip, so the chip is only named if no board is known. */
     parts: z.array(id).default([]),
     /** Photos are named without the project: `cover: parts` is `<project>/parts` in data/photos. */
     cover: z.string().optional(),
@@ -83,7 +86,7 @@ const photoSchema = z.object({
 });
 
 export type Project = z.infer<typeof projectSchema>;
-export type Term = z.infer<typeof termSchema> & {kind: 'topics' | 'parts'};
+export type Term = z.infer<typeof termSchema> & {kind: 'topics' | 'parts'; group: 'topic' | 'part' | 'chip' | 'board'};
 export type Photo = z.infer<typeof photoSchema>;
 
 function check<T>(schema: z.ZodType<T>, text: string, file: string): T {
@@ -100,10 +103,24 @@ const termFiles = import.meta.glob<string>('/data/{topics,parts}.yaml', {query: 
 const photos = new Map(photoFiles.flatMap(([file, text]) =>
     check(z.array(photoSchema), text, file).map((photo) => [photo.id, photo] as const)));
 
-const readTerms = (kind: Term['kind']): Term[] =>
-    check(z.array(termSchema), termFiles[`/data/${kind}.yaml`], `data/${kind}.yaml`).map((term) => ({...term, kind}));
-export const topics = readTerms('topics');
-export const parts = readTerms('parts');
+const readTerms = (kind: Term['kind'], group: Term['group']): Term[] =>
+    check(z.array(termSchema), termFiles[`/data/${kind}.yaml`], `data/${kind}.yaml`).map((term) => ({...term, kind, group}));
+export const topics = readTerms('topics', 'topic');
+/** Everything with an address under parts/: chips, controller boards and other parts. */
+export const parts: Term[] = [
+    ...chips.map((chip): Term => ({
+        id: chip.id, title: chip.title, kind: 'parts', group: 'chip',
+        line: `${chip.cores === 1 ? 'One' : 'Two'} ${chip.core} ${chip.cores === 1 ? 'core' : 'cores'} at ${chip.mhz} MHz, ${[`${kb(chip.ram)} of RAM`, ...radiosOf(chip)].join(', ')}.`,
+    })),
+    ...boards.map((board): Term => {
+        const chip = chipOf(board);
+        return {id: board.id, title: board.title, kind: 'parts', group: 'board', line: `Board with the ${chip.title}: ${[`${kb(chip.ram)} of RAM`, ...radiosOf(chip)].join(', ')}.`};
+    }),
+    ...readTerms('parts', 'part'),
+].sort((a, b) => a.title.localeCompare(b.title));
+for (const [i, {id}] of parts.entries()) if (parts.findIndex((other) => other.id === id) !== i) throw new Error(`"${id}" is the id of two chips, boards or parts.`);
+/** Parts whose page is the list of a family of chips, such as STM32. */
+export const isFamily = (term: Term) => chips.some((chip) => familyOf(chip).page === term.id);
 
 /** A photo by its id. Only what is really public can be used on a page. */
 export function photo(photoId: string): Photo {
@@ -128,11 +145,19 @@ export const projects: Project[] = projectFiles.map(([file, text]) => {
     return project;
 }).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
 
+/** The ids of the parts of a project, with the chips of its boards and the families of those chips. */
+const allParts = (project: Project) => new Set(project.parts.flatMap((id) => {
+    const board = boards.find((one) => one.id === id);
+    const chip = board ? chipOf(board) : chips.find((one) => one.id === id);
+    return [id, chip?.id, chip && familyOf(chip).page];
+}));
 export const termsOf = (project: Project): Term[] => [
-    ...parts.filter((term) => project.parts.includes(term.id)),
+    ...parts.filter((term) => allParts(project).has(term.id)),
     ...topics.filter((term) => project.topics.includes(term.id)),
 ];
-export const projectsWith = (term: Term) => projects.filter((project) => project[term.kind].includes(term.id));
+export const projectsWith = (term: Term) => projects.filter((project) => termsOf(project).some(({id, kind}) => id === term.id && kind === term.kind));
+/** What a project names itself, for its facts. */
+export const namedBy = (project: Project) => termsOf(project).filter(({id, kind}) => project[kind].includes(id));
 /** Parts and topics that at least one project uses. */
 export const usedTerms = [...parts, ...topics].filter((term) => projectsWith(term).length);
 

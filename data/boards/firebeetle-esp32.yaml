@@ -1,0 +1,16 @@
+id: firebeetle-esp32
+title: FireBeetle ESP32
+chip: esp32
+order: 30
+maker: DFRobot
+buttons: null
+light: One LED
+power: charger
+usb: null
+memory: null
+more:
+  - 10 µA asleep, according to the maker
+source:
+  name: DFRobot
+  url: https://wiki.dfrobot.com/dfr0478/
+  read: 2026-12-26

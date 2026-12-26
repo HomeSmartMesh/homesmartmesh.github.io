@@ -1,0 +1,39 @@
+id: esp32-s31
+title: ESP32-S31
+family: esp32-s
+order: 40
+arch: RISC-V
+core: 32-bit RISC-V
+cores: 2
+mhz: 320
+coremark: 2195
+companion: RISC-V, 40 MHz
+fpu: true
+special: Vector instructions
+ram: 512
+sleepRam: 32
+extraRam: up to 32 MB inside
+flash: outside only
+wifi: Wi-Fi 6, 2.4 GHz
+bluetooth: 5.4, with Classic
+bluetoothClassic: true
+thread: true
+ethernet: 1000 Mbit/s
+uart: 4 + 1 small
+spi: 2 + 1 small
+i2c: 2 + 1 small
+i2s: "2"
+can: 2, CAN FD
+usb: High speed
+pins: 60
+analogIn: 16
+analogOut: 2
+touch: 14
+camera: DVP
+motorPwm: true
+asleep: 12
+note: New. In production since July 2026, the datasheet is still preliminary.
+source:
+  name: Espressif datasheet, version 0.6, preliminary
+  url: https://documentation.espressif.com/esp32-s31_datasheet_en.pdf
+  read: 2026-12-26

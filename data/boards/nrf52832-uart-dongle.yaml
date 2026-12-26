@@ -1,0 +1,14 @@
+id: nrf52832-uart-dongle
+title: nRF52832 UART dongle
+chip: nrf52832
+order: 170
+maker: Several
+buttons: null
+light: null
+usb: USB stick
+more:
+  - Serial converter
+source:
+  name: the previous website
+  url: https://homesmartmesh.github.io/microcontrollers/nrf52/uart_dongle/
+  read: 2026-12-26

@@ -1,0 +1,13 @@
+id: nrf52840-dongle
+title: nRF52840 Dongle
+chip: nrf52840
+order: 190
+maker: Nordic
+buttons: 1
+light: Colour light, one LED
+usb: USB stick
+pins: dongle-programmer
+source:
+  name: Nordic
+  url: https://www.nordicsemi.com/Products/Development-hardware/nRF52840-Dongle
+  read: 2026-12-26

@@ -9,7 +9,7 @@ order: 15
 color: "#22559c"
 from: 2018
 topics: [simple-mesh, low-power, 3d-printing]
-parts: [nrf52832, bme280]
+parts: [simple-mesh-sensortag-board, bme280]
 cover: tag-in-its-case
 facts:
   - { label: Measures, value: "Light, temperature, humidity and pressure" }

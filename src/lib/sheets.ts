@@ -1,6 +1,7 @@
 import {parse} from 'yaml';
 import {z} from 'astro/zod';
-import {parts, projects, type Project} from './db';
+import {boards} from './catalog';
+import {parts, projects, termsOf, type Project} from './db';
 
 /** Reference sheets for work at the desk: schematics, pins, wiring and commands of a project, or of a board that several projects can use. One file per project or part in data/sheets. */
 const link = z.strictObject({title: z.string(), url: z.url()});
@@ -54,4 +55,7 @@ export const sheetsOf = (id: string) => all.get(id);
 export const ownersWithSheets = owners.filter(({id}) => all.has(id));
 export const sheetsPath = (id: string) => `${owners.find((owner) => owner.id === id)!.path}schematics-and-pins/`;
 /** Boards in a project that have their own sheets, so each pinout exists once. */
-export const boardsOf = (project: Project) => parts.filter(({id}) => project.parts.includes(id) && all.has(id));
+export const boardsOf = (project: Project) => termsOf(project).filter(({id, kind}) => kind === 'parts' && all.has(id));
+/** Where the pins of a board are: on its own page, or on the one that its file names. */
+export const pinsOf = (id: string) => all.has(id) ? id : boards.find((board) => board.id === id)?.pins;
+for (const {id, pins} of boards) if (pins && !all.has(pins)) throw new Error(`data/boards/${id}.yaml: there are no pins in data/sheets/${pins}.yaml.`);

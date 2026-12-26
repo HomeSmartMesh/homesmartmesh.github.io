@@ -1,0 +1,67 @@
+---
+import '../styles/catalog.css';
+import {boardsWith, chips, familyOf, type Chip} from '../lib/catalog';
+import {asleepOf, chipZones, displayOf, kb, phrase, powerOf, relatives, say} from '../lib/compare';
+import {projectsWith, type Term} from '../lib/db';
+import Page from '../layouts/Page.astro';
+import {href} from '../site';
+import Diagram from './Diagram.astro';
+import Out from './Out.astro';
+import SheetsLink from './SheetsLink.astro';
+import Wall from './Wall.astro';
+
+const {chip, term} = Astro.props as {chip: Chip; term: Term};
+const family = familyOf(chip);
+const siblings = chips.filter((other) => other.family === chip.family);
+const boards = boardsWith(chip);
+const found = projectsWith(term);
+const day = new Intl.DateTimeFormat('en-GB', {dateStyle: 'long', timeZone: 'UTC'}).format(new Date(chip.source.read));
+---
+<Page title={chip.title} description={term.line}>
+    <article class="item">
+        <p class="crumb"><a href={href('chips/')}>Chips</a> / {family.maker} / {family.title}</p>
+        <h1>{chip.title}</h1>
+        <p class="lead">{term.line}</p>
+        <p>{family.title} family. {family.line}</p>
+        {chip.note && <p class="note">{chip.note}</p>}
+        {siblings.length > 1 && <nav class="siblings" aria-label={`Family ${family.title}`}>{siblings.map(({id, title}) => <a href={href(`parts/${id}/`)} aria-current={id === chip.id ? 'page' : undefined}>{title}</a>)}</nav>}
+        <SheetsLink of={term} />
+
+        <h2>What is inside</h2>
+        <Diagram item={chip} zones={chipZones} arch={chip.arch} />
+        <p class="soft">Asleep: {say(asleepOf(chip))}. Speed: {chip.coremark ? `${chip.coremark} CoreMark` : 'Not confirmed'}. Dashed blocks are missing on this chip.</p>
+        <p>Facts from <Out href={chip.source.url} title={chip.source.name} />, read on {day}.</p>
+
+        <h2>Boards with this chip</h2>
+        {boards.length ? (
+            <ul class="rows">
+                {boards.map((board) => (
+                    <li>
+                        <strong><a href={href(`parts/${board.id}/`)}>{board.title}</a></strong>
+                        <span>{phrase([displayOf(board), board.camera && 'Camera', board.power && powerOf(board), ...(board.more ?? [])]) || 'Plain board'}</span>
+                    </li>
+                ))}
+            </ul>
+        ) : <p>I have not used this chip yet.</p>}
+
+        <h2>If it almost fits</h2>
+        <ul class="rows">
+            {relatives(chip, chips, (one) => familyOf(one).maker).map(({chip: other, adds, loses}) => (
+                <li>
+                    <strong><a href={href(`parts/${other.id}/`)}>{other.title}</a></strong>
+                    <span>
+                        {[
+                            adds.length && `Adds ${adds.join(', ')}.`, loses.length && `Loses ${loses.join(', ')}.`,
+                            other.arch !== chip.arch && `${other.arch} instead of ${chip.arch}.`,
+                            `RAM ${kb(other.ram)}${other.ram === chip.ram ? ', the same' : ` instead of ${kb(chip.ram)}`}.`,
+                            !boardsWith(other).length && 'Not used yet.',
+                        ].filter(Boolean).join(' ')}
+                    </span>
+                    <a class="button" href={`${href('chips/')}?compare=${chip.id},${other.id}`}>Compare</a>
+                </li>
+            ))}
+        </ul>
+        {found.length > 0 && <h2>Projects with it</h2>}
+    </article>
+    {found.length > 0 && <Wall projects={found} heading="h3" />}
+</Page>

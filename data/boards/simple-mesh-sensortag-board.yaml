@@ -1,0 +1,10 @@
+id: simple-mesh-sensortag-board
+title: Simple Mesh SensorTag board
+chip: nrf52832
+order: 160
+own: true
+buttons: null
+light: null
+air: Light, temperature, humidity, pressure
+power: coin
+pins: simple-mesh-sensortag

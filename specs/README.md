@@ -6,6 +6,7 @@
 | [Data model](data-model.md) | DAT | Draft | The project database |
 | [Explorer and navigation](explorer.md) | EXP | Draft | Finding projects: views, filters, search |
 | [Project pages](project-pages.md) | PAG | Draft | How one project is told |
+| [Chips and boards](chips.md) | CHB | Draft | The microcontrollers and boards behind the projects |
 | [Photos and media](photos.md) | PHO | Draft | From camera to screen |
 | [Design and quality](design.md) | DES | Draft | Visual direction, speed and accessibility |
 

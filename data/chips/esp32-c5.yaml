@@ -1,0 +1,32 @@
+id: esp32-c5
+title: ESP32-C5
+family: esp32-c
+order: 70
+arch: RISC-V
+core: 32-bit RISC-V
+cores: 1
+mhz: 240
+coremark: 820
+companion: RISC-V, 48 MHz
+ram: 384
+sleepRam: 16
+extraRam: up to 8 MB inside
+flash: up to 8 MB inside, more outside
+wifi: Wi-Fi 6, 2.4 and 5 GHz
+wifi5ghz: true
+bluetooth: 5, LE
+thread: true
+uart: 2 + 1 small
+spi: "1"
+i2c: 1 + 1 small
+i2s: "1"
+can: 2, CAN FD
+usbSerial: true
+pins: 29
+analogIn: 6
+motorPwm: true
+asleep: 12
+source:
+  name: Espressif datasheet, version 1.5
+  url: https://documentation.espressif.com/esp32-c5_datasheet_en.pdf
+  read: 2026-12-26

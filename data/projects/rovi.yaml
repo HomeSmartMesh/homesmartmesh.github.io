@@ -8,7 +8,7 @@ order: 4
 color: "#0b6b45"
 from: 2025
 topics: [ros2, slam]
-parts: [raspberry-pi-5, rplidar-a1, astra-stereo-s-u3]
+parts: [yb-erf01, waveshare-s3-35, raspberry-pi-5, rplidar-a1, astra-stereo-s-u3]
 cover: rovi-with-controller
 facts:
   - { label: Name, value: "Short for Room View Bot" }

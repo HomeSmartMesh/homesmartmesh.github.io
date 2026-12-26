@@ -1,0 +1,22 @@
+id: yb-erf01
+title: Rovi control board YB-ERF01
+chip: stm32f103rc
+order: 250
+maker: Yahboom
+buttons: 1
+light: One LED, plug for a strip
+motion: 9 axes
+sound: Buzzer
+power: pack
+usb: For serial data
+memory: null
+more:
+  - Four motor drivers
+  - CAN
+  - Servo plugs
+note: The schematic also names the APM32E103RET6 as a second choice. Rovi has the STM32.
+pins: rovi
+source:
+  name: Yahboom
+  url: https://www.yahboom.net/study/ROS-Driver-Board
+  read: 2026-12-26

@@ -1,0 +1,22 @@
+id: wall-display
+title: Wall display 4848S040
+chip: esp32-s3
+order: 90
+maker: Guition
+display:
+  inch: 4
+  text: 4-inch colour, 480 × 480
+  touch: true
+buttons: null
+sound: Speaker plug
+power: null
+usb: USB-C
+memory: 16 MB flash, 8 MB extra RAM
+card: true
+more:
+  - 1 to 3 relays, depending on the version
+  - Fits on a wall, 86 × 86 mm
+source:
+  name: HomeDing
+  url: https://homeding.github.io/boards/esp32s3/panel-4848S040.htm
+  read: 2026-12-26

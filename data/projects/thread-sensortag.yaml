@@ -14,7 +14,7 @@ order: 7
 color: "#2f5a86"
 from: 2021
 topics: [thread, low-power, mqtt, 3d-printing]
-parts: [nrf52840, ms8607, veml6030, spring-pins]
+parts: [thread-sensortag-board, ms8607, veml6030, spring-pins]
 cover: tag-in-its-adapter
 facts:
   - { label: Radio, value: "nRF52840 on an MS88SF2 module" }

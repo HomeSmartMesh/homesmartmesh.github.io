@@ -1,0 +1,16 @@
+id: devebox-f407
+title: DevEBox F407
+chip: stm32f407vg
+order: 240
+maker: DevEBox
+buttons: 1
+light: One LED
+usb: Micro-USB
+memory: 2 MB extra flash
+card: true
+more:
+  - Plug for a display
+source:
+  name: STM32-base
+  url: https://stm32-base.org/boards/STM32F407VGT6-STM32F4XX-M.html
+  read: 2026-12-26

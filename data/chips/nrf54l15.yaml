@@ -1,0 +1,29 @@
+id: nrf54l15
+title: nRF54L15
+family: nrf54l
+order: 170
+arch: Arm
+core: Arm Cortex-M33
+cores: 1
+mhz: 128
+coremark: null
+companion: RISC-V, 128 MHz
+fpu: true
+special: NFC tag
+ram: 256
+sleepRam: all
+flash: 1.5 MB inside
+bluetooth: LE
+thread: true
+uart: 5, shared
+spi: 5, shared
+i2c: 4, shared
+i2s: "1"
+pins: 35
+analogIn: 8
+asleep: 2.9
+note: "Smaller versions: nRF54L10 with 192 KB RAM, nRF54L05 with 96 KB. The maker gives 0.7 to 2.9 µA asleep, the higher value is shown here."
+source:
+  name: Nordic product page
+  url: https://www.nordicsemi.com/Products/nRF54L15
+  read: 2026-12-26

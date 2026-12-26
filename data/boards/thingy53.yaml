@@ -1,0 +1,19 @@
+id: thingy53
+title: Nordic Thingy:53
+chip: nrf5340
+order: 210
+maker: Nordic
+buttons: 2
+light: Colour light
+motion: 6 axes and compass
+air: Light and colour, temperature, humidity, pressure, air quality
+sound: Microphone, buzzer
+power: battery
+battery: 1350
+usb: USB-C
+memory: 8 MB extra flash
+note: From version 1.1.0 on, the battery has 1500 mAh.
+source:
+  name: Nordic
+  url: https://docs.nordicsemi.com/r/bundle/ug_thingy53/page/ug/thingy53/intro/frontpage.html
+  read: 2026-12-26

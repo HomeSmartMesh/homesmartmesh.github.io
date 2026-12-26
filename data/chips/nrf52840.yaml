@@ -1,0 +1,28 @@
+id: nrf52840
+title: nRF52840
+family: nrf52
+order: 150
+arch: Arm
+core: Arm Cortex-M4
+cores: 1
+mhz: 64
+coremark: 212
+fpu: true
+special: NFC tag
+ram: 256
+sleepRam: all
+flash: 1 MB inside
+bluetooth: 5, LE
+thread: true
+uart: "2"
+spi: "4"
+i2c: "2"
+i2s: "1"
+usb: Full speed
+pins: 48
+analogIn: 8
+asleep: 1.5
+source:
+  name: Nordic product specification
+  url: https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html
+  read: 2026-12-26

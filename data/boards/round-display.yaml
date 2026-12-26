@@ -1,0 +1,19 @@
+id: round-display
+title: Round display 2424S012
+chip: esp32-c3
+order: 140
+maker: Several
+display:
+  inch: 1.28
+  text: 1.28-inch round colour, 240 × 240
+  touch: true
+buttons: null
+power: null
+usb: USB-C
+memory: 4 MB flash
+more:
+  - 37 × 38.5 mm without the case
+source:
+  name: HomeDing
+  url: https://homeding.github.io/boards/esp32c3/jczn-esp32-2424s012.htm
+  read: 2026-12-26

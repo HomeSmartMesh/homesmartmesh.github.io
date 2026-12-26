@@ -1,0 +1,30 @@
+id: stm32f407vg
+title: STM32F407VG
+family: stm32f4
+order: 210
+arch: Arm
+core: Arm Cortex-M4
+cores: 1
+mhz: 168
+coremark: null
+fpu: true
+ram: 192
+sleepRam: 4
+flash: 1 MB inside
+ethernet: 100 Mbit/s
+uart: "6"
+spi: "3"
+i2c: "3"
+i2s: 2, shared with SPI
+can: "2"
+usb: Full speed, high speed with an extra chip
+pins: 82
+analogIn: 16
+analogOut: 2
+camera: DVP
+motorPwm: true
+asleep: 3.3
+source:
+  name: ST datasheet DS8626, revision 12
+  url: https://www.st.com/resource/en/datasheet/stm32f407vg.pdf
+  read: 2026-12-26

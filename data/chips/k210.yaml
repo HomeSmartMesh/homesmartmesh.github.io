@@ -1,0 +1,24 @@
+id: k210
+title: K210
+family: kendryte
+order: 220
+arch: RISC-V
+core: 64-bit RISC-V
+cores: 2
+mhz: 400
+coremark: null
+fpu: true
+special: Neural network unit with 2 MB of its own RAM
+ram: 6144
+flash: outside only
+uart: "4"
+spi: "4"
+i2c: "3"
+i2s: "3"
+pins: 48
+camera: DVP
+asleep: null
+source:
+  name: Kendryte datasheet, version 0.1.5 of 2018
+  url: https://dl.sipeed.com/fileList/MAIX/HDK/Sipeed-M1&M1W/Specifications/kendryte_K210_datasheet_20180919020633.pdf
+  read: 2026-12-26

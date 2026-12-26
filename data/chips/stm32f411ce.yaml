@@ -1,0 +1,25 @@
+id: stm32f411ce
+title: STM32F411CE
+family: stm32f4
+order: 200
+arch: Arm
+core: Arm Cortex-M4
+cores: 1
+mhz: 100
+coremark: null
+fpu: true
+ram: 128
+flash: 512 KB inside
+uart: "3"
+spi: "5"
+i2c: "3"
+i2s: 5, shared with SPI
+usb: Full speed
+pins: 36
+analogIn: 10
+motorPwm: true
+asleep: 2.8
+source:
+  name: ST datasheet DS10314, revision 8
+  url: https://www.st.com/resource/en/datasheet/stm32f411ce.pdf
+  read: 2026-12-26

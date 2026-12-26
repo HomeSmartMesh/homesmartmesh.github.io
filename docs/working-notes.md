@@ -52,4 +52,8 @@ The site needs no keys. Only the photo tool does, and it runs on the home server
 - `Video.astro` shows a still from `public/videos/<id>.webp`. Cut black bars off the still, and give its size in the
   project file, so that the player has the right shape.
 - `Out.astro` is for every link that leaves the site. The site check stops the build if one is missing.
+- The tables of chips and boards are finished HTML. `src/lib/compare.ts` decides what fits, for the build and the browser.
+  The RAM slider and the bars share its scale, so change both or none.
+- Board facts partly come from shops and the old site, chip facts from datasheets read as whole PDFs. Summaries of long
+  datasheets left out values.
 - The diagrams in `docs/` are made by `scripts/draw-diagrams.mjs`.

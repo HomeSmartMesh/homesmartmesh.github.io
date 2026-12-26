@@ -1,0 +1,10 @@
+id: thread-sensortag-board
+title: Thread SensorTag board
+chip: nrf52840
+order: 200
+own: true
+buttons: 1
+light: Colour light, from version 1.1
+air: Light, temperature, humidity, pressure
+power: coin
+pins: thread-sensortag

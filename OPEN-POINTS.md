@@ -53,6 +53,16 @@ Rules for the agent:
 | OP-22 | Cable Clips, Wire Spools, Charging Cable Holder | Can the models be shared for printing? |
 | OP-23 | Failed Prints | Which failure taught you the most? |
 
+## Chips and boards
+
+| ID | Question | What it improves |
+| --- | --- | --- |
+| OP-25 | Which of the 26 boards do you still have? | A filter "I have it here" would help more than "I have used it" |
+| OP-26 | What do these boards have? Buttons and power of the TTGO T5, the wall display and the round display, power of the ESP32 D1 Mini, buttons of the nRF52832 UART dongle and the FireBeetle | "Not confirmed" on the boards page |
+
+Facts that no maker's document gave: most details of the ESP32-H4, the sleep memory of the ESP32-C61, the sleep current
+of the K210, and the CoreMark of the STM32 chips, nRF54L15, ESP32-H4 and K210.
+
 ## Ideas
 
 Ideas for one project are in its data file, as `next`, and show on its page. Ideas across projects:
@@ -66,6 +76,7 @@ Ideas for one project are in its data file, as `next`, and show on its page. Ide
 
 | ID | Point | Answer | Date |
 | --- | --- | --- | --- |
+| OP-27 | Rovi: which of the two chips in the schematic is on the control board? | The STM32 | 2026-12-26 |
 | OP-06 | Does the page with schematics and pins of Rovi help at the desk? | More or less. Go on with the next projects, small changes follow. Schematics have to be visible, with pan, zoom and full screen | 2026-12-26 |
 | OP-01 | Which projects are still in use? | A new state, sleeping, for projects that are not in use but not given up. Deprecated means replaced, or a reason against it. States and reasons are on the pages | 2026-12-26 |
 | OP-20 | Solar FireBeetle: is sleeping right? | No, deprecated. The solar panel is too big for a use at home. A plant sensor on the balcony could bring it back | 2026-12-26 |

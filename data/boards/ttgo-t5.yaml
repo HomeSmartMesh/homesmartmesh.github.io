@@ -1,0 +1,21 @@
+id: ttgo-t5
+title: TTGO T5 e-paper
+chip: esp32
+order: 60
+maker: LilyGO
+display:
+  inch: 2.9
+  text: 2.9-inch e-paper, white, black, red
+  epaper: true
+buttons: null
+light: null
+sound: null
+power: null
+usb: null
+memory: null
+card: null
+note: Several versions exist. Buttons, memory card and speaker differ between them.
+source:
+  name: the previous website
+  url: https://homesmartmesh.github.io/microcontrollers/esp32/ttgo-t5-epaper/
+  read: 2026-12-26

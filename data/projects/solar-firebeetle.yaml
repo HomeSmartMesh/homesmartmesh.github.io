@@ -11,7 +11,7 @@ order: 16
 color: "#5d5212"
 from: 2021
 topics: [solar, low-power, wifi, mqtt]
-parts: [esp32, firebeetle-esp32]
+parts: [firebeetle-esp32]
 cover: charging
 facts:
   - { label: Board, value: "DFRobot FireBeetle ESP32" }

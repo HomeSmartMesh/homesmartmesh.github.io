@@ -1,0 +1,32 @@
+id: esp32-h4
+title: ESP32-H4
+family: esp32-h
+order: 110
+arch: RISC-V
+core: 32-bit RISC-V
+cores: 2
+mhz: 96
+coremark: null
+fpu: true
+ram: 384
+sleepRam: null
+extraRam: outside, size not confirmed
+flash: null
+bluetooth: 5.4, LE with LE Audio
+thread: true
+uart: "2"
+spi: null
+i2c: "2"
+i2s: null
+can: "1"
+usb: Full speed
+pins: 40
+analogIn: null
+touch: 15
+motorPwm: true
+asleep: null
+note: Only samples were announced, in March 2026. No public datasheet found.
+source:
+  name: Espressif product page
+  url: https://www.espressif.com/en/products/socs/esp32-h4
+  read: 2026-12-26

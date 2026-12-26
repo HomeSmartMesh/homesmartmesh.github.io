@@ -1,0 +1,17 @@
+id: ttgo-t-display
+title: TTGO T-Display
+chip: esp32
+order: 10
+maker: LilyGO
+display:
+  inch: 1.14
+  text: 1.14-inch colour, 135 × 240
+buttons: 2
+light: null
+power: charger
+usb: USB-C
+memory: 4 or 16 MB flash
+source:
+  name: LilyGO
+  url: https://github.com/Xinyuan-LilyGO/TTGO-T-Display
+  read: 2026-12-26

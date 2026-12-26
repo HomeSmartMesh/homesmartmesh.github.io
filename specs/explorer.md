@@ -31,7 +31,7 @@ Gallery and List come first. Timeline and Connections follow once enough project
 
 ## Navigation
 
-- **EXP-09** The top bar has only Projects, Topics, About and Search. There is no sidebar tree.
+- **EXP-09** The top bar has only Projects, Topics and parts, Chips and boards, About and Search. There is no sidebar tree.
 - **EXP-10** Each part and topic has a page listing its projects, reached from the chips on a project.
 - **EXP-11** Returning from a project restores the same filters and scroll position.
 - **EXP-12** A project ends with related projects and says why each is related, such as "also uses NFC".

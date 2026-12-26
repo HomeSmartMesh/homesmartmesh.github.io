@@ -11,7 +11,7 @@ order: 10
 color: "#35606e"
 from: 2020
 topics: [mqtt, wifi, low-power, 3d-printing]
-parts: [esp32, ttgo-t-display]
+parts: [ttgo-t-display]
 cover: remote-switched-on
 facts:
   - { label: Display, value: "1.14 inch, 135 × 240 pixels" }
