@@ -33,6 +33,15 @@ stories:
       source: Watch the video
       url: "https://www.youtube.com/shorts/Wi0GyPYrxA4"
 details:
+  - title: What the editor can do
+    table:
+      - [Shape, "Fills any outline that comes as an SVG path"]
+      - [Density, "Drop a grey picture on the page. Dark areas get more and smaller cells"]
+      - [By hand, "Cells can be moved, added and removed"]
+      - [Again and again, "The points can be saved as a small file and dropped back on the page later"]
+  - title: Why the cells follow the outline
+    text:
+      - "A mask would cut the cells at the edge and leave sharp pieces. Instead, there are hidden points outside the shape too. They hold the outer cells in place, so each one stays whole."
   - title: How the gap is made
     text:
       - "The cells are not scaled down. Each edge moves inwards, parallel to where it was. When an edge gets too short it disappears, so a cell can lose a corner on the way."
@@ -41,4 +50,5 @@ links:
   - { title: Source code, url: "https://github.com/WebSVG/voronoi" }
   - { title: Disc to print, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/cells_circle.stl" }
   - { title: Pen holder, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/fantasy_pen_holder.stl" }
+  - { title: Giraffe, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/girafe_round.stl" }
   - { title: Turtle, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/trtl_flower.stl" }

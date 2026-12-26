@@ -1,0 +1,40 @@
+# Shown on /parts/esp32-s2-saola/schematics-and-pins/.
+sheets:
+  - id: inside
+    title: What is on the board
+    head: [Part, Pin]
+    rows:
+      - ["Colour LED, WS2812", GPIO18]
+      - ["Boot button", GPIO0]
+    source: { title: "Espressif, ESP32-S2-Saola-1", url: "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s2/esp32-s2-saola-1/user_guide_v1.2.html" }
+  - id: pins
+    title: Pins on both sides
+    text:
+      - "In the order of the pin numbers."
+    head: [J2, J3]
+    rows:
+      - ["3V3", "GND"]
+      - ["GPIO0", "RST"]
+      - ["GPIO1", "GPIO46"]
+      - ["GPIO2", "GPIO45"]
+      - ["GPIO3", "GPIO44"]
+      - ["GPIO4", "GPIO43"]
+      - ["GPIO5", "GPIO42"]
+      - ["GPIO6", "GPIO41"]
+      - ["GPIO7", "GPIO40"]
+      - ["GPIO8", "GPIO39"]
+      - ["GPIO9", "GPIO38"]
+      - ["GPIO10", "GPIO37"]
+      - ["GPIO11", "GPIO36"]
+      - ["GPIO12", "GPIO35"]
+      - ["GPIO13", "GPIO34"]
+      - ["GPIO14", "GPIO33"]
+      - ["GPIO15", "GPIO26"]
+      - ["GPIO16", "GPIO21"]
+      - ["GPIO17", "GPIO20"]
+      - ["5V", "GPIO19"]
+      - ["GND", "GPIO18"]
+    notes:
+      - "GPIO0 is the boot button. GPIO19 and 20 are also the USB port of the chip, which has no plug on this board."
+      - "Serial is TX GPIO43 and RX GPIO44."
+    source: { title: "Espressif, ESP32-S2-Saola-1", url: "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s2/esp32-s2-saola-1/user_guide_v1.2.html" }

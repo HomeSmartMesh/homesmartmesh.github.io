@@ -15,7 +15,7 @@ for the browser. Nothing else holds facts.
 | Part | Other hardware used by projects | RPLidar A1, NTAG215 |
 | Topic | A technology or protocol | Zigbee, Thread, ROS 2, NFC |
 | Photo | A picture with its meaning | see [photos](photos.md) |
-| Note | Know-how that is not one project | Thread field notes |
+| Note | Know-how that is not one project, stored with its topic | Thread field notes |
 
 ## A project, as an example
 
@@ -48,3 +48,5 @@ The values illustrate the format and are not checked project data.
 - **DAT-06** The database is public as the YAML files in the GitHub repository, which the footer links to. The site has no
   second copy of it.
 - **DAT-07** An id is permanent, because it is the address of the page.
+- **DAT-08** Field notes belong to a topic, as short texts and tables that open on demand, with links. A topic with field
+  notes has a page even if no project uses it. Notes about one project stay with that project.

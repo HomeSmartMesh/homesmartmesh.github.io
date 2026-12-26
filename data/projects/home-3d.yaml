@@ -1,0 +1,44 @@
+id: home-3d
+title: Home in 3D
+line: The rooms as a model in the browser. Click a lamp, and the real one switches.
+domain: [smart-home]
+status: in-use
+level: standard
+order: 24
+color: "#3d3f8f"
+from: 2019
+topics: [web-app, mqtt, zigbee]
+parts: [hue]
+facts:
+  - { label: Click or touch, value: "Switches a lamp or a group of lamps" }
+  - { label: Hold, value: "Opens a slider in the room to dim it" }
+  - { label: Floor, value: "Its colour is the temperature of the room" }
+  - { label: Radiators, value: "Their colour shows how hard they heat" }
+intro:
+  - "A list of lamps needs names. In a model of the home you point at the lamp you mean."
+  - "Lamps that are switched somewhere else change in the model too. A lamp without power at the wall turns grey instead of pretending to be off."
+details:
+  - title: How the model is made
+    text:
+      - "The rooms were drawn in Fusion 360 and finished in Blender. There, each lamp gets the name that the Hue bridge knows, and each radiator and floor gets its MQTT topic. The browser shows the exported glTF file with three.js."
+      - "So a new lamp needs no new code, only a new object in the model."
+  - title: Dimming without a flash
+    text:
+      - "Many lamps come back at full brightness and can only be dimmed afterwards. Here you hold the lamp and pull it up slowly from zero. A short click brings back the last brightness."
+  - title: How fast it was
+    text:
+      - "Measured with the first version, in a model of 8000 triangles."
+    table:
+      - [Samsung Galaxy S10, "60 pictures per second"]
+      - ["PC with GeForce GTX 745", "30 pictures per second"]
+      - [Samsung Galaxy S5, "14 pictures per second"]
+  - title: Learn it step by step
+    text:
+      - "A second repository has twelve small demos. They start with a click on a cube and end with the interface of the home."
+      - "The model also showed the moving tag of the Indoor Positioning project."
+links:
+  - { title: Try the model, url: "https://homesmartmesh.github.io/smart_home_3d_webapp/" }
+  - { title: Source code, url: "https://github.com/HomeSmartMesh/smart_home_3d_webapp" }
+  - { title: Twelve demos, url: "https://github.com/HomeSmartMesh/web_three_interface" }
+  - { title: Project log, url: "https://hackaday.io/project/169046-smart-home-3d-webapp" }
+  - { title: Article on Hackaday, url: "https://hackaday.com/2019/12/29/the-smart-home-gains-an-extra-dimension/" }

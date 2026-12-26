@@ -1,15 +1,147 @@
+# Topics. `details` are field notes: know-how that belongs to no single project.
 - { id: 3d-printing, title: 3D printing, line: "Cases, holders and shapes that can't be bought." }
 - { id: android, title: Android, line: Apps made for one home. }
 - { id: bluetooth, title: Bluetooth, line: Short messages between a device and a phone. }
+- id: esp-now
+  title: ESP-NOW and ESP-MESH
+  line: "Radio between ESP32 boards without a Wi-Fi router."
+  details:
+    - title: ESP-NOW and Wi-Fi share one radio
+      text:
+        - "Two boards that only use ESP-NOW received every message in the test. A board that also passed the messages on by Wi-Fi received only about 25%."
+        - "So a gateway should not use its own Wi-Fi. It hands the messages over a cable to a second device."
+    - title: ESP-NOW knows no names
+      text:
+        - "It sends to one hardware address or to everybody. Finding devices and keeping a list is work for your program."
+    - title: ESP-MESH takes its time
+      text:
+        - "The boards choose one of them as the root, which talks to the router. With some versions of the framework, the search before that took 60 seconds."
+        - "Only Espressif chips speak it. Zigbee and Thread are the standards for a mesh of many makers."
+  links:
+    - { title: ESP-NOW library, url: "https://github.com/ESP32Home/ESPNowWrapper" }
+    - { title: ESP-MESH library, url: "https://github.com/ESP32Home/ESPMeshWrapper" }
 - { id: low-power, title: Low power, line: Devices that sleep almost all the time to save their battery. }
 - { id: mqtt, title: MQTT, line: The message broker that connects devices and programs. }
 - { id: nfc, title: NFC, line: Reading a small tag by touch. }
 - { id: ros2, title: ROS 2, line: The software framework of the robot. }
-- { id: simple-mesh, title: Simple Mesh, line: "A radio network made for these projects, on nRF52 chips, in use from 2018 for about seven years." }
+- id: simple-mesh
+  title: Simple Mesh
+  line: "A radio network made for these projects, on nRF52 chips, in use from 2018 for about seven years."
+  details:
+    - title: How it works
+      text:
+        - "There is no pairing. Each device gets a short number when its firmware is flashed. A sensor wakes up, sends to everybody and sleeps again."
+        - "Every repeater sends a message on, until its counter is at zero. No device has a special role, so several USB dongles can listen in different rooms. If one fails, the others still hear the sensors."
+    - title: In numbers
+      table:
+        - [Speed, "2 Mbit/s, eight times as fast as Zigbee"]
+        - [Tested with, "300 packets per second"]
+        - [A repeater needs, "About 13 mA, all the time, so it belongs on a power supply"]
+    - title: Which way did a message take?
+      text:
+        - "Each device sends a sign of life from time to time. Every repeater adds its number and how well it heard the message. So one message shows the state of the links on its whole way."
+    - title: What it does not do
+      text:
+        - "Messages are not encrypted by the network. A program that needs it has to do it."
+        - "It is a protocol of its own, so no bought device speaks it. That is why Zigbee sensors took over at home."
+  links:
+    - { title: First version, url: "https://github.com/nRFMesh/nRF52_Mesh" }
+    - { title: Version for Zephyr, url: "https://github.com/HomeSmartMesh/sdk-hsm-sensortag" }
 - { id: slam, title: SLAM, line: Drawing a map while finding the way in it. }
 - { id: solar, title: Solar, line: Small devices that charge their battery from light. }
-- { id: thread, title: Thread, line: A low-power radio network that speaks IPv6. }
-- { id: ultra-wideband, title: Ultra-wideband, line: Radio that measures the distance between two devices. }
+- id: thread
+  title: Thread
+  line: "A low-power radio network that speaks IPv6."
+  details:
+    - title: What the network needs
+      text:
+        - "A border router connects Thread with the home network. Here it was a Raspberry Pi with an nRF52840 dongle as its radio."
+        - "The firmware of the dongle and the program on the Raspberry Pi must have matching versions. Otherwise the program does not start."
+    - title: Two ways to send a value
+      text:
+        - "The first try was MQTT-SN, a small form of MQTT with a gateway. Simple text messages over UDP needed less and replaced it."
+        - "One message has room for 88 bytes. A line of text with five values needs two, and each is confirmed. That costs more power than one short message, but any program can read it."
+    - title: Addresses
+      table:
+        - [fe80, "Devices that hear each other directly"]
+        - [fd, "All devices in the same Thread network"]
+        - ["ff02::1", "To all neighbours"]
+        - ["ff03::1", "To the whole network"]
+    - title: Listen to the radio
+      text:
+        - "With the sniffer firmware by Nordic, an nRF52840 dongle shows every message in Wireshark. It needs the key of the network to read them."
+  links:
+    - { title: OpenThread, url: "https://openthread.io/" }
+    - { title: Border router, url: "https://github.com/openthread/ot-br-posix" }
+    - { title: Sniffer for Wireshark, url: "https://github.com/NordicSemiconductor/nRF-Sniffer-for-802.15.4" }
+- id: ultra-wideband
+  title: Ultra-wideband
+  line: "Radio that measures the distance between two devices."
+  details:
+    - title: It measures time, not a position
+      text:
+        - "The radio only knows how long a signal travelled. That gives a distance. A position needs several distances and some geometry, and there are many ways to calculate it."
+    - title: Three ways to measure
+      table:
+        - [Two-way ranging, "Two devices answer each other. No common clock is needed"]
+        - [Difference of arrival, "Several anchors with the same clock hear one signal. The tag only has to send"]
+        - [Difference of phase, "Two antennas hear one signal. That gives a direction"]
+    - title: Old and new modules together
+      text:
+        - "The DWM3001 can talk to the older DWM1001, but only on channel 5. Programs for channel 9 do not fit."
+    - title: When the tag on the map is slow
+      text:
+        - "In the app of the DWM1001 kit, a tag that rests is measured only every ten seconds. With about two seconds it soon moves to the right place."
 - { id: web-app, title: Web app, line: Tools that run in the browser. }
 - { id: wifi, title: Wi-Fi, line: Devices in the home network. }
-- { id: zigbee, title: Zigbee, line: Battery sensors and valves in a mesh. }
+- id: zephyr
+  title: Zephyr
+  line: "A small operating system for microcontrollers, used in the nRF52 firmware."
+  details:
+    - title: See what runs when
+      text:
+        - "SEGGER SystemView draws every task and interrupt on a time line. It needs a J-Link programmer and these options."
+      table:
+        - [Tracing, "CONFIG_TRACING=y and CONFIG_SEGGER_SYSTEMVIEW=y"]
+        - [Names of the tasks, "CONFIG_THREAD_NAME=y"]
+        - [From the first moment, "CONFIG_SEGGER_SYSTEMVIEW_BOOT_ENABLE=y, with a buffer as large as the free memory allows"]
+    - title: Look into each task
+      text:
+        - "The debugger Ozone can list the tasks of Zephyr. Build with CONFIG_DEBUG_THREAD_INFO=y and type this in its console."
+      table:
+        - [Command, 'Project.SetOSPlugin("ZephyrPlugin_CM4")']
+    - title: Text without a serial cable
+      text:
+        - "Log and command line can both run over the J-Link."
+      table:
+        - [Log, "CONFIG_LOG_BACKEND_RTT=y"]
+        - [Command line, "CONFIG_SHELL_BACKEND_RTT=y"]
+  links:
+    - { title: Zephyr, url: "https://zephyrproject.org/" }
+    - { title: Firmware of the sensor tag, url: "https://github.com/HomeSmartMesh/sdk-hsm-sensortag" }
+- id: zigbee
+  title: Zigbee
+  line: "Battery sensors and valves in a mesh."
+  details:
+    - title: Lamps here, sensors there
+      text:
+        - "All lamps are on the Hue bridge, because it works without surprises. Everything else is on Zigbee2MQTT, which speaks with devices of many makers."
+    - title: A device chooses its own parent
+      text:
+        - "A battery device talks to one parent, usually a socket. You can pair it next to a good one, and days later it uses another one in a different room. From outside, that looks like an empty battery."
+        - "Look at the network map now and then. Do not unplug sockets that other devices talk through."
+    - title: The link quality is only the last step
+      text:
+        - "The number in Zigbee2MQTT belongs to the last step to the server. All devices behind the same socket show nearly the same number. The link of a sensor to its parent is only on the network map."
+    - title: Listen to the radio
+      text:
+        - "When a device is silent, the messages in the air show whose fault it is. An nRF52840 dongle with sniffer firmware and Wireshark are enough."
+      table:
+        - [All Zigbee messages, zbee_nwk]
+        - [From one device, "zbee_nwk.src64 == 00:15:8d:00:00:11:22:33"]
+        - [Without messages to everybody, "wpan.dst16 != 0xffff"]
+        - [Only confirmations, "wpan.frame_type == 0x2"]
+  links:
+    - { title: Zigbee2MQTT, url: "https://www.zigbee2mqtt.io/" }
+    - { title: Hue for developers, url: "https://developers.meethue.com/develop/get-started-2/" }
+    - { title: Sniffer for Wireshark, url: "https://github.com/NordicSemiconductor/nRF-Sniffer-for-802.15.4" }

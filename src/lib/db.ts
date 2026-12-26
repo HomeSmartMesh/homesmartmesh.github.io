@@ -25,6 +25,12 @@ const onWhite = (hex: string) => {
     return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
 };
 
+/** For those who build it: opened on demand, as text or as a table with a name in the first column. */
+const details = z.array(z.strictObject({
+    title: z.string(), text: z.array(z.string()).default([]), table: z.array(z.array(z.coerce.string()).min(2)).default([]),
+})).default([]);
+const links = z.array(z.strictObject({title: z.string(), url: z.url()})).default([]);
+
 const projectSchema = z.strictObject({
     id,
     title: z.string(),
@@ -52,22 +58,20 @@ const projectSchema = z.strictObject({
         title: z.string(), text: z.array(z.string()), photos: z.array(z.string()).default([]),
         /** A video on YouTube. Its still picture is public/videos/<id>.webp, with its size here. */
         video: z.strictObject({
-            id: z.string().regex(/^[\w-]{11}$/), alt: z.string(), caption: z.string(), seconds: z.number().int(), size: z.tuple([z.number(), z.number()]),
+            id: z.string().regex(/^[\w-]{11}$/), alt: z.string(), caption: z.string(), seconds: z.number().int().optional(), size: z.tuple([z.number(), z.number()]),
         }).optional(),
     }).refine(({photos, video}) => photos.length || video, 'needs a photo or a video')).default([]),
-    /** For those who build it: opened on demand, as text or as a table with a name in the first column. */
-    details: z.array(z.strictObject({
-        title: z.string(), text: z.array(z.string()).default([]), table: z.array(z.array(z.coerce.string()).min(2)).default([]),
-    })).default([]),
+    details,
     /** What other people did with it. Each one links to its public source, and may have a small photo. */
     stories: z.strictObject({
         intro: z.string().optional(),
         list: z.array(z.strictObject({title: z.string(), text: z.string(), source: z.string(), url: z.url(), photo: z.string().optional()})).min(1),
     }).optional(),
     facts: z.array(z.strictObject({label: z.string(), value: z.string()})).default([]),
-    links: z.array(z.strictObject({title: z.string(), url: z.url()})).default([]),
+    links,
 });
-const termSchema = z.strictObject({id, title: z.string(), line: z.string()});
+/** The details of a topic are its field notes: what was learned in more than one project. */
+const termSchema = z.strictObject({id, title: z.string(), line: z.string(), details, links});
 // Written by tools/photos, so unknown fields are its own business.
 const photoSchema = z.object({
     id: z.string(),
@@ -109,12 +113,12 @@ export const topics = readTerms('topics', 'topic');
 /** Everything with an address under parts/: chips, controller boards and other parts. */
 export const parts: Term[] = [
     ...chips.map((chip): Term => ({
-        id: chip.id, title: chip.title, kind: 'parts', group: 'chip',
+        id: chip.id, title: chip.title, kind: 'parts', group: 'chip', details: [], links: [],
         line: `${chip.cores === 1 ? 'One' : 'Two'} ${chip.core} ${chip.cores === 1 ? 'core' : 'cores'} at ${chip.mhz} MHz, ${[`${kb(chip.ram)} of RAM`, ...radiosOf(chip)].join(', ')}.`,
     })),
     ...boards.map((board): Term => {
         const chip = chipOf(board);
-        return {id: board.id, title: board.title, kind: 'parts', group: 'board', line: `Board with the ${chip.title}: ${[`${kb(chip.ram)} of RAM`, ...radiosOf(chip)].join(', ')}.`};
+        return {id: board.id, title: board.title, kind: 'parts', group: 'board', details: [], links: [], line: `Board with the ${chip.title}: ${[`${kb(chip.ram)} of RAM`, ...radiosOf(chip)].join(', ')}.`};
     }),
     ...readTerms('parts', 'part'),
 ].sort((a, b) => a.title.localeCompare(b.title));
@@ -158,8 +162,8 @@ export const termsOf = (project: Project): Term[] => [
 export const projectsWith = (term: Term) => projects.filter((project) => termsOf(project).some(({id, kind}) => id === term.id && kind === term.kind));
 /** What a project names itself, for its facts. */
 export const namedBy = (project: Project) => termsOf(project).filter(({id, kind}) => project[kind].includes(id));
-/** Parts and topics that at least one project uses. */
-export const usedTerms = [...parts, ...topics].filter((term) => projectsWith(term).length);
+/** Parts and topics that at least one project uses, and topics with field notes. */
+export const usedTerms = [...parts, ...topics].filter((term) => projectsWith(term).length || term.details.length);
 
 /** Projects with something in common. A rare part counts more than a common topic, and neighbours on the start page win a tie. */
 export function related(project: Project, count = 3) {

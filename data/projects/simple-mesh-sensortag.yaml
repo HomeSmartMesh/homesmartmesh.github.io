@@ -24,6 +24,9 @@ details:
   - title: Simple Mesh
     text:
       - "Simple Mesh is a radio network made for these projects, on nRF52 chips. A sensor wakes up, sends its values and sleeps again. There is no pairing. The network was tested with 300 packets per second and ran at home from 2018 for about seven years."
+  - title: How long the battery lasted
+    text:
+      - "About six months on a CR2032, with a message every 30 seconds."
   - title: Where the power went
     table:
       - [Clock and memory, "9.6 µA"]

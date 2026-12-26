@@ -1,0 +1,27 @@
+id: time-lapse-camera
+title: Time-lapse Camera
+line: "A tiny camera that wakes up, sends one picture and sleeps again."
+domain: [electronics, smart-home]
+level: small
+order: 27
+color: "#74501c"
+from: 2020
+topics: [mqtt, wifi, low-power]
+parts: [m5-timer-camera]
+facts:
+  - { label: On battery, value: "One picture every five minutes" }
+  - { label: On USB, value: "One picture every ten seconds" }
+intro:
+  - "The camera joins the Wi-Fi only for a moment. It sends the picture over MQTT, together with the voltage of its battery. A Raspberry Pi collects the pictures."
+details:
+  - title: How it saves power
+    text:
+      - "A small clock chip wakes the camera. In between, the board needs only about 2 µA, according to its maker."
+  - title: Two smaller examples
+    text:
+      - "The other repositories show each step alone: waking up by the clock, and a live picture in the browser."
+links:
+  - { title: Camera firmware, url: "https://github.com/ESP32Home/timercam_mqtt" }
+  - { title: Wake up by the clock, url: "https://github.com/ESP32Home/timercam_wakeup" }
+  - { title: Live picture, url: "https://github.com/ESP32Home/timercam_webcam" }
+  - { title: Picture collector, url: "https://github.com/HomeSmartMesh/raspi/tree/master/js/camera_lapse" }

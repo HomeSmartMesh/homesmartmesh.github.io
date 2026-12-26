@@ -1,0 +1,44 @@
+id: rover-balance
+title: Rover Balance
+line: The idea of a robot that drives flat like a car, then stands up and balances.
+domain: [robotics]
+status: deprecated
+today: "The robot was never built. Simulation and motor control worked. Rovi is the robot of today."
+level: standard
+order: 25
+color: "#5a4b8a"
+from: 2019
+parts: [blue-pill]
+facts:
+  - { label: Body, value: "Four limbs, each with a motor in the joint and a wheel with its own motor" }
+  - { label: Flat, value: "Drives like a tank" }
+  - { label: Standing, value: "Balances upright, on either of its sides" }
+sections:
+  - title: First in a simulation
+    text:
+      - "The Gazebo simulator knows weight and motor power. With a joystick you can feel what such a robot could do, before anything is built."
+    video:
+      id: "1Tv4VYB-lmo"
+      alt: "Simulated robot on a grey floor: an orange body, four long violet limbs and a green wheel at the end of each."
+      caption: "The robot in the simulation, driven with a joystick"
+      size: [1280, 720]
+  - title: Then one real motor
+    text:
+      - "A brushless motor has to reach a position and also keep a speed. An STM32 does both. The Raspberry Pi only passes on what the joystick says."
+    video:
+      id: "Z7JaMNv-Two"
+      alt: "A hand holds a small black motor with an orange paper flag on its shaft. The other hand moves the stick of a game controller, with circuit boards and cables behind."
+      caption: "The motor follows the joystick"
+      size: [1280, 720]
+details:
+  - title: For the motor test
+    table:
+      - [Controller, "STM32F103C8T6"]
+      - [Motor driver, "L6234D module with three half bridges"]
+      - [Joystick, "PS4 controller, connected to a Raspberry Pi"]
+  - title: Rules for the design
+    text:
+      - "Every joint can also be moved from outside, so the robot gives way when somebody pushes it."
+      - "The parts of the robot talk by radio, in about one millisecond."
+links:
+  - { title: Repositories, url: "https://github.com/Roblibs" }

@@ -4,7 +4,7 @@ chip: nrf52832
 order: 170
 maker: Several
 buttons: null
-light: null
+light: Two LEDs
 usb: USB stick
 more:
   - Serial converter

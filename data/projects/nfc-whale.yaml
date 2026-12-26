@@ -55,6 +55,11 @@ details:
       - [VCC, 5V, 3V3]
       - [SDA, GPIO0, GPIO4]
       - [SCL, GPIO1, GPIO3]
+  - title: Finding the shape
+    text:
+      - "Four sketches came first: a sleepy whale, a little bus, a river turtle and a cloud pebble. The whale won."
+      - "The tail took the most attempts. In the end it was copied straight from the sketch."
+      - "Thin guides for the reader failed in every print. One solid tower, joined to the wall, replaced them."
   - title: Printed shell
     text:
       - "Two parts, modelled in code. The blue top prints with its rim on the bed, so the outside stays smooth and most supports are hidden inside. The white belly prints on its floor without supports."
@@ -62,3 +67,4 @@ details:
 links:
   - { title: Reader firmware, url: "https://github.com/ESP32Home/nfc-reader" }
   - { title: Android app, url: "https://github.com/ESP32Home/nfc-reader-android" }
+  - { title: Tools for the printed shell, url: "https://github.com/VectorMind/cad-context" }

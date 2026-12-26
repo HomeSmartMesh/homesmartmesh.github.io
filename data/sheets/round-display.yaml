@@ -1,0 +1,11 @@
+# Shown on /parts/round-display/schematics-and-pins/.
+sheets:
+  - id: inside
+    title: What is on the board
+    head: [Part, Pin]
+    rows:
+      - ["Display GC9A01", "MOSI GPIO7, SCLK GPIO6, CS GPIO10, DC GPIO2"]
+      - ["Reset of the display", "EN, together with the chip"]
+      - ["Backlight", GPIO3]
+      - ["Touch CST816D", "SDA GPIO4, SCL GPIO5, INT GPIO0, RST GPIO1"]
+    source: { title: "HomeDing, 2424S012", url: "https://homeding.github.io/boards/esp32c3/jczn-esp32-2424s012.htm" }

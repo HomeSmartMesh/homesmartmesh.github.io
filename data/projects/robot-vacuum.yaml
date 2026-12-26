@@ -1,0 +1,23 @@
+id: robot-vacuum
+title: Robot Vacuum
+line: "A vacuum cleaner that lost its cloud and got a button, a web page and a chat instead."
+domain: [smart-home, robotics]
+today: "No longer in use."
+level: small
+order: 26
+color: "#2d6a63"
+from: 2021
+topics: [mqtt, zigbee, web-app]
+facts:
+  - { label: Robot, value: "Roborock S5 with a lidar" }
+  - { label: Software, value: "Valetudo, runs on the robot itself" }
+intro:
+  - "Valetudo is free software that replaces the connection to the maker's cloud. The robot then has its own web page with the map of the rooms, and speaks MQTT."
+  - "A press on a wireless button or a message in a Telegram chat could send it to a room."
+details:
+  - title: Before you try it
+    text:
+      - "Check first whether Valetudo supports your robot. For Roborock it was only the first two generations at that time."
+links:
+  - { title: Valetudo, url: "https://valetudo.cloud/" }
+  - { title: Chat program, url: "https://github.com/HomeSmartMesh/raspi/blob/master/js/telegraf/hover_poll.js" }

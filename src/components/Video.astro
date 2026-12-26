@@ -6,7 +6,7 @@ import Out from './Out.astro';
 /** A video in the story, shown like a photo. A click plays it in its place, and only then YouTube is contacted. */
 const {id, alt, caption, seconds, size: [width, height]} = Astro.props as NonNullable<Project['sections'][number]['video']>;
 const watch = `https://www.youtube.com/watch?v=${id}`;
-const length = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+const length = seconds === undefined ? 'Play' : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 ---
 <figure>
     <div class="screen" style={`aspect-ratio:${width}/${height}`}>

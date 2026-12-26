@@ -1,7 +1,7 @@
 ---
 import Wall from '../components/Wall.astro';
 import Page from '../layouts/Page.astro';
-import {coverOf, domains, parts, projects, statuses, topics, usedTerms} from '../lib/db';
+import {coverOf, domains, parts, projects, projectsWith, statuses, topics} from '../lib/db';
 import {pictureUrl} from '../lib/pictures';
 
 const inUse = <T extends string>(list: Record<T, string>, used: T[]) =>
@@ -27,7 +27,7 @@ const cover = projects.map(coverOf).find(Boolean);
             <option value="">anything</option>
             {groups.map(([title, terms]) => (
                 <optgroup label={title}>
-                    {terms.filter((term) => usedTerms.includes(term)).map((term) => <option value={`${term.kind}/${term.id}`}>{term.title}</option>)}
+                    {terms.filter((term) => projectsWith(term).length).map((term) => <option value={`${term.kind}/${term.id}`}>{term.title}</option>)}
                 </optgroup>
             ))}
         </select>

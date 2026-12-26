@@ -1,7 +1,7 @@
 ---
 import type {Project} from '../lib/db';
 import Out from './Out.astro';
-const {project} = Astro.props as {project: Project};
+const {project} = Astro.props as {project: Pick<Project, 'links'>};
 ---
 <ul>{project.links.map(({title, url}) => <li><Out href={url} title={title} /></li>)}</ul>
 

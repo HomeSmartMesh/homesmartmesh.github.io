@@ -1,0 +1,33 @@
+id: sound-experiments
+title: Sound Experiments
+line: Live sound that travels between the browser, Python and small boards.
+domain: [electronics]
+today: "Experiments of 2021, not continued."
+level: small
+order: 28
+color: "#7b3f5c"
+from: 2021
+topics: [web-app]
+parts: [black-pill, devebox-f407, nrf52840-dongle]
+facts:
+  - { label: Goal, value: "Hear, see and change a sound while it plays" }
+  - { label: Try it, value: "See Sound runs in the browser" }
+intro:
+  - "The browser records the microphone, sends it to a Python program and plays what comes back. In between, Python can change the sound."
+  - "See Sound plays a sound and shows it at the same time, in different forms."
+details:
+  - title: Four experiments
+    table:
+      - [Browser and Python, "Raw samples in both directions over a WebSocket"]
+      - [Python alone, "Connects any input of the computer to any output and works on the sound in between"]
+      - [Notebooks, "What the librosa library can find in a recording"]
+      - [Boards, "The Black Pill and the nRF52840 dongle as USB sound cards"]
+  - title: Two ways to get sound out of the browser
+    text:
+      - "Raw samples came from the ScriptProcessorNode, which was already deprecated in 2021. MediaRecorder sends encoded sound instead, and MediaSource plays it again."
+links:
+  - { title: Try See Sound, url: "https://soundhacking.github.io/see_sound/" }
+  - { title: Browser and Python, url: "https://github.com/SoundHacking/web_py_loop" }
+  - { title: Python alone, url: "https://github.com/SoundHacking/pystream" }
+  - { title: Notebooks, url: "https://github.com/SoundHacking/librosa_demo" }
+  - { title: Black Pill as sound card, url: "https://github.com/STM32Libs/black_pill_audio" }

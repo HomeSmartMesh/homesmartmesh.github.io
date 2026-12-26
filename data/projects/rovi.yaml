@@ -63,9 +63,18 @@ details:
       - [Next, "Avoiding obstacles with the depth camera"]
       - [Later, "Stereo camera for looking around from far away in virtual reality"]
       - [Later, "Talking with it"]
+  - title: Ideas for a power board
+    table:
+      - [Measuring, "INA226 with a 2 mΩ resistor, for up to 20 A"]
+      - [Switch, "Pololu Big Pushbutton HP, for 16 A"]
+      - [5 V, "Converters for 3 A and 5 A from the 12 V battery"]
+  - title: The depth camera has two names
+    text:
+      - "The bare camera is the Orbbec Astra Stereo S U3. Yahboom sells it in a metal case that can tilt, as AI View Depth Camera."
   - title: Power on USB
     text:
       - "A Raspberry Pi 5 could draw 5 A at 5 V, and the power bank delivers 4.5 A. A powered USB hub covers the difference. Without its USB devices, the Pi runs at about 3 W when idle."
 links:
   - { title: ROS 2 workspace, url: "https://github.com/Roblibs/rovi_ros_ws" }
   - { title: Control board tests, url: "https://github.com/Roblibs/rovi_control_board" }
+  - { title: Course for the chassis by Yahboom, url: "https://www.yahboom.net/study/ROS-chassis" }

@@ -37,6 +37,8 @@ The site needs no keys. Only the photo tool does, and it runs on the home server
 - The old site, repository `HomeSmartMesh/homesmartmesh.github.io`: boards in `content/microcontrollers`, Rovi in
   `content/robotics/rovi`, pictures in `public/images`. Its pin lists have mistakes, so compare them with the
   firmware, the schematic or the maker.
+- All pages of the old site were compared on 2026-12-26. What was taken over, and what was left out and why, is in the
+  [change](../changes/2026-12-26-old-site-content/plan.md).
 - Start years of LED Panel, Motor Test Bench, ESP32 Remote, Voronoi and Simple Mesh SensorTag come from the dates of
   their repositories and are not confirmed.
 
@@ -51,6 +53,8 @@ The site needs no keys. Only the photo tool does, and it runs on the home server
 - Before adding an SVG, remove invisible texts. They made one drawing slow.
 - `Video.astro` shows a still from `public/videos/<id>.webp`. Cut black bars off the still, and give its size in the
   project file, so that the player has the right shape.
+- Topics in `data/topics.yaml` can carry field notes as `details` and `links`, shown by `Term.astro`.
+- A project works without a cover: it gets a tile in its colour and a page that opens with text.
 - `Out.astro` is for every link that leaves the site. The site check stops the build if one is missing.
 - The tables of chips and boards are finished HTML. `src/lib/compare.ts` decides what fits, for the build and the browser.
   The RAM slider and the bars share its scale, so change both or none.

@@ -8,7 +8,7 @@ level: standard
 order: 8
 color: "#6b4a12"
 from: 2021
-topics: [ultra-wideband, simple-mesh, 3d-printing]
+topics: [ultra-wideband, simple-mesh, zephyr, 3d-printing]
 parts: [dwm1001]
 cover: anchor-with-battery
 facts:
@@ -33,6 +33,14 @@ details:
   - title: How the pieces talk
     text:
       - "Every module has two radios. Ultra-wideband measures, and Simple Mesh carries the commands and results. That way the server can still reach a module when its measurement fails."
+  - title: How precise it was
+    text:
+      - "Measured with a tape first, then three times by radio, with free sight between the modules. The errors were up to 17 cm."
+    table:
+      - [Anchor 1, "1.01 m with the tape", "1.07 to 1.09 m by radio"]
+      - [Anchor 2, "1.01 m with the tape", "0.95 to 1.01 m by radio"]
+      - [Anchor 3, "1.05 m with the tape", "1.20 to 1.22 m by radio"]
+      - [Anchor 4, "1.04 m with the tape", "1.15 to 1.19 m by radio"]
   - title: On the module
     table:
       - [Distance radio, "DW1000"]

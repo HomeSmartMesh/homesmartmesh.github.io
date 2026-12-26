@@ -33,12 +33,31 @@ details:
   - title: Sent is not done
     text:
       - "A command counts as done when the device confirms it, not when it was sent. A battery valve can sleep and miss the message, so the server repeats it until the valve reports the new target."
+      - "The Shelly valve listens only every 20 seconds. A single command arrived in about 15% of the tries. Repeated every 3 seconds, it takes 5 to 20 seconds."
   - title: What goes wrong
     table:
-      - ["A radiator valve heats on its own", "The Eurotronic Spirit can report closed while the radiator is hot. A second sensor on the radiator notices it."]
+      - ["A radiator valve heats on its own", "The Eurotronic Spirit can report closed while the radiator is hot. In one year it happened 54 times in the bedroom, up to 46 °C. A second sensor on the radiator notices it. Opening the valve fully and closing it again helps."]
       - ["A valve disappears", "Its display looks normal, but its radio is off. Only taking out the batteries helped."]
       - ["A sensor changes its parent", "You pair it next to a good socket, and later it talks through a weak one in another room."]
-      - ["The battery says 100%", "Many coin cell sensors show 100% until they almost die. The age of the last message says more."]
+      - ["A new sensor is paired, but silent", "It can fall asleep in the middle of pairing. Open the window once and see if the change arrives."]
+      - ["A dead sensor looks alive", "Old values are sent again together with new ones. So each value needs its own time."]
+  - title: "Batteries, a story in five steps"
+    table:
+      - ["The coin cell says 100%", "Many sensors show 100% until they almost die."]
+      - ["The LED still blinks", "The cell can be too weak for the radio and still light the LED. It looks like a broken sensor."]
+      - ["You buy a pack of coin cells", "It lies in the drawer for years. When you need one, the new cell is already weak."]
+      - ["You choose AA and AAA, rechargeable", "They have 1.2 V and the device expects 1.5 V. It warns from the first day."]
+      - ["You buy lithium cells with 1.5 V", "The voltage is perfect until the cell is empty, so nobody can read what is left. Back to 100%."]
+      - ["What helps", "Write down the day of each change, and watch how long a device has been silent."]
+  - title: Two rules for beginners
+    text:
+      - "Check the result, not the command. Measure the radiator, not the valve."
+      - "Silence is an error too. A device that breaks does not send a message about it, so something else has to notice."
+  - title: Helpers from earlier years
+    table:
+      - ["Light at the front door", "Blue for an open window, red for a heater that is on. It was only the status light of a Wi-Fi socket"]
+      - ["Warm bed", "An ESP32 switched an ordinary heating pad for the bed"]
+      - ["Standby power, for the TV too", "When it was left on standby for five minutes, its socket cut the power. A motion sensor on the remote control switched it on again"]
   - title: How it got here
     table:
       - [2018, "Python and Node.js scripts on a Raspberry Pi, with sensors on a radio network of its own, Simple Mesh"]
@@ -51,3 +70,4 @@ links:
   - { title: Android app, url: "https://github.com/HomeSmartMesh/home-console" }
   - { title: Web page, url: "https://github.com/MicroWebStacks/astro-home-control" }
   - { title: 3D view, url: "https://github.com/HomeSmartMesh/smart_home_3d_webapp" }
+  - { title: Older programs for the Raspberry Pi, url: "https://github.com/HomeSmartMesh/raspi" }

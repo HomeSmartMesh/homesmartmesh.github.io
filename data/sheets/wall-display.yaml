@@ -1,0 +1,20 @@
+# Shown on /parts/wall-display/schematics-and-pins/.
+sheets:
+  - id: inside
+    title: What is on the board
+    head: [Part, Pin]
+    rows:
+      - ["Display ST7701, settings", "CS GPIO39, SCK GPIO48, MOSI GPIO47"]
+      - ["Display, timing", "DE GPIO18, VSYNC GPIO17, HSYNC GPIO16, PCLK GPIO21"]
+      - ["Display, red", "GPIO11, 12, 13, 14, 0"]
+      - ["Display, green", "GPIO8, 20, 3, 46, 9, 10"]
+      - ["Display, blue", "GPIO4, 5, 6, 7, 15"]
+      - ["Backlight", GPIO38]
+      - ["Touch GT911 at 0x5D", "SDA GPIO19, SCL GPIO45"]
+      - ["Memory card", "CS GPIO42, MOSI GPIO47, CLK GPIO48, MISO GPIO41"]
+      - ["Relays", "GPIO40, 2 and 1"]
+      - ["Serial over USB", "TX GPIO43, RX GPIO44"]
+    notes:
+      - "The colour pins are listed from the lowest bit to the highest. Some examples swap red and blue. If the colours are wrong, swap the two groups."
+      - "Versions of the board have one to three relays."
+    source: { title: "HomeDing, 4848S040", url: "https://homeding.github.io/boards/esp32s3/panel-4848S040.htm" }

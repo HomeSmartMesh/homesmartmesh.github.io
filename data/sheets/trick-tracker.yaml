@@ -1,0 +1,30 @@
+# Shown on /projects/trick-tracker/schematics-and-pins/.
+schematics:
+  - id: board
+    title: Board, version 1.0
+    text:
+      - "Drawn in KiCad in May 2021."
+    alt: "Schematic in blocks: radio module, memory card, USB-C, pressure sensor, nine-axis sensor, charger, voltage regulator, two QWIIC plugs, buttons and battery measurement."
+    file: trick-tracker.svg
+    size: [29.7, 21]
+    source: { title: "Previous website, Trick Tracker", url: "https://homesmartmesh.github.io/microcontrollers/nrf52/trick_tracker/" }
+sheets:
+  - id: pins
+    title: Pins of the nRF52840
+    text:
+      - "The radio module is an MS88SF2."
+    head: [Part, Pin]
+    rows:
+      - ["I²C, for the sensors and both QWIIC plugs", "SCL P1.13, SDA P1.15"]
+      - ["Movement, BMX160 at 0x68", "INT1 P0.20, INT2 P0.24"]
+      - ["Air pressure, DPS368", "Interrupt P0.13"]
+      - ["Memory card", "SCK P0.15, MOSI P0.08, MISO P0.04, CS P0.22, card inserted P0.09"]
+      - ["Buzzer", P0.10]
+      - ["Button for special moments", P1.09]
+      - ["Reset button", P0.18]
+      - ["Green LED", P0.06]
+      - ["Battery voltage", P0.31]
+      - ["Serial", "RX P0.02, TX P0.29"]
+    notes:
+      - "P0.09 and P0.10 are the NFC pins of the chip. The firmware has to release them before they work as normal pins."
+    source: { title: "Schematic of the board", schematic: board }

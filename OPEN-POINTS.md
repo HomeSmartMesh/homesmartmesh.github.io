@@ -34,7 +34,7 @@ Rules for the agent:
 | OP-03 | Are these start years right? They come from repository dates: LED Panel 2018, Simple Mesh SensorTag 2018, Motor Test Bench 2019, ESP32 Remote 2020, Voronoi Shapes 2020 | Correct facts |
 | OP-04 | Which projects should be large on the start page, and in which order? | The first impression |
 | OP-07 | Should some ideas stay private? | What goes on the pages |
-| OP-05 | Which project is missing completely? | The collection |
+| OP-05 | Which project is missing completely? The old website is covered since 2026-12-26 | The collection |
 
 ## By project
 
@@ -47,17 +47,20 @@ Rules for the agent:
 | OP-14 | Retro Light | Where did the beam come from? |
 | OP-15 | Kayak Trailer | How far has it rolled, and does the second version hold? Can the models be shared? |
 | OP-17 | Motor Test Bench | Which motor is it? |
-| OP-18 | Indoor Positioning | What could wake it up again, and how precise was it in your rooms? |
+| OP-18 | Indoor Positioning | What could wake it up again? |
 | OP-19 | LED Panel | How many LEDs does it have, and what does it show? |
 | OP-21 | Under-desk Shelf | What stands on it? |
 | OP-22 | Cable Clips, Wire Spools, Charging Cable Holder | Can the models be shared for printing? |
 | OP-23 | Failed Prints | Which failure taught you the most? |
+| OP-28 | Trick Tracker | Was the board made, and did it ride on a bike? |
+| OP-29 | Time-lapse Camera | What did it watch, and is it still in use? |
+| OP-30 | Robot Vacuum | Why did it stop: the robot, or the software? |
+| OP-31 | Home in 3D, Rover Balance, Robot Vacuum, Sound Experiments, Time-lapse Camera, Trick Tracker | Which pictures may be shown? These pages have no photos yet. The old website has a picture for each |
 
 ## Chips and boards
 
 | ID | Question | What it improves |
 | --- | --- | --- |
-| OP-25 | Which of the 26 boards do you still have? | A filter "I have it here" would help more than "I have used it" |
 | OP-26 | What do these boards have? Buttons and power of the TTGO T5, the wall display and the round display, power of the ESP32 D1 Mini, buttons of the nRF52832 UART dongle and the FireBeetle | "Not confirmed" on the boards page |
 
 Facts that no maker's document gave: most details of the ESP32-H4, the sleep memory of the ESP32-C61, the sleep current
@@ -76,6 +79,7 @@ Ideas for one project are in its data file, as `next`, and show on its page. Ide
 
 | ID | Point | Answer | Date |
 | --- | --- | --- | --- |
+| OP-25 | Which of the 26 boards do you still have? | Not important now. The maintainer adds it over time | 2026-12-26 |
 | OP-27 | Rovi: which of the two chips in the schematic is on the control board? | The STM32 | 2026-12-26 |
 | OP-06 | Does the page with schematics and pins of Rovi help at the desk? | More or less. Go on with the next projects, small changes follow. Schematics have to be visible, with pan, zoom and full screen | 2026-12-26 |
 | OP-01 | Which projects are still in use? | A new state, sleeping, for projects that are not in use but not given up. Deprecated means replaced, or a reason against it. States and reasons are on the pages | 2026-12-26 |

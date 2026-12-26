@@ -1,0 +1,27 @@
+# Shown on /parts/nrf52832-uart-dongle/schematics-and-pins/.
+sheets:
+  - id: inside
+    title: What is on the board
+    head: [Part, Pin]
+    rows:
+      - ["Serial converter", "RX P0.05, TX P0.06, CTS P0.07, RTS P0.08"]
+      - ["LEDs", "P0.28 and P0.29, on when low"]
+    source: { title: "Board file of the firmware", url: "https://github.com/nRFMesh/nRF52_Mesh/blob/master/boards/nrf52_dongle.h" }
+  - id: commands
+    title: Commands of the Simple Mesh gateway
+    text:
+      - "Sent as text lines at 460800 baud. The number of the command comes first, then its value, both in hex."
+    head: [Command, Does, Value]
+    rows:
+      - ["0x01, 0x02", "Set or get the number of the device", ""]
+      - ["0x03, 0x04", "Set or get the channel", "0 is 2400 MHz, 100 is 2500 MHz"]
+      - ["0x05, 0x06", "Set or get the power", "0x04 is +4 dBm, 0xFC is −4 dBm"]
+      - ["0x07, 0x08", "Set or get the bit rate", ""]
+      - ["0x09, 0x0A", "Set or get the checksum", "0 is none, 1 is 8 bits, 2 is 16 bits"]
+      - ["0x0B, 0x0C", "Set or get a stored setting", "Number of the register, then the value"]
+    code: |
+      cmd:0x030A         set channel 10
+      cmd:0x04           get the channel
+      cmd:0x05FC         set the power to -4 dBm
+      msg:0x7201494B     ping device 0x4B from 0x49
+    source: { title: "Gateway firmware", url: "https://github.com/nRFMesh/nRF52_Mesh/tree/master/applications/04_uart_dongle" }

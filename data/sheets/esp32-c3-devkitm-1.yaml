@@ -1,0 +1,33 @@
+# Shown on /parts/esp32-c3-devkitm-1/schematics-and-pins/.
+sheets:
+  - id: inside
+    title: What is on the board
+    head: [Part, Pin]
+    rows:
+      - ["Colour LED", GPIO8]
+      - ["Boot button", GPIO9]
+    source: { title: "Espressif, ESP32-C3-DevKitM-1", url: "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html" }
+  - id: pins
+    title: Pins on both sides
+    text:
+      - "In the order of the pin numbers."
+    head: [J1, J3]
+    rows:
+      - ["GND", "GND"]
+      - ["3V3", "TX"]
+      - ["3V3", "RX"]
+      - ["GPIO2", "GND"]
+      - ["GPIO3", "GPIO9"]
+      - ["GND", "GPIO8"]
+      - ["RST", "GND"]
+      - ["GND", "GPIO7"]
+      - ["GPIO0", "GPIO6"]
+      - ["GPIO1", "GPIO5"]
+      - ["GPIO10", "GPIO4"]
+      - ["GND", "GND"]
+      - ["5V", "GPIO18"]
+      - ["5V", "GPIO19"]
+      - ["GND", "GND"]
+    notes:
+      - "GPIO2, 8 and 9 are read at the start, so take care with what is connected there."
+    source: { title: "Espressif, ESP32-C3-DevKitM-1", url: "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html" }

@@ -19,7 +19,7 @@ const groups = [
                     {terms.map((term) => (
                         <li>
                             <a href={href(`${term.kind}/${term.id}/`)}>{term.title}</a>
-                            <span>{projectsWith(term).map(({title}) => title).join(', ')}</span>
+                            <span>{projectsWith(term).map(({title}) => title).join(', ') || 'Field notes'}</span>
                         </li>
                     ))}
                 </ul>

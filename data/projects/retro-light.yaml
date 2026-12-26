@@ -41,6 +41,10 @@ details:
       - [2017, "STM32 with the Simple Mesh radio network, controlled by the wall switch, a small beacon or MQTT"]
       - ["2020 to 2021", "New firmware with text commands, and an ESP32 for Wi-Fi instead of the radio"]
       - [2026, "The curve in the app, and a check that the STM32 really has the new values"]
+  - title: Two lessons
+    table:
+      - ["A name, not a number", "The ESP32 knew the server by a fixed address. When the server moved in 2026, the lamp could not follow and had to come down once more. Now it knows a name."]
+      - ["Stay away from both ends", "The signal that follows the mains is not perfectly regular. Near the very dark and the very bright end, that makes a bulb flash. The firmware avoids both ends."]
   - title: "Warning: mains voltage"
     text:
       - "Half of this project is connected to the mains. It has a fuse, a relay and a real switch. Do not copy it unless you know how to work with that, and never measure it with a grounded oscilloscope without an isolated probe."

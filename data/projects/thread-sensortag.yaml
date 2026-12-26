@@ -13,7 +13,7 @@ level: standard
 order: 7
 color: "#2f5a86"
 from: 2021
-topics: [thread, low-power, mqtt, 3d-printing]
+topics: [thread, zephyr, low-power, mqtt, 3d-printing]
 parts: [thread-sensortag-board, ms8607, veml6030, spring-pins]
 cover: tag-in-its-adapter
 facts:
@@ -41,6 +41,14 @@ details:
       - [Sensor bus, "SCL on P1.13, SDA on P1.15"]
       - [Buttons, "Reset on P0.18, user button on P1.09"]
       - [Colour LED, "P0.04, P0.06 and P0.08, from version 1.1"]
+  - title: Where the power goes
+    table:
+      - [Deep sleep, "3.19 µA"]
+      - [While the sensors measure, "54 µA on average"]
+      - ["Awake for 1.7 s, with radio", "125 µA on average"]
+  - title: From candle light to sunshine
+    text:
+      - "The light sensor has several ranges. The firmware tries one, sees that the value is at its limit, and takes the next. So the same tag measures below 10 lux and above 3000."
   - title: Software
     text:
       - "The firmware is based on Zephyr and OpenThread. The tag wakes up, sends its values to all listeners and sleeps again. A Raspberry Pi passes them on to MQTT."
