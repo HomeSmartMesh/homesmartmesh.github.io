@@ -159,9 +159,3 @@ export function statusOf({status, from}: Project): string | undefined {
     return status === 'finished' ? `Finished, ${from}` : `${statuses[status]}, started in ${from}`;
 }
 export const domainsOf = ({domain}: Project) => domain.map((id) => domains[id]).join(', ');
-
-/** Everything on the site, for other tools and agents. */
-export const everything = () => ({
-    domains, statuses, topics: topics.map(({kind, ...term}) => term), parts: parts.map(({kind, ...term}) => term), projects,
-    photos: projects.flatMap(photosOf).map(({preview, ...rest}) => rest),
-});

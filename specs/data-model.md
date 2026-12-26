@@ -43,5 +43,6 @@ The values illustrate the format and are not checked project data.
 - **DAT-04** Only id, title, line, domain, status and cover are required. The site hides missing
   fields instead of showing empty ones.
 - **DAT-05** Facts are data. Long explanations belong to the project page, not to YAML strings.
-- **DAT-06** The complete database is also published as JSON, so other tools and agents can use it.
+- **DAT-06** The database is public as the YAML files in the GitHub repository, which the footer links to. The site has no
+  second copy of it.
 - **DAT-07** An id is permanent, because it is the address of the page.

@@ -27,8 +27,8 @@ src/
 | History and undo | Built in | Must be added |
 | Limit | Fine for hundreds of projects | Needed for thousands or for visitor input |
 
-The site has tens of projects and no visitor input, so files are enough. The build also publishes the
-whole database as one JSON file, which keeps a later move possible.
+The site has tens of projects and no visitor input, so files are enough. They are public in
+the repository, and a script can read them all if they ever have to move.
 
 ## New compared with the specs
 

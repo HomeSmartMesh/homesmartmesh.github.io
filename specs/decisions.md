@@ -15,6 +15,7 @@
 | D-09 | States are idea, being built, in use, finished, sleeping and deprecated. Sleeping is not in use but not given up. Deprecated has a replacement or a reason | 2026-12-26 |
 | D-10 | Pages with schematics and pins go on for more projects, after Rovi. Drawings are shown on the page, with pan, zoom and full screen, also those of bought boards. The site keeps copies in `public/schematics`, because the public server for repository files refuses large repositories | 2026-12-26 |
 | D-11 | Videos are part of the page flow and play there on click. Every link that leaves the site opens in a new window with an arrow, and GitHub links have an icon | 2026-12-26 |
+| D-12 | The site does not publish the database as JSON. A link to the GitHub repository is enough | 2026-12-26 |
 
 ## Open
 
