@@ -1,0 +1,20 @@
+id: retro-light
+title: Retro Light
+line: Eight filament bulbs on a wooden beam, each with its own brightness.
+domain: [smart-home, electronics]
+status: in-use
+level: lead
+order: 2
+color: "#a9530f"
+from: 2017
+topics: [mqtt, wifi, 3d-printing, android]
+parts: [stm32, esp32]
+facts:
+  - { label: Bulbs, value: "Eight, each dimmed on its own" }
+  - { label: Timing, value: "An STM32 cuts the mains wave, a hundred times per second" }
+  - { label: Network, value: "An M5 Atom Lite passes the values on from MQTT" }
+  - { label: Without a server, value: "Still works from the wall switch" }
+links:
+  - { title: STM32 dimmer, url: "https://github.com/STM32Libs/f103_serial_dimmer" }
+  - { title: ESP32 bridge, url: "https://github.com/ESP32Home/mqtt_serial" }
+  - { title: Project log of 2017, url: "https://hackaday.io/project/28678-stm32-bluepill-x8-edison-bulbs-with-nrf-and-mqtt" }

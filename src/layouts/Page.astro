@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import {href, site} from '../site';
+
+interface Props {
+    title?: string;
+    description?: string;
+    image?: string;
+    color?: string;
+}
+const {title, description = site.description, image, color} = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : site.name;
+const here = Astro.url.pathname;
+const canonical = new URL(here, Astro.site);
+const nav = [
+    {title: 'Projects', path: '', current: here === href() || here.startsWith(href('projects/'))},
+    {title: 'Topics and parts', path: 'topics/', current: here.startsWith(href('topics/')) || here.startsWith(href('parts/'))},
+];
+---
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{fullTitle}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <link rel="icon" href={href('icon.svg')} type="image/svg+xml" />
+        <link rel="preconnect" href={new URL(site.photos).origin} />
+        <meta property="og:title" content={title ?? site.name} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:type" content="website" />
+        {image && <meta property="og:image" content={image} />}
+        {image && <meta name="twitter:card" content="summary_large_image" />}
+        <slot name="head" />
+    </head>
+    <body style={color && `--accent: ${color}`}>
+        <a class="skip" href="#content">Skip to content</a>
+        <header>
+            <a class="name" href={href()}>{site.name}</a>
+            <nav aria-label="Main">
+                {nav.map(({title, path, current}) => <a href={href(path)} aria-current={current ? 'true' : undefined}>{title}</a>)}
+            </nav>
+        </header>
+        <main id="content"><slot /></main>
+        <footer>
+            <p>{site.description}</p>
+            <p><a href={site.code}>Code of this site</a> <a href={href('database.json')}>All projects as data</a></p>
+        </footer>
+    </body>
+</html>
+
+<style>
+    header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.5rem; padding: 1rem var(--edge); }
+    header a { color: inherit; text-decoration: none; padding-block: .35rem; }
+    .name { font-weight: 650; letter-spacing: -.01em; margin-right: auto; }
+    nav { display: flex; gap: 1.5rem; }
+    nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 3rem; padding: var(--m) var(--edge) var(--l); color: var(--soft); font-size: var(--small); }
+    footer p { margin: 0; }
+    footer a { color: inherit; margin-right: 1.25rem; }
+</style>

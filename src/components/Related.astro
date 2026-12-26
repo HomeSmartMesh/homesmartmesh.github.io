@@ -1,0 +1,23 @@
+---
+import {related, type Project} from '../lib/db';
+import Wall from './Wall.astro';
+const {project} = Astro.props as {project: Project};
+const others = related(project);
+const and = new Intl.ListFormat('en');
+---
+{others.length > 0 && (
+    <section aria-labelledby="related">
+        <h2 id="related">Related projects</h2>
+        <Wall heading="h3" projects={others.map((other) => other.project)}
+            reasons={others.map(({shared}) => `Also uses ${and.format(shared.map(({title}) => title))}`)} />
+    </section>
+)}
+
+<style>
+    section { padding-top: var(--l); }
+    h2 { padding: 0 var(--edge) var(--m); }
+    section :global(.wall li) { grid-column: span 4; grid-row: span 2; }
+    section :global(.wall li:only-child) { grid-column: span 12; }
+    section :global(.wall li:first-child:nth-last-child(2)), section :global(.wall li:first-child:nth-last-child(2) ~ li) { grid-column: span 6; }
+    section :global(.wall h3) { font-size: clamp(1.4rem, 2.1vw, 2.1rem); }
+</style>

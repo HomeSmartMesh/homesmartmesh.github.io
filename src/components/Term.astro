@@ -1,0 +1,20 @@
+---
+import type {Term} from '../lib/db';
+import {projectsWith} from '../lib/db';
+import Page from '../layouts/Page.astro';
+import Wall from './Wall.astro';
+const {term} = Astro.props as {term: Term};
+const found = projectsWith(term);
+---
+<Page title={term.title} description={`${term.line} Used in ${found.map(({title}) => title).join(', ')}.`}>
+    <div>
+        <h1>{term.title}</h1>
+        <p>{term.line} Used in {found.length === 1 ? 'one project' : `${found.length} projects`}.</p>
+    </div>
+    <Wall projects={found} />
+</Page>
+
+<style>
+    div { padding: var(--m) var(--edge) var(--l); }
+    p { font-size: clamp(1.15rem, 2vw, 1.6rem); margin: 1rem 0 0; }
+</style>

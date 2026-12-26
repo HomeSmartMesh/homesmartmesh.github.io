@@ -1,0 +1,20 @@
+id: home-automation
+title: Home Automation
+line: Open a window and the heating in that room stops.
+domain: [smart-home]
+status: in-use
+level: lead
+order: 3
+color: "#4a3a8c"
+from: 2018
+topics: [zigbee, mqtt, wifi, android]
+parts: []
+facts:
+  - { label: Heating, value: "Pauses while a window is open" }
+  - { label: Bathroom fan, value: "Follows the light and the humidity" }
+  - { label: Health, value: "Shows weak batteries and silent sensors" }
+  - { label: Access, value: "App, web page, 3D view and AI agents on one API, no cloud needed" }
+links:
+  - { title: "Server, API and rules", url: "https://github.com/HomeSmartMesh/home-automation" }
+  - { title: Android app, url: "https://github.com/HomeSmartMesh/home-console" }
+  - { title: 3D view, url: "https://github.com/HomeSmartMesh/smart_home_3d_webapp" }

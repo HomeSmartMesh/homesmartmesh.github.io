@@ -1,0 +1,56 @@
+@import '@fontsource-variable/instrument-sans/standard.css';
+
+:root {
+    color-scheme: light dark;
+    --ground: light-dark(#ffffff, #101214);
+    --sheet: light-dark(#f2f3f1, #1a1d20);
+    --ink: light-dark(#131516, #f1f2ef);
+    --soft: light-dark(#565b5e, #a9aeb0);
+    --line: light-dark(#d5d8d6, #353a3e);
+    --link: light-dark(#1b62ba, #84b6f5);
+    --accent: #1f6fd0;
+    --on-accent: #ffffff;
+
+    --text: 1.0625rem;
+    --small: .9375rem;
+    --title-1: clamp(2.6rem, 7vw, 6rem);
+    --title-2: clamp(1.75rem, 3.2vw, 2.9rem);
+    --title-3: 1.25rem;
+
+    --gap: .25rem;
+    --s: .75rem;
+    --m: 1.5rem;
+    --l: clamp(2rem, 5vw, 4.5rem);
+    --edge: clamp(1rem, 4.5vw, 4.5rem);
+
+    --quick: .18s ease-out;
+    --slow: .5s cubic-bezier(.2, .7, .2, 1);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 1rem; -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font: var(--text)/1.55 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+}
+h1, h2, h3 { font-weight: 550; line-height: 1.06; letter-spacing: -.022em; text-wrap: balance; margin: 0; }
+h1 { font-size: var(--title-1); letter-spacing: -.035em; line-height: .98; }
+h2 { font-size: var(--title-2); }
+h3 { font-size: var(--title-3); line-height: 1.25; letter-spacing: -.01em; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+a { color: var(--link); text-underline-offset: .18em; }
+img, svg { display: block; max-width: 100%; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.skip { position: absolute; left: var(--edge); top: -5rem; z-index: 10; background: var(--ground); padding: .75rem 1rem; }
+.skip:focus { top: .5rem; }
+
+/* A card grows into its page, where the browser can do it. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+    *, ::before, ::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

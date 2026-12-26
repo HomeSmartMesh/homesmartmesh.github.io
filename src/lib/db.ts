@@ -1,0 +1,126 @@
+import {parse} from 'yaml';
+import {z} from 'astro/zod';
+
+/**
+ * The project database: YAML files in data/, checked once here. A wrong field, value or reference stops the
+ * build with the name of the file.
+ */
+export const domains = {
+    'smart-home': 'Smart home', robotics: 'Robotics', electronics: 'Electronics', toys: 'Toys', '3d-printing': '3D printing',
+} as const;
+export const statuses = {
+    idea: 'Idea', building: 'Being built', 'in-use': 'In use', finished: 'Finished', retired: 'Retired',
+} as const;
+
+const keys = <T extends object>(list: T) => Object.keys(list) as [keyof T & string, ...(keyof T & string)[]];
+const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+
+/** Contrast of white text on a colour, as WCAG defines it. */
+const onWhite = (hex: string) => {
+    const [r, g, b] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16) / 255)
+        .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
+};
+
+const projectSchema = z.strictObject({
+    id,
+    title: z.string(),
+    line: z.string().max(110),
+    domain: z.array(z.enum(keys(domains))).min(1),
+    status: z.enum(keys(statuses)),
+    level: z.enum(['lead', 'standard', 'small']),
+    /** Place in the explorer. Projects without one come last, by title. */
+    order: z.number().default(1000),
+    color: z.string().regex(/^#[0-9a-f]{6}$/).refine((hex) => onWhite(hex) >= 4.5, 'white text is not readable on this colour'),
+    from: z.number().int().optional(),
+    topics: z.array(id).default([]),
+    parts: z.array(id).default([]),
+    cover: z.string().optional(),
+    facts: z.array(z.strictObject({label: z.string(), value: z.string()})).default([]),
+    links: z.array(z.strictObject({title: z.string(), url: z.url()})).default([]),
+});
+const termSchema = z.strictObject({id, title: z.string(), line: z.string()});
+// Written by tools/photos, so unknown fields are its own business.
+const photoSchema = z.object({
+    id: z.string(),
+    hash: z.string(),
+    status: z.enum(['approved', 'changed', 'published']),
+    alt: z.string(),
+    caption: z.string(),
+    role: z.string(),
+    focus: z.tuple([z.number(), z.number()]),
+    width: z.number(),
+    height: z.number(),
+    widths: z.array(z.number()).min(1),
+    color: z.string(),
+    preview: z.string(),
+    rotate: z.number().optional(),
+});
+
+export type Project = z.infer<typeof projectSchema>;
+export type Term = z.infer<typeof termSchema> & {kind: 'topics' | 'parts'};
+export type Photo = z.infer<typeof photoSchema>;
+
+function check<T>(schema: z.ZodType<T>, text: string, file: string): T {
+    const result = schema.safeParse(parse(text));
+    if (!result.success) throw new Error(`${file}\n${z.prettifyError(result.error)}`);
+    return result.data;
+}
+const files = (found: Record<string, string>) => Object.entries(found);
+
+const projectFiles = files(import.meta.glob<string>('/data/projects/*.yaml', {query: '?raw', import: 'default', eager: true}));
+const photoFiles = files(import.meta.glob<string>('/data/photos/*.yaml', {query: '?raw', import: 'default', eager: true}));
+const termFiles = import.meta.glob<string>('/data/{topics,parts}.yaml', {query: '?raw', import: 'default', eager: true});
+
+const photos = new Map(photoFiles.flatMap(([file, text]) =>
+    check(z.array(photoSchema), text, file).map((photo) => [photo.id, photo] as const)));
+
+const readTerms = (kind: Term['kind']): Term[] =>
+    check(z.array(termSchema), termFiles[`/data/${kind}.yaml`], `data/${kind}.yaml`).map((term) => ({...term, kind}));
+export const topics = readTerms('topics');
+export const parts = readTerms('parts');
+
+/** A photo by its id. Only what is really public can be used on a page. */
+export function photo(photoId: string): Photo {
+    const found = photos.get(photoId);
+    if (!found) throw new Error(`There is no approved photo "${photoId}" in data/photos.`);
+    if (found.status !== 'published') throw new Error(`The photo "${photoId}" is "${found.status}". Upload it with the photo tool first.`);
+    return found;
+}
+
+export const projects: Project[] = projectFiles.map(([file, text]) => {
+    const project = check(projectSchema, text, file);
+    if (!file.endsWith(`/${project.id}.yaml`)) throw new Error(`${file}: the id "${project.id}" and the file name differ.`);
+    for (const topic of project.topics) if (!topics.some((term) => term.id === topic)) throw new Error(`${file}: unknown topic "${topic}".`);
+    for (const part of project.parts) if (!parts.some((term) => term.id === part)) throw new Error(`${file}: unknown part "${part}".`);
+    if (project.cover) photo(project.cover);
+    return project;
+}).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+
+export const termsOf = (project: Project): Term[] => [
+    ...parts.filter((term) => project.parts.includes(term.id)),
+    ...topics.filter((term) => project.topics.includes(term.id)),
+];
+export const projectsWith = (term: Term) => projects.filter((project) => project[term.kind].includes(term.id));
+/** Parts and topics that at least one project uses. */
+export const usedTerms = [...parts, ...topics].filter((term) => projectsWith(term).length);
+
+/** Other projects that share the most, each with the reason. */
+export function related(project: Project, count = 3) {
+    const own = termsOf(project);
+    return projects
+        .filter((other) => other.id !== project.id)
+        .map((other) => ({project: other, shared: termsOf(other).filter((term) => own.some((mine) => mine.id === term.id && mine.kind === term.kind))}))
+        .filter(({shared}) => shared.length)
+        .sort((a, b) => b.shared.length - a.shared.length)
+        .slice(0, count);
+}
+
+export const statusOf = ({status, from}: Project) =>
+    status === 'in-use' && from ? `In use since ${from}` : from ? `${statuses[status]}, ${from}` : statuses[status];
+
+/** Everything public, for other tools and agents. */
+export const everything = () => ({
+    domains, statuses, topics: topics.map(({kind, ...term}) => term), parts: parts.map(({kind, ...term}) => term), projects,
+    photos: [...photos.values()].filter(({status}) => status === 'published').map(({preview, ...rest}) => rest),
+});

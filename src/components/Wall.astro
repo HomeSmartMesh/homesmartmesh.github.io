@@ -1,0 +1,67 @@
+---
+import {photo, statusOf, termsOf, type Project} from '../lib/db';
+import {wall} from '../lib/wall';
+import {href} from '../site';
+import Picture from './Picture.astro';
+
+interface Props {
+    projects: Project[];
+    /** Said below the title of a project, instead of its one-line description. */
+    reasons?: string[];
+    heading?: 'h2' | 'h3';
+}
+const {projects, reasons, heading: Heading = 'h2'} = Astro.props;
+const sizes = wall(projects.length);
+---
+<ul class="wall">
+    {projects.map((project, i) => (
+        <li class={sizes[i]} data-domain={project.domain.join(' ')} data-status={project.status}
+            data-made={termsOf(project).map(({kind, id}) => `${kind}/${id}`).join(' ')} style={`--accent:${project.color}`}>
+            <a href={href(`projects/${project.id}/`)} class:list={{plain: !project.cover}}>
+                {project.cover && (
+                    <Picture photo={photo(project.cover)} decorative first={i === 0 && !reasons} ratio={1.35} phoneRatio={1}
+                        sizes="(max-width: 700px) 100vw, 67vw" style={reasons ? '' : `view-transition-name:cover-${project.id}`} />
+                )}
+                <div>
+                    <Heading>{project.title}</Heading>
+                    <p>{reasons?.[i] ?? project.line}</p>
+                    <small>{statusOf(project)}</small>
+                </div>
+            </a>
+        </li>
+    ))}
+</ul>
+
+<style is:global>
+    .wall { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(5.5rem, 8.4vw, 9rem); }
+    .wall li { grid-column: span 4; grid-row: span 2; }
+    .wall .lead { grid-column: span 8; grid-row: span 4; }
+    .wall .tall { grid-row: span 6; }
+    .wall .third { grid-row: span 3; }
+    .wall .half { grid-column: span 6; grid-row: span 4; }
+    .wall .pair { grid-column: span 6; grid-row: span 3; }
+    .wall .wide { grid-column: span 12; grid-row: span 3; }
+    .wall .full { grid-column: span 12; grid-row: span 5; }
+
+    .wall a { position: relative; display: grid; align-items: end; height: 100%; overflow: hidden; color: var(--on-accent); background: var(--accent); text-decoration: none; }
+    .wall a:focus-visible { outline-offset: -6px; outline-color: #fff; }
+    .wall img { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform var(--slow); }
+    .wall a:hover img { transform: scale(1.025); }
+    .wall div { position: relative; padding: clamp(1rem, 1.8vw, 1.75rem); }
+    .wall a:not(.plain) div { padding-top: 6rem; background: linear-gradient(transparent, #0009 55%, #000c); }
+    .wall .plain { align-items: stretch; }
+    .wall .plain div { display: flex; flex-direction: column; }
+    .wall .plain small { margin-top: auto; }
+    .wall h2, .wall h3 { font-size: clamp(1.4rem, 2.1vw, 2.1rem); line-height: 1.1; letter-spacing: -.02em; margin-bottom: .4rem; }
+    .wall .lead h2, .wall .full h2, .wall .half h2 { font-size: clamp(2rem, 4vw, 3.75rem); }
+    .wall p { margin: 0 0 .4rem; max-width: 34em; line-height: 1.4; }
+    .wall small { font-size: var(--small); opacity: .92; }
+    .wall .plain::after { content: ''; position: absolute; inset: 0; background: #fff; opacity: 0; transition: opacity var(--quick); }
+    .wall .plain:hover::after { opacity: .1; }
+
+    @media (max-width: 700px) {
+        .wall { display: flex; flex-direction: column; }
+        .wall a { height: auto; min-height: 11.5rem; }
+        .wall a:not(.plain) { aspect-ratio: 1; }
+    }
+</style>

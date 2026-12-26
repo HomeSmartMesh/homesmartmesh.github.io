@@ -1,0 +1,36 @@
+---
+import type {Photo} from '../lib/db';
+import {largest, position, srcset} from '../lib/pictures';
+
+interface Props {
+    photo: Photo;
+    /** How wide the picture is shown, as the sizes attribute of an image. */
+    sizes: string;
+    /** Shape of the crop, width divided by height. Left out, the whole photo is shown. */
+    ratio?: number;
+    /** Shape on a phone, if different. */
+    phoneRatio?: number;
+    /** The first picture of a page loads at once, all others when they come near. */
+    first?: boolean;
+    /** Next to a title that already says it, the picture is decoration. */
+    decorative?: boolean;
+    class?: string;
+    style?: string;
+}
+const {photo, sizes, ratio, phoneRatio = ratio, first = false, decorative = false, class: name, style = ''} = Astro.props;
+const crop = ratio ? `--ratio:${ratio};--phone-ratio:${phoneRatio};--at:${position(photo, ratio)};--phone-at:${position(photo, phoneRatio!)};` : '';
+---
+<img
+    class:list={[name, {crop: ratio}]}
+    src={largest(photo)} srcset={srcset(photo)} sizes={sizes}
+    width={photo.width} height={photo.height}
+    alt={decorative ? '' : photo.alt}
+    loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : undefined} decoding="async"
+    style={`background:${photo.color} url("${photo.preview}") center/cover;${crop}${style}`}
+/>
+
+<style>
+    img { width: 100%; height: auto; }
+    .crop { aspect-ratio: var(--ratio); object-fit: cover; object-position: var(--at); }
+    @media (max-width: 700px) { .crop { aspect-ratio: var(--phone-ratio); object-position: var(--phone-at); } }
+</style>

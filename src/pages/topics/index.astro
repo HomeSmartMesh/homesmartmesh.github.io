@@ -1,0 +1,37 @@
+---
+import Page from '../../layouts/Page.astro';
+import {projectsWith, usedTerms} from '../../lib/db';
+import {href} from '../../site';
+
+const groups = [
+    {title: 'Topics', terms: usedTerms.filter(({kind}) => kind === 'topics')},
+    {title: 'Parts', terms: usedTerms.filter(({kind}) => kind === 'parts')},
+];
+---
+<Page title="Topics and parts" description="The technologies and parts that the projects share.">
+    <h1>What the projects share</h1>
+    <div class="groups">
+        {groups.map(({title, terms}) => (
+            <section aria-labelledby={title}>
+                <h2 id={title}>{title}</h2>
+                <ul>
+                    {terms.map((term) => (
+                        <li>
+                            <a href={href(`${term.kind}/${term.id}/`)}>{term.title}</a>
+                            <span>{projectsWith(term).map(({title}) => title).join(', ')}</span>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+        ))}
+    </div>
+</Page>
+
+<style>
+    h1 { padding: var(--m) var(--edge) var(--l); }
+    .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: var(--l); padding: 0 var(--edge) var(--l); }
+    ul { list-style: none; margin: var(--m) 0 0; padding: 0; }
+    li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; padding: .7rem 0; border-top: 1px solid var(--line); }
+    a { font-size: 1.25rem; font-weight: 550; }
+    span { color: var(--soft); }
+</style>

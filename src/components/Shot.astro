@@ -1,0 +1,24 @@
+---
+import type {Photo} from '../lib/db';
+import {largest} from '../lib/pictures';
+import Picture from './Picture.astro';
+
+interface Props {
+    photo: Photo;
+    sizes: string;
+    ratio?: number;
+    phoneRatio?: number;
+}
+const {photo, ...rest} = Astro.props;
+---
+<figure>
+    <a href={largest(photo)} data-photo={photo.id.split('/')[1]}><Picture photo={photo} {...rest} /></a>
+    <figcaption>{photo.caption}</figcaption>
+</figure>
+
+<style>
+    figure { margin: 0; }
+    a { display: block; overflow: hidden; cursor: zoom-in; }
+    a:focus-visible { outline-offset: -4px; outline-color: #fff; }
+    figcaption { padding: .6rem var(--s) 1.1rem; font-size: var(--small); color: var(--soft); max-width: 46em; }
+</style>

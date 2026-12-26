@@ -1,0 +1,18 @@
+id: rovi
+title: Rovi
+line: A robot that maps a room while it drives to a goal by itself.
+domain: [robotics]
+status: building
+level: lead
+order: 4
+color: "#0b6b45"
+topics: [ros2, slam]
+parts: [raspberry-pi-5, rplidar-a1, astra-stereo-s-u3]
+facts:
+  - { label: Drive, value: "Mecanum wheels, so it can also move sideways" }
+  - { label: Software, value: "ROS 2 Jazzy on Ubuntu 24" }
+  - { label: Works, value: "Driving by joystick, mapping, and driving to a goal" }
+  - { label: Next, value: "Avoiding obstacles with the depth camera" }
+links:
+  - { title: ROS 2 workspace, url: "https://github.com/Roblibs/rovi_ros_ws" }
+  - { title: Video of mapping and driving, url: "https://youtu.be/TfBXTf1QenI" }

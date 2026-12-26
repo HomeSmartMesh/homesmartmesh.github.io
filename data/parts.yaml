@@ -1,0 +1,7 @@
+- { id: esp32, title: ESP32, line: Microcontroller with Wi-Fi and Bluetooth. }
+- { id: stm32, title: STM32, line: Microcontroller for exact timing. }
+- { id: pn532, title: PN532, line: NFC reader module. }
+- { id: ntag215, title: NTAG215, line: NFC sticker that holds an ID. }
+- { id: raspberry-pi-5, title: Raspberry Pi 5, line: Small Linux computer. }
+- { id: rplidar-a1, title: RPLidar A1, line: Rotating laser scanner. }
+- { id: astra-stereo-s-u3, title: Orbbec Astra Stereo S U3, line: Depth camera. }

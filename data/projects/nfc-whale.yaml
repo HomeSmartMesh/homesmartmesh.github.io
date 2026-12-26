@@ -1,0 +1,19 @@
+id: nfc-whale
+title: NFC Whale
+line: Put a figurine on the whale and the phone plays its song.
+domain: [toys, electronics]
+status: finished
+level: lead
+order: 1
+color: "#1f6fd0"
+from: 2026
+topics: [nfc, bluetooth, 3d-printing, android]
+parts: [esp32, pn532, ntag215]
+cover: nfc-whale/owl-on-the-whale
+facts:
+  - { label: Size, value: 110 × 72 × 44 mm }
+  - { label: Power, value: "2000 mAh battery, charged over USB-C" }
+  - { label: Controls, value: "No screen, no buttons to learn" }
+links:
+  - { title: Reader firmware, url: "https://github.com/ESP32Home/nfc-reader" }
+  - { title: Android app, url: "https://github.com/ESP32Home/nfc-reader-android" }

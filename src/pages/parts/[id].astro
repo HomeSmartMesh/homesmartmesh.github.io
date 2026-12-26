@@ -1,0 +1,8 @@
+---
+import Term from '../../components/Term.astro';
+import {usedTerms} from '../../lib/db';
+
+export const getStaticPaths = () =>
+    usedTerms.filter((term) => term.kind === 'parts').map((term) => ({params: {id: term.id}, props: {term}}));
+---
+<Term term={Astro.props.term} />

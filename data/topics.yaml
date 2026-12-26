@@ -1,0 +1,9 @@
+- { id: nfc, title: NFC, line: Reading a small tag by touch. }
+- { id: bluetooth, title: Bluetooth, line: Short messages between a device and a phone. }
+- { id: android, title: Android, line: Apps made for one home. }
+- { id: 3d-printing, title: 3D printing, line: "Cases, holders and shapes that can't be bought." }
+- { id: mqtt, title: MQTT, line: The message broker that connects devices and programs. }
+- { id: wifi, title: Wi-Fi, line: Devices in the home network. }
+- { id: zigbee, title: Zigbee, line: Battery sensors and valves in a mesh. }
+- { id: ros2, title: ROS 2, line: The software framework of the robot. }
+- { id: slam, title: SLAM, line: Drawing a map while finding the way in it. }

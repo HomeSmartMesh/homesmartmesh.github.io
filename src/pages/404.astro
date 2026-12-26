@@ -1,0 +1,15 @@
+---
+import Wall from '../components/Wall.astro';
+import Page from '../layouts/Page.astro';
+import {projects} from '../lib/db';
+---
+<Page title="Page not found">
+    <h1>There is no page here</h1>
+    <p>These projects do exist:</p>
+    <Wall projects={projects} />
+</Page>
+
+<style>
+    h1, p { padding-inline: var(--edge); }
+    h1 { padding-block: var(--m) 1rem; }
+</style>

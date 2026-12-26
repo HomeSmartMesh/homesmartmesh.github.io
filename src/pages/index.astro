@@ -1,0 +1,110 @@
+---
+import Wall from '../components/Wall.astro';
+import Page from '../layouts/Page.astro';
+import {domains, parts, photo, projects, statuses, topics, usedTerms} from '../lib/db';
+import {pictureUrl} from '../lib/pictures';
+
+const inUse = <T extends string>(list: Record<T, string>, used: T[]) =>
+    (Object.entries(list) as [T, string][]).filter(([id]) => used.includes(id));
+const usedDomains = inUse(domains, projects.flatMap(({domain}) => domain));
+const usedStatuses = inUse(statuses, projects.map(({status}) => status));
+const groups = [['Parts', parts], ['Topics', topics]] as const;
+const cover = projects.find((project) => project.cover)?.cover;
+---
+<Page image={cover && pictureUrl(photo(cover), 1280)}>
+    <h1 class="all" id="all">Things that were really built</h1>
+    <form class="sentence" id="filter" aria-label="Filter projects" hidden>
+        <span>Show me</span>
+        <select name="domain" aria-label="Kind of project">
+            <option value="">everything</option>
+            {usedDomains.map(([id, title]) => <option value={id}>{title.toLowerCase().replace('3d', '3D')}</option>)}
+        </select>
+        <span>made with</span>
+        <select name="made" aria-label="Part or topic">
+            <option value="">anything</option>
+            {groups.map(([title, terms]) => (
+                <optgroup label={title}>
+                    {terms.filter((term) => usedTerms.includes(term)).map((term) => <option value={`${term.kind}/${term.id}`}>{term.title}</option>)}
+                </optgroup>
+            ))}
+        </select>
+        <select name="status" aria-label="Status">
+            <option value="">in any state</option>
+            {usedStatuses.map(([id, title]) => <option value={id}>{title.toLowerCase()}</option>)}
+        </select>
+    </form>
+    <Wall projects={projects} />
+    <p class="count"><span id="count" role="status">{projects.length} projects</span> <button id="clear" type="button" hidden>Show all</button></p>
+</Page>
+
+<script>
+    import {wall} from '../lib/wall';
+
+    const form = document.querySelector<HTMLFormElement>('#filter')!;
+    const selects = [...form.querySelectorAll('select')];
+    const items = [...document.querySelectorAll<HTMLElement>('.wall li')];
+    const count = document.querySelector('#count')!;
+    const clear = document.querySelector<HTMLButtonElement>('#clear')!;
+
+    /** Does a project match every choice? One of them can be replaced, to see what another option would give. */
+    const matches = (item: HTMLElement, name?: string, value?: string) => selects.every((select) => {
+        const wanted = select.name === name ? value : select.value;
+        return !wanted || item.dataset[select.name]!.split(' ').includes(wanted);
+    });
+
+    function draw() {
+        const shown = items.filter((item) => matches(item));
+        const sizes = wall(shown.length);
+        items.forEach((item) => (item.hidden = !shown.includes(item)));
+        shown.forEach((item, i) => (item.className = sizes[i]));
+        for (const select of selects) {
+            for (const option of select.options) {
+                option.disabled = !option.selected && !items.some((item) => matches(item, select.name, option.value));
+            }
+        }
+        const filtered = selects.some((select) => select.value);
+        count.textContent = filtered ? `${shown.length} of ${items.length} projects` : `${items.length} projects`;
+        clear.hidden = !filtered;
+    }
+
+    /** The address holds the choices, so a filtered wall can be shared and the back button works. */
+    function readAddress() {
+        const query = new URLSearchParams(location.search);
+        for (const select of selects) {
+            select.value = query.get(select.name) ?? '';
+            if (select.selectedIndex < 0) select.value = '';
+        }
+        draw();
+    }
+    function change() {
+        const query = new URLSearchParams(selects.filter(({value}) => value).map(({name, value}) => [name, value]));
+        history.pushState(null, '', query.size ? `?${query}` : location.pathname);
+        const apply = () => draw();
+        if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(apply);
+        else apply();
+    }
+
+    form.onchange = change;
+    form.onsubmit = (event) => event.preventDefault();
+    clear.onclick = () => { form.reset(); change(); selects[0].focus(); };
+    addEventListener('popstate', readAddress);
+    // Coming back with the browser's own copy of the page keeps it as it was.
+    document.querySelector('#all')!.classList.add('quiet');
+    form.hidden = false;
+    readAddress();
+</script>
+
+<style>
+    .all, .sentence { font-size: clamp(1.7rem, 4.3vw, 3.6rem); font-weight: 500; line-height: 1.25; letter-spacing: -.025em; margin: .4em 0 .65em; padding-inline: var(--edge); }
+    /* With the filter there, the heading is only for screen readers. */
+    .all.quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; padding: 0; }
+    .sentence { display: flex; flex-wrap: wrap; column-gap: .28em; max-width: 24em; }
+    .sentence select {
+        field-sizing: content; max-width: 100%; appearance: none; background: none; border: 0; border-bottom: .06em solid; border-radius: 0;
+        padding: 0; color: var(--link); letter-spacing: inherit; line-height: inherit; cursor: pointer;
+    }
+    .sentence option, .sentence optgroup { font-size: 1rem; letter-spacing: 0; color: var(--ink); background: var(--ground); }
+    .sentence option:disabled { color: var(--soft); }
+    .count { padding: var(--m) var(--edge) 0; margin: 0; color: var(--soft); }
+    .count button { background: none; border: 0; padding: .5rem; text-decoration: underline; color: var(--link); }
+</style>

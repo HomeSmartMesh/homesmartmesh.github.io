@@ -1,0 +1,25 @@
+---
+import {domains, statusOf, termsOf, type Project} from '../lib/db';
+import {href} from '../site';
+
+const {project} = Astro.props as {project: Project};
+---
+<dl>
+    <div><dt>Status</dt><dd>{statusOf(project)}</dd></div>
+    {project.facts.map(({label, value}) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+    <div>
+        <dt>Made with</dt>
+        <dd>{termsOf(project).map((term, i) => <Fragment>{i > 0 && ', '}<a href={href(`${term.kind}/${term.id}/`)}>{term.title}</a></Fragment>)}</dd>
+    </div>
+    <div>
+        <dt>Kind</dt>
+        <dd>{project.domain.map((id, i) => <Fragment>{i > 0 && ', '}<a href={`${href()}?domain=${id}`}>{domains[id]}</a></Fragment>)}</dd>
+    </div>
+</dl>
+
+<style>
+    dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem 2.5rem; margin: 0; }
+    dt { font-size: var(--small); font-stretch: 88%; opacity: .85; }
+    dd { margin: .1rem 0 0; font-weight: 550; line-height: 1.4; }
+    a { color: inherit; text-decoration-thickness: 1px; }
+</style>
