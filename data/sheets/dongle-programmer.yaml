@@ -1,0 +1,42 @@
+# Shown on /projects/dongle-programmer/schematics-and-pins/. Copy only what rarely changes, and link the rest.
+schematics:
+  - id: contacts
+    title: Contacts for the programmer
+    text:
+      - "The side with the white label. The clip presses one spring pin onto each of the four marked contacts."
+    alt: "Dongle from its label side. GND and 3.3 V are on the pads of P1 that are closest to the USB plug, SWDCLK and SWDIO in the notches on both edges."
+    file: nrf52840-dongle.svg
+    size: [720, 380]
+    source: { title: "nRF52840 Dongle at Nordic, with the hardware files", url: "https://www.nordicsemi.com/Products/Development-hardware/nRF52840-Dongle" }
+sheets:
+  - id: wires
+    title: Four wires
+    head: [Signal, "On the dongle"]
+    rows:
+      - ["3.3 V", "P1, the pad closest to SWDIO"]
+      - [GND, "P1, the pad closest to SWDCLK"]
+      - [SWDCLK, "Notch on the edge, next to the USB plug"]
+      - [SWDIO, "Notch on the opposite edge"]
+    source: { title: "Drawing of the contacts", schematic: contacts }
+  - id: pins
+    title: LEDs and button
+    head: [Function, Pin]
+    rows:
+      - ["LED 1, green", P0.06]
+      - ["LED 2, red", P0.08]
+      - ["LED 2, green", P1.09]
+      - ["LED 2, blue", P0.12]
+      - ["Button SW1", P1.06]
+    notes:
+      - "The LEDs are on when the pin is low."
+    source: { title: "Board definition in Zephyr", url: "https://github.com/zephyrproject-rtos/zephyr/blob/main/boards/nordic/nrf52840dongle/nrf52840dongle_nrf52840_common.dtsi" }
+  - id: bootloader
+    title: Bring the USB bootloader back
+    text:
+      - "A program written with a programmer can start at address 0x0000 and replaces the bootloader. With the clip it can be written again. This erases everything on the dongle."
+    head: [Program starts at, When]
+    rows:
+      - ["0x1000", "With the USB bootloader"]
+      - ["0x0000", "With a programmer, without the bootloader"]
+    code: "nrfjprog -f nrf52 --chiperase --program pca10059_bootloader.hex --verify --reset"
+    source: { title: "Nordic's tutorial, with the bootloader file", url: "https://devzone.nordicsemi.com/guides/short-range-guides/b/getting-started/posts/nrf52840-dongle-programming-tutorial" }

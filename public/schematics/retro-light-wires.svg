@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="system-ui, 'Segoe UI', sans-serif">
+<title>Control wires of the Retro Light</title>
+<rect width="1000" height="560" fill="#fff"/>
+<rect x="30" y="60" width="190" height="200" rx="8" fill="#f2f3f1" stroke="#565b5e" stroke-width="1.5"/><text x="125.0" y="90" font-size="20" font-weight="600" text-anchor="middle" fill="#131516">M5 Atom Lite</text><text x="125.0" y="112" font-size="14" text-anchor="middle" fill="#565b5e">ESP32, Wi-Fi</text>
+<rect x="380" y="30" width="220" height="515" rx="8" fill="#f2f3f1" stroke="#565b5e" stroke-width="1.5"/><text x="490.0" y="60" font-size="20" font-weight="600" text-anchor="middle" fill="#131516">Blue Pill</text><text x="490.0" y="82" font-size="14" text-anchor="middle" fill="#565b5e">STM32F103</text>
+<rect x="780" y="30" width="190" height="390" rx="8" fill="#f2f3f1" stroke="#565b5e" stroke-width="1.5"/><text x="875.0" y="60" font-size="20" font-weight="600" text-anchor="middle" fill="#131516">Dimmer boards</text><text x="875.0" y="82" font-size="14" text-anchor="middle" fill="#565b5e">two, four channels each</text>
+<rect x="780" y="430" width="190" height="110" rx="8" fill="#f2f3f1" stroke="#565b5e" stroke-width="1.5"/><text x="875.0" y="458" font-size="20" font-weight="600" text-anchor="middle" fill="#131516">Relay</text><text x="875.0" y="479" font-size="14" text-anchor="middle" fill="#565b5e">on when the pin is low</text>
+<path d="M220 150H370" stroke="#1b62ba" stroke-width="3"/><path d="M370 144L380 150L370 156Z" fill="#1b62ba"/>
+<text x="210" y="155" font-size="16" text-anchor="end" fill="#131516">G25, TX</text>
+<text x="390" y="155" font-size="16" text-anchor="start" fill="#131516">PB11, RX</text>
+<path d="M380 190H230" stroke="#1b62ba" stroke-width="3"/><path d="M230 184L220 190L230 196Z" fill="#1b62ba"/>
+<text x="210" y="195" font-size="16" text-anchor="end" fill="#131516">G21, RX</text>
+<text x="390" y="195" font-size="16" text-anchor="start" fill="#131516">PB10, TX</text>
+<text x="300" y="138" font-size="13" text-anchor="middle" fill="#565b5e">serial, 115200 baud</text>
+<path d="M600 110H770" stroke="#a86400" stroke-width="3"/><path d="M770 104L780 110L770 116Z" fill="#a86400"/>
+<text x="590" y="115" font-size="16" text-anchor="end" fill="#131516">PA8</text>
+<text x="790" y="115" font-size="16" text-anchor="start" fill="#131516">Bulb 1</text>
+<path d="M600 142H770" stroke="#a86400" stroke-width="3"/><path d="M770 136L780 142L770 148Z" fill="#a86400"/>
+<text x="590" y="147" font-size="16" text-anchor="end" fill="#131516">PA9</text>
+<text x="790" y="147" font-size="16" text-anchor="start" fill="#131516">Bulb 2</text>
+<path d="M600 174H770" stroke="#a86400" stroke-width="3"/><path d="M770 168L780 174L770 180Z" fill="#a86400"/>
+<text x="590" y="179" font-size="16" text-anchor="end" fill="#131516">PA10</text>
+<text x="790" y="179" font-size="16" text-anchor="start" fill="#131516">Bulb 3</text>
+<path d="M600 206H770" stroke="#a86400" stroke-width="3"/><path d="M770 200L780 206L770 212Z" fill="#a86400"/>
+<text x="590" y="211" font-size="16" text-anchor="end" fill="#131516">PA11</text>
+<text x="790" y="211" font-size="16" text-anchor="start" fill="#131516">Bulb 4</text>
+<path d="M600 238H770" stroke="#a86400" stroke-width="3"/><path d="M770 232L780 238L770 244Z" fill="#a86400"/>
+<text x="590" y="243" font-size="16" text-anchor="end" fill="#131516">PA15</text>
+<text x="790" y="243" font-size="16" text-anchor="start" fill="#131516">Bulb 5</text>
+<path d="M600 270H770" stroke="#a86400" stroke-width="3"/><path d="M770 264L780 270L770 276Z" fill="#a86400"/>
+<text x="590" y="275" font-size="16" text-anchor="end" fill="#131516">PB3</text>
+<text x="790" y="275" font-size="16" text-anchor="start" fill="#131516">Bulb 6</text>
+<path d="M600 302H770" stroke="#a86400" stroke-width="3"/><path d="M770 296L780 302L770 308Z" fill="#a86400"/>
+<text x="590" y="307" font-size="16" text-anchor="end" fill="#131516">PB0</text>
+<text x="790" y="307" font-size="16" text-anchor="start" fill="#131516">Bulb 7</text>
+<path d="M600 334H770" stroke="#a86400" stroke-width="3"/><path d="M770 328L780 334L770 340Z" fill="#a86400"/>
+<text x="590" y="339" font-size="16" text-anchor="end" fill="#131516">PB1</text>
+<text x="790" y="339" font-size="16" text-anchor="start" fill="#131516">Bulb 8</text>
+<path d="M780 385H610" stroke="#0b6b45" stroke-width="3"/><path d="M610 379L600 385L610 391Z" fill="#0b6b45"/>
+<text x="590" y="390" font-size="16" text-anchor="end" fill="#131516">PB5</text>
+<text x="790" y="390" font-size="16" text-anchor="start" fill="#131516">Zero crossing</text>
+<path d="M600 517H770" stroke="#c0392b" stroke-width="3"/><path d="M770 511L780 517L770 523Z" fill="#c0392b"/>
+<text x="590" y="522" font-size="16" text-anchor="end" fill="#131516">PB4</text>
+<text x="790" y="522" font-size="16" text-anchor="start" fill="#131516">Switch input</text>
+</svg>

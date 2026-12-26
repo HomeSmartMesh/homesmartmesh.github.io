@@ -90,8 +90,8 @@ how to control the home without a phone.
 1. States, reasons and next ideas for all projects. **Done on 2026-12-26.**
 2. Rovi gets **Schematics and pins**, as the first page to try the idea on. **Done on 2026-12-26.** Small changes follow little by little.
 3. The overview by state.
-4. The sensor tags and the NFC Whale. **Done on 2026-12-26.** Next: Indoor Positioning, Retro Light, Dongle Programmer and
-   the shared boards.
+4. The sensor tags and the NFC Whale. **Done on 2026-12-26.** Indoor Positioning, Retro Light and
+   Dongle Programmer. **Done on 2026-12-26.** Next: the shared boards.
 5. The connection to electro-context, in both directions.
 
 Each step goes online alone, so it can be changed after seeing it.

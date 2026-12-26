@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 330" role="img" aria-labelledby="t d" font-family="system-ui, 'Segoe UI', sans-serif">
+<title id="t">From the curve to eight bulbs</title>
+<desc id="d">The app sends three points, the Home API turns them into eight values, an ESP32 passes them from Wi-Fi to a serial line, an STM32 times the pulses, and two dimmer boards drive eight bulbs. The dimmer boards send the zero crossing of the mains back to the STM32.</desc>
+<rect width="1080" height="330" rx="14" fill="#f6f8fa"/>
+<text x="30" y="36" font-size="14" fill="#57636f" text-anchor="start">Over Wi-Fi</text>
+<text x="462" y="36" font-size="14" fill="#57636f" text-anchor="start">On the beam</text>
+<rect x="446" y="52" width="604" height="250" rx="12" fill="#fdf3dc" stroke="#e0c585"/>
+<rect x="30" y="84" width="150" height="92" rx="8" fill="#ffffff" stroke="#c6ced6"/>
+<text x="44" y="118" font-size="16" fill="#1f2933" text-anchor="start" font-weight="600">App</text>
+<text x="44" y="138" font-size="14" fill="#48525b" text-anchor="start">a curve with</text>
+<text x="44" y="156" font-size="14" fill="#48525b" text-anchor="start">two or three points</text>
+<rect x="230" y="84" width="160" height="92" rx="8" fill="#ffffff" stroke="#c6ced6"/>
+<text x="244" y="118" font-size="16" fill="#1f2933" text-anchor="start" font-weight="600">Home API</text>
+<text x="244" y="138" font-size="14" fill="#48525b" text-anchor="start">eight values,</text>
+<text x="244" y="156" font-size="14" fill="#48525b" text-anchor="start">one per bulb</text>
+<rect x="470" y="84" width="130" height="92" rx="8" fill="#ffffff" stroke="#c6ced6"/>
+<text x="484" y="118" font-size="16" fill="#1f2933" text-anchor="start" font-weight="600">ESP32</text>
+<text x="484" y="138" font-size="14" fill="#48525b" text-anchor="start">Wi-Fi in,</text>
+<text x="484" y="156" font-size="14" fill="#48525b" text-anchor="start">serial out</text>
+<rect x="650" y="84" width="150" height="92" rx="8" fill="#ffffff" stroke="#c6ced6"/>
+<text x="664" y="118" font-size="16" fill="#1f2933" text-anchor="start" font-weight="600">STM32</text>
+<text x="664" y="138" font-size="14" fill="#48525b" text-anchor="start">times eight</text>
+<text x="664" y="156" font-size="14" fill="#48525b" text-anchor="start">pulses</text>
+<rect x="860" y="84" width="170" height="92" rx="8" fill="#ffffff" stroke="#c6ced6"/>
+<text x="874" y="127" font-size="16" fill="#1f2933" text-anchor="start" font-weight="600">Two dimmer boards</text>
+<text x="874" y="147" font-size="14" fill="#48525b" text-anchor="start">four channels each</text>
+<polyline points="180,118 230,118" fill="none" stroke="#7b8791" stroke-width="1.7"/>
+<path d="M230 118L221 113L221 123Z" fill="#7b8791"/>
+<polyline points="390,118 470,118" fill="none" stroke="#7b8791" stroke-width="1.7"/>
+<path d="M470 118L461 113L461 123Z" fill="#7b8791"/>
+<polyline points="600,118 650,118" fill="none" stroke="#7b8791" stroke-width="1.7"/>
+<path d="M650 118L641 113L641 123Z" fill="#7b8791"/>
+<polyline points="800,118 860,118" fill="none" stroke="#7b8791" stroke-width="1.7"/>
+<path d="M860 118L851 113L851 123Z" fill="#7b8791"/>
+<polyline points="860,154 800,154" fill="none" stroke="#7b8791" stroke-width="1.7"/>
+<path d="M800 154L809 159L809 149Z" fill="#7b8791"/>
+<text x="830" y="202" font-size="14" fill="#48525b" text-anchor="middle">zero crossing</text>
+<path d="M872 218V252" stroke="#6b5a35" stroke-width="1.5"/><circle cx="872" cy="259" r="7" fill="#ffc94a" stroke="#c48a12"/>
+<path d="M893 218V238" stroke="#6b5a35" stroke-width="1.5"/><circle cx="893" cy="245" r="7" fill="#ffc94a" stroke="#c48a12"/>
+<path d="M914 218V242" stroke="#6b5a35" stroke-width="1.5"/><circle cx="914" cy="249" r="7" fill="#ffc94a" stroke="#c48a12"/>
+<path d="M935 218V256" stroke="#6b5a35" stroke-width="1.5"/><circle cx="935" cy="263" r="7" fill="#ffc94a" stroke="#c48a12"/>
+<path d="M956 218V240" stroke="#6b5a35" stroke-width="1.5"/><circle cx="956" cy="247" r="7" fill="#ffc94a" stroke="#c48a12"/>
+<path d="M977 218V248" stroke="#6b5a35" stroke-width="1.5"/><circle cx="977" cy="255" r="7" fill="#ffc94a" stroke="#c48a12"/>
+<path d="M998 218V238" stroke="#6b5a35" stroke-width="1.5"/><circle cx="998" cy="245" r="7" fill="#ffc94a" stroke="#c48a12"/>
+<path d="M1019 218V254" stroke="#6b5a35" stroke-width="1.5"/><circle cx="1019" cy="261" r="7" fill="#ffc94a" stroke="#c48a12"/>
+<polyline points="945,176 945,214" fill="none" stroke="#7b8791" stroke-width="1.7"/>
+<path d="M945 214L940 205L950 205Z" fill="#7b8791"/>
+<text x="470" y="232" font-size="14" fill="#48525b" text-anchor="start">The wall switch powers all of it.</text>
+<text x="470" y="252" font-size="14" fill="#48525b" text-anchor="start">Without a server the light still comes on, dim.</text>
+</svg>

@@ -1,0 +1,66 @@
+# Shown on /projects/retro-light/schematics-and-pins/. Copy only what rarely changes, and link the rest.
+schematics:
+  - id: control-wires
+    title: Control wires
+    text:
+      - "Drawn from the pins in the firmware. The mains side and the power supply of the boards are not in the drawing."
+    alt: "M5 Atom Lite and Blue Pill joined by two serial wires. The Blue Pill drives eight dimmer channels and a relay, and gets the zero crossing back from the dimmer boards."
+    file: retro-light-wires.svg
+    size: [1000, 560]
+    source: { title: "Firmware of the dimmer", url: "https://github.com/STM32Libs/f103_serial_dimmer/blob/HEAD/src/main.cpp" }
+  - id: chain
+    title: From the app to the bulbs
+    alt: "App, Home API, ESP32, STM32 and two dimmer boards in a row. The dimmer boards send the zero crossing back to the STM32."
+    file: retro-light-chain.svg
+    size: [1080, 330]
+    source: { title: "Bridge from MQTT to the serial line", url: "https://github.com/ESP32Home/mqtt_serial" }
+  - id: wave
+    title: How the wave is cut
+    alt: "Three half waves of the mains. Dim uses only the last part, half uses the last 5 milliseconds, bright uses almost all of it."
+    file: retro-light-phase.svg
+    size: [1000, 330]
+    source: { title: "Firmware of the dimmer", url: "https://github.com/STM32Libs/f103_serial_dimmer/blob/HEAD/src/main.cpp" }
+sheets:
+  - id: pins
+    title: Pins of the Blue Pill
+    head: [Function, Pin]
+    rows:
+      - ["Channels 1 to 4", "PA8, PA9, PA10, PA11"]
+      - ["Channels 5 and 6", "PA15, PB3"]
+      - ["Channels 7 and 8", "PB0, PB1"]
+      - ["Zero crossing, in", PB5]
+      - ["Relay, on when low", PB4]
+      - ["Serial to the ESP32", "TX PB10, RX PB11"]
+      - ["LED on the board", PC13]
+    notes:
+      - "The LED blinks when no zero crossing arrives, for example when the mains side is off."
+    source: { title: "Firmware of the dimmer", url: "https://github.com/STM32Libs/f103_serial_dimmer/blob/HEAD/src/main.cpp" }
+  - id: commands
+    title: Commands
+    text:
+      - "One line of JSON per message. The numbers are microseconds of light in each half wave, from 185 to 9900. The answer is the list of all eight."
+    head: [Command, What it does]
+    rows:
+      - ['{"all":3000}', "All bulbs the same"]
+      - ['{"list":[1000,2000,3000]}', "Bulbs in their order, starting with the first"]
+      - ['{"L2":3000,"L5":4000}', "Only these bulbs"]
+      - ['{"get":"status"}', "Only ask"]
+    notes:
+      - "After the wall switch, all bulbs start at 800."
+    source: { title: "Firmware of the dimmer", url: "https://github.com/STM32Libs/f103_serial_dimmer#readme" }
+  - id: mqtt
+    title: MQTT topics
+    head: [Topic, Content]
+    rows:
+      - [esp/dimmer/request, "Commands to the lamp"]
+      - [esp/dimmer/response, "Answers of the STM32"]
+      - [esp/dimmer, "A message when the ESP32 has started"]
+    source: { title: "Bridge from MQTT to the serial line", url: "https://github.com/ESP32Home/mqtt_serial" }
+  - id: flash
+    title: Program the Blue Pill
+    head: [Step, What to do]
+    rows:
+      - ["1", "Set the jumper BOOT0 to 1 and press reset"]
+      - ["2", "Write the firmware with an ST-Link"]
+      - ["3", "Set the jumper back and press reset"]
+    source: { title: "Pictures of the jumper", url: "https://github.com/STM32Libs/f103_serial_dimmer#readme" }

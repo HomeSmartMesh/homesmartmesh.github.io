@@ -1,0 +1,65 @@
+# Shown on /projects/indoor-positioning/schematics-and-pins/. Copy only what rarely changes, and link the rest.
+schematics:
+  - id: schematic
+    title: Schematic of the board
+    text:
+      - "DWM1001-DEV, version 3 of January 2018, the board of all twelve modules."
+    alt: "Schematic of the DWM1001-DEV: module, USB, battery charger, programmer, LEDs, buttons and the header for a Raspberry Pi."
+    file: dwm1001-dev.svg
+    size: [842, 595]
+    source: { title: "DWM1001-DEV at Qorvo", url: "https://www.qorvo.com/products/p/DWM1001-DEV" }
+sheets:
+  - id: header
+    title: Header for a Raspberry Pi
+    text:
+      - "J10. The numbers are the pin numbers of the Raspberry Pi."
+    head: [Pin, "Signal on the Pi", "On the module"]
+    rows:
+      - ["2 and 4", "5 V, feeds the board", ""]
+      - ["3", SDA, P0.15]
+      - ["5", SCL, P0.08]
+      - ["8", TX, "RX, P0.11"]
+      - ["10", RX, "TX, P0.05"]
+      - ["12", GPIO18, Reset]
+      - ["15", GPIO22, Ready]
+      - ["19", "SPI MOSI", P0.06]
+      - ["21", "SPI MISO", P0.07]
+      - ["23", "SPI clock", P0.04]
+      - ["24", "SPI CE0", P0.03]
+    source: { title: "Schematic", schematic: schematic }
+  - id: pins
+    title: Pins inside the module
+    head: [Function, Pins]
+    rows:
+      - ["Distance radio DW1000, by SPI", "Clock P0.16, MOSI P0.20, MISO P0.18, CS P0.17"]
+      - ["DW1000 interrupt and reset", "P0.19 and P0.24"]
+      - ["Motion sensor LIS2DH12, by I²C", "SDA P0.29, SCL P0.28, address 0x19, interrupt P0.25"]
+      - ["Serial over USB, 115200 baud", "TX P0.05, RX P0.11"]
+      - ["LEDs, on when low", "Red P0.14, green P0.30, red P0.22, blue P0.31"]
+      - ["Button SW2", P0.02]
+    source: { title: "Board definition in Zephyr", url: "https://github.com/zephyrproject-rtos/zephyr/blob/main/boards/qorvo/decawave_dwm1001_dev/decawave_dwm1001_dev.dts" }
+  - id: console
+    title: Measure from the console
+    text:
+      - "One module on USB runs the Simple Mesh console and passes the commands on by radio. The modules are numbered from 0."
+    head: [Command, What it does]
+    rows:
+      - ['{"uwb_cmd":"twr", "initiator":0, "responder":1, "at_ms":100}', "Distance from module 0 to 1, in metres"]
+      - ['{"uwb_cmd":"ping", "pinger":0, "target":1, "at_ms":100}', "Quality of the radio signal between them"]
+      - ['{"dwt_config":{"chan":5}}', "Set the radio channel of all modules"]
+    notes:
+      - "Each command starts with sm, directly before the first bracket."
+    code: "sm{\"uwb_cmd\":\"twr\",\"initiator\":0,\"responder\":1,\"at_ms\":100}"
+    source: { title: "Module firmware", url: "https://github.com/nRFMesh/sdk-uwb-zephyr" }
+  - id: build
+    title: Build and write the firmware
+    head: [For, "Folder in the workspace"]
+    rows:
+      - [Modules, uwb/samples/06_uwb_node_sm]
+      - ["Console on USB", hsm/samples/00_simplemesh_cli]
+    code: |-
+      west build -b decawave_dwm1001_dev -- -DCONF_FILE=prj.conf
+      west flash
+    notes:
+      - "The commands are for the modules. The console is in its own repository, sdk-hsm-sensortag, and uses prj-dwm.conf."
+    source: { title: "Module firmware", url: "https://github.com/nRFMesh/sdk-uwb-zephyr" }
