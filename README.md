@@ -28,6 +28,7 @@ npm run check    specs, build, links and size budgets, as before each deployment
 - [Specs](specs/README.md): what the website must be
 - [How it works](docs/README.md): diagrams of the functions, and links to the UI mocks
 - [Decisions](specs/decisions.md): what is settled and what is still open
+- [Open points](OPEN-POINTS.md): what is missing on the site, one question at a time
 - [Workflow](WORKFLOW.md): how a change goes from idea to published page
 - [Photo tool](tools/photos/README.md): a local page and a command line that prepare project photos
 - [Agent guidance](AGENTS.md)

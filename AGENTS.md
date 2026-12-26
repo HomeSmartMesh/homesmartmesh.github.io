@@ -13,6 +13,8 @@
 - Make links with `href()` from `src/site.ts`, because the site lives under a sub-path.
 - Run `npm run check` before a push to `main`. A push to `main` deploys the site.
 - Never invent a fact about a project. Leave the field out and list the gap in the change.
+- Missing facts and new ideas are collected in [OPEN-POINTS.md](OPEN-POINTS.md). Follow its steps when the maintainer
+  answers one.
 - Never publish a photo that has not passed the checks in [photos](specs/photos.md).
 - For anything about project photos, use the photo tool described below.
 - Put scratch files in the ignored `.tmp/` folder.

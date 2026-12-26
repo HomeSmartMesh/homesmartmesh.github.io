@@ -25,7 +25,8 @@ details later.
 
 ## Gaps
 
+They are collected and closed in [open points](../../OPEN-POINTS.md).
+
 - The status today is unknown for 16 projects, and the year for many of the printed ones.
-- `house-model/the-real-house` is not used, until the maintainer decides about the readable house number.
 - No models to download for the cable clips, wire spools, charging cable holder and kayak trailer.
 - No 3D viewer and no search yet.
