@@ -83,6 +83,8 @@ const shown = sheets.map((sheet) => {
     th, td { text-align: left; vertical-align: top; padding: .55rem 1.25rem .55rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
     thead th { color: var(--soft); font-size: var(--small); font-weight: 500; }
     tbody th { font-weight: 600; }
+    /* A short word in a narrow first column is not split. */
+    th { overflow-wrap: break-word; }
     pre { margin: 0 0 1rem; padding: .9rem 1.1rem; background: var(--sheet); border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
     .source { font-size: var(--small); color: var(--soft); }
 

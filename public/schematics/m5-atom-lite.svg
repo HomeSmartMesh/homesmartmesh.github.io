@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500" font-family="system-ui, 'Segoe UI', sans-serif">
+<title>Pins of the M5 Atom Lite</title>
+<rect width="920" height="500" fill="#fff"/>
+<text x="460" y="38" font-size="24" fill="#131516" text-anchor="middle" font-weight="600">M5 Atom Lite</text>
+<text x="460" y="62" font-size="15" fill="#565b5e" text-anchor="middle" font-weight="400">Seen from below</text>
+<rect x="330" y="110" width="260" height="260" rx="12" fill="#22303a"/>
+<circle cx="346" cy="170" r="7" fill="#d9b36a"/>
+<path d="M339 170H316" stroke="#8a9094" stroke-width="2"/>
+<rect x="260" y="157" width="56" height="26" rx="4" fill="#b3261e"/>
+<text x="288" y="176" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">3V3</text>
+<circle cx="346" cy="204" r="7" fill="#d9b36a"/>
+<path d="M339 204H316" stroke="#8a9094" stroke-width="2"/>
+<rect x="260" y="191" width="56" height="26" rx="4" fill="#1b5fae"/>
+<text x="288" y="210" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">G22</text>
+<circle cx="346" cy="238" r="7" fill="#d9b36a"/>
+<path d="M339 238H316" stroke="#8a9094" stroke-width="2"/>
+<rect x="260" y="225" width="56" height="26" rx="4" fill="#1b5fae"/>
+<text x="288" y="244" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">G19</text>
+<circle cx="346" cy="272" r="7" fill="#d9b36a"/>
+<path d="M339 272H316" stroke="#8a9094" stroke-width="2"/>
+<rect x="260" y="259" width="56" height="26" rx="4" fill="#1b5fae"/>
+<text x="288" y="278" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">G23</text>
+<circle cx="346" cy="306" r="7" fill="#d9b36a"/>
+<path d="M339 306H316" stroke="#8a9094" stroke-width="2"/>
+<rect x="260" y="293" width="56" height="26" rx="4" fill="#1b5fae"/>
+<text x="288" y="312" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">G33</text>
+<text x="248" y="311" font-size="15" fill="#3c4245" text-anchor="end" font-weight="400">Analog</text>
+<circle cx="574" cy="204" r="7" fill="#d9b36a"/>
+<path d="M581 204H604" stroke="#8a9094" stroke-width="2"/>
+<rect x="604" y="191" width="56" height="26" rx="4" fill="#1b5fae"/>
+<text x="632" y="210" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">G21</text>
+<circle cx="574" cy="238" r="7" fill="#d9b36a"/>
+<path d="M581 238H604" stroke="#8a9094" stroke-width="2"/>
+<rect x="604" y="225" width="56" height="26" rx="4" fill="#1b5fae"/>
+<text x="632" y="244" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">G25</text>
+<text x="672" y="243" font-size="15" fill="#3c4245" text-anchor="start" font-weight="400">Analog out</text>
+<circle cx="574" cy="272" r="7" fill="#d9b36a"/>
+<path d="M581 272H604" stroke="#8a9094" stroke-width="2"/>
+<rect x="604" y="259" width="56" height="26" rx="4" fill="#b3261e"/>
+<text x="632" y="278" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">5V</text>
+<circle cx="574" cy="306" r="7" fill="#d9b36a"/>
+<path d="M581 306H604" stroke="#8a9094" stroke-width="2"/>
+<rect x="604" y="293" width="56" height="26" rx="4" fill="#131516"/>
+<text x="632" y="312" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">G</text>
+<rect x="368" y="330" width="184" height="52" rx="4" fill="#e9ecea"/>
+<text x="460" y="356" font-size="15" fill="#131516" text-anchor="middle" font-weight="600">Grove port</text>
+<path d="M394 382L364 404" stroke="#8a9094" stroke-width="2"/>
+<rect x="336" y="404" width="56" height="26" rx="4" fill="#131516"/>
+<text x="364" y="423" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">G</text>
+<path d="M438 382L428 404" stroke="#8a9094" stroke-width="2"/>
+<rect x="400" y="404" width="56" height="26" rx="4" fill="#b3261e"/>
+<text x="428" y="423" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">5V</text>
+<path d="M482 382L492 404" stroke="#8a9094" stroke-width="2"/>
+<rect x="464" y="404" width="56" height="26" rx="4" fill="#1b5fae"/>
+<text x="492" y="423" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">G26</text>
+<path d="M526 382L556 404" stroke="#8a9094" stroke-width="2"/>
+<rect x="528" y="404" width="56" height="26" rx="4" fill="#1b5fae"/>
+<text x="556" y="423" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">G32</text>
+</svg>

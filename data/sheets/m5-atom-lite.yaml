@@ -1,0 +1,23 @@
+# Shown on /parts/m5-atom-lite/schematics-and-pins/. The pinout is drawn by scripts/draw-pinouts.mjs.
+schematics:
+  - id: pinout
+    title: Pins from below
+    text:
+      - "Seen from below, with the Grove port pointing down. From above, left and right are swapped."
+    alt: "M5 Atom Lite from below. Left from top to bottom: 3V3, G22, G19, G23, G33. Right: G21, G25, 5V, G. Grove port from left to right: G, 5V, G26, G32."
+    file: m5-atom-lite.svg
+    size: [920, 500]
+    source: { title: "M5Stack, Atom Lite", url: "https://docs.m5stack.com/en/core/ATOM%20Lite" }
+sheets:
+  - id: inside
+    title: What is inside
+    head: [Part, Pin]
+    rows:
+      - ["Button", G39]
+      - ["RGB LED, SK6812", G27]
+      - ["Infrared sender", G12]
+      - ["Grove port, I²C", "SDA G26, SCL G32"]
+      - ["Pins below, I²C", "SDA G25, SCL G21"]
+    notes:
+      - "The chip is an ESP32-PICO-D4. The case is 24 × 24 mm."
+    source: { title: "M5Stack, Atom Lite", url: "https://docs.m5stack.com/en/core/ATOM%20Lite" }

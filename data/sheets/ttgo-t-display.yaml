@@ -1,0 +1,24 @@
+# Shown on /parts/ttgo-t-display/schematics-and-pins/. The pinout is drawn by scripts/draw-pinouts.mjs.
+schematics:
+  - id: pinout
+    title: Pins from the front
+    text:
+      - "Version 1.1, with USB at the bottom."
+    alt: "T-Display with USB at the bottom. Left from top to bottom: G, G, 21, 22, 17, 2, 15, 13, 12, G, G, 3V. Right: 3V, 36, 37, 38, 39, 32, 33, 25, 26, 27, G, 5V. Button GPIO0 is left of USB, GPIO35 is right."
+    file: ttgo-t-display.svg
+    size: [900, 668]
+    source: { title: "LilyGO, TTGO T-Display", url: "https://github.com/Xinyuan-LilyGO/TTGO-T-Display" }
+sheets:
+  - id: inside
+    title: What is on the board
+    head: [Part, Pin]
+    rows:
+      - ["Buttons", "GPIO0 left, GPIO35 right"]
+      - ["Display ST7789", "MOSI GPIO19, SCLK GPIO18, CS GPIO5, DC GPIO16, RST GPIO23"]
+      - ["Backlight", GPIO4]
+      - ["Battery voltage", "GPIO34, measured while GPIO14 is on"]
+      - ["I²C", "SDA GPIO21, SCL GPIO22"]
+    notes:
+      - "Reset is a third button on the right edge. A TP4054 charges the battery."
+      - "GPIO36 to 39 can only read. GPIO0, 2, 12 and 15 are read at the start, so take care with what is connected there."
+    source: { title: "LilyGO, TTGO T-Display", url: "https://github.com/Xinyuan-LilyGO/TTGO-T-Display" }

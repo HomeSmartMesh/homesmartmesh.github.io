@@ -1,0 +1,25 @@
+# Shown on /parts/firebeetle-esp32/schematics-and-pins/. The pinout is drawn by scripts/draw-pinouts.mjs.
+schematics:
+  - id: pinout
+    title: Pins from the front
+    text:
+      - "DFR0478, version 4.0, with USB at the bottom. The coloured labels are GPIO numbers. The names printed on the board, such as D2 and A0, stand beside them."
+    alt: "FireBeetle ESP32 with USB at the bottom and 18 pins on each side. The table below names the important ones."
+    file: firebeetle-esp32.svg
+    size: [900, 872]
+    source: { title: "DFRobot, FireBeetle ESP32", url: "https://wiki.dfrobot.com/dfr0478/" }
+sheets:
+  - id: inside
+    title: Important pins
+    head: [Use, Pin]
+    rows:
+      - ["LED on the board", "GPIO2, D9"]
+      - ["Battery voltage", "GPIO36, A0, half of the real voltage"]
+      - ["I²C", "SDA GPIO21, SCL GPIO22"]
+      - ["SPI", "SCK GPIO18, MOSI GPIO23, MISO GPIO19"]
+      - ["Taken by the flash chip", "GPIO6 to 11, also D5 and D6"]
+      - ["Only for reading", "GPIO34, 35, 36, 39, which are A2, A3, A0, A1"]
+    notes:
+      - "The battery is measured through R10 and R11. On the boards of Solar FireBeetle they were not fitted, so two solder bridges are needed."
+      - "A TP4056 charges the battery, and an RT9080 makes the 3.3 V."
+    source: { title: "Schematic from DFRobot, PDF", url: "https://dfimg.dfrobot.com/wiki/19339/DFR0478_firebeetle-esp32-board_schematics_V4.0.pdf" }

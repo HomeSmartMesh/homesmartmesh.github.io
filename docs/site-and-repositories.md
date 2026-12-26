@@ -55,8 +55,8 @@ The facts come from drawings and notes that were spread over the old site and th
 | Simple Mesh SensorTag | Schematic, both sides of the board |
 | NFC Whale | Wiring of both versions |
 | Indoor Positioning | Schematic of the DWM1001 board |
-| Retro Light | Signal chain, cut of the mains wave, pinout of the M5 Atom |
-| Solar FireBeetle | Schematic at the maker |
+| Retro Light | Signal chain, cut of the mains wave, control wires |
+| Solar FireBeetle, ESP32 Remote | Pins of their boards, on the part pages |
 | Dongle Programmer | Debug contacts and LED pins of the dongle |
 
 A board that several projects use, such as the ESP32-C3, gets its sheet on its part page. Every project with
@@ -91,7 +91,8 @@ how to control the home without a phone.
 2. Rovi gets **Schematics and pins**, as the first page to try the idea on. **Done on 2026-12-26.** Small changes follow little by little.
 3. The overview by state.
 4. The sensor tags and the NFC Whale. **Done on 2026-12-26.** Indoor Positioning, Retro Light and
-   Dongle Programmer. **Done on 2026-12-26.** Next: the shared boards.
+   Dongle Programmer. **Done on 2026-12-26.** The shared boards ESP32-C3, M5 Atom Lite,
+   TTGO T-Display and FireBeetle. **Done on 2026-12-26.**
 5. The connection to electro-context, in both directions.
 
 Each step goes online alone, so it can be changed after seeing it.

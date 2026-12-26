@@ -4,7 +4,9 @@
 - { id: dwm1001, title: DWM1001, line: Radio module that measures distances with ultra-wideband. }
 - { id: esp32, title: ESP32, line: Microcontroller with Wi-Fi and Bluetooth. }
 - { id: esp32-c3, title: ESP32-C3, line: "Small microcontroller with Wi-Fi and Bluetooth, on tiny boards." }
+- { id: firebeetle-esp32, title: FireBeetle ESP32, line: ESP32 board with a battery charger and very low consumption in deep sleep. }
 - { id: hue, title: Philips Hue, line: Lamps and dimmers for Zigbee. }
+- { id: m5-atom-lite, title: M5 Atom Lite, line: "ESP32 in a tiny case, with a button and a light." }
 - { id: ms8607, title: MS8607, line: "Sensor for temperature, humidity and pressure." }
 - { id: neopixel, title: NeoPixel, line: LEDs that take a colour each from a single wire. }
 - { id: nrf52832, title: nRF52832, line: Radio chip with a microcontroller. }
