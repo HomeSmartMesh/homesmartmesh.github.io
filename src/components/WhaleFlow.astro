@@ -1,0 +1,66 @@
+---
+/** How the song gets from the figurine to the phone, in three drawings. */
+---
+<ol>
+    <li>
+        <svg viewBox="0 0 240 170" aria-hidden="true">
+            <ellipse cx="120" cy="150" rx="58" ry="9" fill="#0002" />
+            <path d="M82 60c-6-24-4-36 2-42 8 9 20 13 36 13s28-4 36-13c6 6 8 18 2 42 8 14 10 30 8 46-3 24-20 38-46 38s-43-14-46-38c-2-16 0-32 8-46z" fill="#2f86e8" />
+            <path d="M120 31c16 0 28-4 36-13 6 6 8 18 2 42 8 14 10 30 8 46-3 24-20 38-46 38z" fill="#1f6fd0" />
+            <circle cx="101" cy="62" r="16" fill="#fff" /><circle cx="139" cy="62" r="16" fill="#fff" />
+            <circle cx="103" cy="63" r="7" fill="#0d2440" /><circle cx="137" cy="63" r="7" fill="#0d2440" />
+            <path d="M113 74h14l-7 13z" fill="#ffc83d" />
+            <ellipse cx="120" cy="146" rx="42" ry="8" fill="#fff" stroke="#0d2440" stroke-width="2" />
+            <path d="M100 146c0-6 40-6 40 0M108 147c0-3 24-3 24 0" fill="none" stroke="#1f6fd0" stroke-width="2.5" />
+        </svg>
+        <h3>The tag says who it is</h3>
+        <p>Every figurine hides an NTAG215 sticker under its feet. It holds only an ID, not the song.</p>
+        <span>NFC</span>
+    </li>
+    <li>
+        <svg viewBox="0 0 240 170" aria-hidden="true">
+            <ellipse cx="112" cy="150" rx="88" ry="9" fill="#0002" />
+            <path d="M176 104c8-22 14-34 12-54-9-2-17-7-20-18 14-4 24 0 29 10 7-9 18-11 30-5-4 12-14 18-24 19 1 24-4 46-19 62z" fill="#1f6fd0" />
+            <path d="M20 112c0-38 34-60 84-60 44 0 78 20 88 60z" fill="#2f86e8" />
+            <path d="M20 112h172c-6 24-34 36-82 36-54 0-88-10-90-36z" fill="#f4f4f1" />
+            <path d="M20 112h172" stroke="#0d2440" stroke-opacity=".25" stroke-width="2" />
+            <path d="M44 98c5 5 11 5 16 0" fill="none" stroke="#0d2440" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M74 52c18-5 42-5 60 0" fill="none" stroke="#8fc0f8" stroke-width="6" stroke-linecap="round" />
+            <rect x="80" y="118" width="46" height="18" rx="2" fill="#d8362f" /><rect x="134" y="118" width="26" height="18" rx="2" fill="#20252b" />
+        </svg>
+        <h3>The whale passes it on</h3>
+        <p>The PN532 reader sits right below the flat back. An ESP32-C3 sends the ID to the phone.</p>
+        <span>Bluetooth</span>
+    </li>
+    <li>
+        <svg viewBox="0 0 240 170" aria-hidden="true">
+            <ellipse cx="120" cy="156" rx="54" ry="8" fill="#0002" />
+            <rect x="78" y="10" width="84" height="146" rx="12" fill="#20252b" />
+            <rect x="84" y="18" width="72" height="130" rx="6" fill="#1f6fd0" />
+            <circle cx="120" cy="62" r="25" fill="#ffc83d" />
+            <path d="M113 74V50l18-5v22" fill="none" stroke="#0d2440" stroke-width="4" stroke-linejoin="round" />
+            <circle cx="109" cy="74" r="5.5" fill="#0d2440" /><circle cx="127" cy="68" r="5.5" fill="#0d2440" />
+            <path d="M94 124v-8M102 128v-16M110 122v-4M118 131v-22M126 126v-12M134 129v-18M142 123v-6" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <h3>The phone plays the song</h3>
+        <p>The songs are stored in an Android app, so it also works offline. A new song needs no change to the whale.</p>
+    </li>
+</ol>
+
+<style>
+    ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--l); }
+    li { position: relative; }
+    svg { height: clamp(8rem, 15vw, 12rem); width: auto; margin-bottom: 1.25rem; }
+    h3 { margin-bottom: .4rem; }
+    p { margin: 0; max-width: 24em; }
+    span { position: absolute; right: calc(var(--l) / -2); top: clamp(3.4rem, 6.4vw, 5.1rem); transform: translateX(50%); font-weight: 600; font-size: var(--small); font-stretch: 88%; color: var(--link); white-space: nowrap; }
+    span::after { content: ''; display: block; height: 2px; margin-top: .3rem; background: currentColor; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+    @media (max-width: 800px) {
+        ol { grid-template-columns: 1fr; gap: 1.5rem; }
+        li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 1.25rem; align-items: start; }
+        svg { grid-row: span 3; height: auto; width: 100%; margin: 0; }
+        span { position: static; transform: none; margin-top: .5rem; }
+        span::before { content: 'then over '; font-weight: 400; color: var(--soft); }
+        span::after { content: none; }
+    }
+</style>
