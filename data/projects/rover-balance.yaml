@@ -9,6 +9,7 @@ order: 25
 color: "#5a4b8a"
 from: 2019
 parts: [blue-pill]
+cover: robot-in-the-simulation
 facts:
   - { label: Body, value: "Four limbs, each with a motor in the joint and a wheel with its own motor" }
   - { label: Flat, value: "Drives like a tank" }
@@ -30,6 +31,10 @@ sections:
       alt: "A hand holds a small black motor with an orange paper flag on its shaft. The other hand moves the stick of a game controller, with circuit boards and cables behind."
       caption: "The motor follows the joystick"
       size: [1280, 720]
+  - title: How it should fit together
+    text:
+      - "The limbs were meant to talk by radio, each with a small computer that controls its motors."
+    photos: [concept]
 details:
   - title: For the motor test
     table:

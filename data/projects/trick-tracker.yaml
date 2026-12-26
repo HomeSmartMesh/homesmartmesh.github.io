@@ -8,6 +8,7 @@ color: "#3a5a40"
 from: 2021
 topics: [bluetooth]
 parts: [nrf52840]
+cover: board-front
 facts:
   - { label: Version, value: "1.0, May 2021" }
   - { label: Senses, value: "Movement in nine axes, and height from air pressure" }
@@ -15,6 +16,11 @@ facts:
 intro:
   - "How high was the jump, how long was the bike in the air, and how far did the wheelie go? The board should record it and send it to a phone."
   - "A button marks a special moment in the recording."
+sections:
+  - title: Both sides are full
+    text:
+      - "Sensors, plugs and buttons are on the front. The radio module, the memory card and a buzzer fill the back."
+    photos: [both-sides]
 details:
   - title: First goals
     text:

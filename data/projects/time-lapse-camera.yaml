@@ -13,6 +13,11 @@ facts:
   - { label: On USB, value: "One picture every ten seconds" }
 intro:
   - "The camera joins the Wi-Fi only for a moment. It sends the picture over MQTT, together with the voltage of its battery. A Raspberry Pi collects the pictures."
+sections:
+  - title: Eight days, one picture every five minutes
+    text:
+      - "The camera only sends. The Raspberry Pi receives the pictures and stores them."
+    photos: [from-camera-to-raspberry-pi]
 details:
   - title: How it saves power
     text:

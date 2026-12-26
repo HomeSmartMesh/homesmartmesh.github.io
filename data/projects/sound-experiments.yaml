@@ -15,6 +15,11 @@ facts:
 intro:
   - "The browser records the microphone, sends it to a Python program and plays what comes back. In between, Python can change the sound."
   - "See Sound plays a sound and shows it at the same time, in different forms."
+sections:
+  - title: The same idea in three places
+    text:
+      - "Sound comes in, something changes it, and it goes out again: in the browser, in Python, and on a board that the computer sees as a sound card."
+    photos: [browser-and-python, python-alone, see-sound, dongle-as-sound-card]
 details:
   - title: Four experiments
     table:

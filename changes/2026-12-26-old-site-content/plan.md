@@ -54,7 +54,7 @@ structure, without a copy of each page and without what does not make sense.
   of the data model.
 - The trouble with Zigbee is told once per place: what happened at home is with Home Automation, what helps anybody is
   with the topic.
-- New projects have no photos, because only the maintainer approves them. The two videos of Rover Balance are public on
+- The six new projects show 14 pictures of the old website, approved by the maintainer. The two videos of Rover Balance are public on
   YouTube, and their still pictures come from there, as with Rovi.
 - Pins were compared with a second source: the display boards with HomeDing, the UART dongle with its firmware, the
   Espressif boards with Espressif, Trick Tracker with its schematic.
@@ -70,5 +70,5 @@ structure, without a copy of each page and without what does not make sense.
 
 ## Gaps
 
-In [open points](../../OPEN-POINTS.md): pictures for the new projects, their state today, and the length of the two videos,
+In [open points](../../OPEN-POINTS.md): the state of the new projects today, and the length of the two videos,
 which YouTube did not give.

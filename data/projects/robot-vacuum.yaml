@@ -8,12 +8,18 @@ order: 26
 color: "#2d6a63"
 from: 2021
 topics: [mqtt, zigbee, web-app]
+cover: map-of-the-rooms
 facts:
   - { label: Robot, value: "Roborock S5 with a lidar" }
   - { label: Software, value: "Valetudo, runs on the robot itself" }
 intro:
   - "Valetudo is free software that replaces the connection to the maker's cloud. The robot then has its own web page with the map of the rooms, and speaks MQTT."
   - "A press on a wireless button or a message in a Telegram chat could send it to a room."
+sections:
+  - title: Two ways to send it off
+    text:
+      - "The robot has a web page with all its functions. The chat asks which room it should clean."
+    photos: [web-page, chat]
 details:
   - title: Before you try it
     text:

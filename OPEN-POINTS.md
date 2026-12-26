@@ -55,7 +55,6 @@ Rules for the agent:
 | OP-28 | Trick Tracker | Was the board made, and did it ride on a bike? |
 | OP-29 | Time-lapse Camera | What did it watch, and is it still in use? |
 | OP-30 | Robot Vacuum | Why did it stop: the robot, or the software? |
-| OP-31 | Home in 3D, Rover Balance, Robot Vacuum, Sound Experiments, Time-lapse Camera, Trick Tracker | Which pictures may be shown? These pages have no photos yet. The old website has a picture for each |
 
 ## Chips and boards
 
@@ -79,6 +78,7 @@ Ideas for one project are in its data file, as `next`, and show on its page. Ide
 
 | ID | Point | Answer | Date |
 | --- | --- | --- | --- |
+| OP-31 | Which pictures of the old website may the six new projects show? | All 14 that were prepared, with the floor map of the robot vacuum | 2026-12-26 |
 | OP-25 | Which of the 26 boards do you still have? | Not important now. The maintainer adds it over time | 2026-12-26 |
 | OP-27 | Rovi: which of the two chips in the schematic is on the control board? | The STM32 | 2026-12-26 |
 | OP-06 | Does the page with schematics and pins of Rovi help at the desk? | More or less. Go on with the next projects, small changes follow. Schematics have to be visible, with pan, zoom and full screen | 2026-12-26 |

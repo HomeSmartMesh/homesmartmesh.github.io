@@ -9,6 +9,7 @@ color: "#3d3f8f"
 from: 2019
 topics: [web-app, mqtt, zigbee]
 parts: [hue]
+cover: rooms-in-the-browser
 facts:
   - { label: Click or touch, value: "Switches a lamp or a group of lamps" }
   - { label: Hold, value: "Opens a slider in the room to dim it" }
@@ -17,6 +18,11 @@ facts:
 intro:
   - "A list of lamps needs names. In a model of the home you point at the lamp you mean."
   - "Lamps that are switched somewhere else change in the model too. A lamp without power at the wall turns grey instead of pretending to be off."
+sections:
+  - title: From the drawing to the browser
+    text:
+      - "The model is finished in Blender. Each lamp gets its name there, and the browser does the rest."
+    photos: [model-in-blender]
 details:
   - title: How the model is made
     text:
