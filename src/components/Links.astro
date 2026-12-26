@@ -1,11 +1,12 @@
 ---
 import type {Project} from '../lib/db';
+import Out from './Out.astro';
 const {project} = Astro.props as {project: Project};
 ---
-<ul>{project.links.map(({title, url}) => <li><a href={url}>{title}</a></li>)}</ul>
+<ul>{project.links.map(({title, url}) => <li><Out href={url} title={title} /></li>)}</ul>
 
 <style>
     ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
-    a { display: block; padding: .7rem 1.1rem; border: 1.5px solid currentColor; border-radius: 4px; color: inherit; font-weight: 550; text-decoration: none; }
-    a:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+    li :global(a) { display: block; padding: .7rem 1.1rem; border: 1.5px solid currentColor; border-radius: 4px; color: inherit; font-weight: 550; text-decoration: none; }
+    li :global(a:hover) { background: color-mix(in srgb, currentColor 14%, transparent); }
 </style>

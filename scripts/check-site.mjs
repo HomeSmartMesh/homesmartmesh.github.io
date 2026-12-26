@@ -36,6 +36,11 @@ for (const page of pages) {
         else if (!existsSync(target(path))) say(`broken link: ${link}`);
     }
 
+    // Only photos stay in the window: a click opens them large on the page.
+    for (const tag of html.match(/<a [^>]*href="https:[^>]*>/g) ?? []) {
+        if (!tag.includes('data-photo=') && !/ target="_blank" rel="noopener"/.test(tag)) say(`outside link without a new window: ${tag.slice(0, 120)}`);
+    }
+
     const scripts = all(/<script[^>]* src="([^"]+)"/g).map((path) => readFileSync(target(path), 'utf8')).join('')
         + all(/<script[^>]*>([^]*?)<\/script>/g).join('');
     if (zipped(scripts) > 100) say(`${Math.round(zipped(scripts))} KB of JavaScript, more than 100 KB`);

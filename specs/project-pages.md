@@ -35,3 +35,9 @@ Hero, facts strip, photo story, gallery, before and after, how it works, build s
 - **PAG-09** Schematics, board views and wiring drawings are visible on that page. They can be moved and zoomed with
   mouse, touch and keyboard, and a click opens them in full screen, where Escape, Close and the back button lead back.
   Moving stays smooth with the largest drawing, and the lines are sharp when it rests.
+- **PAG-10** A video is part of the story, with its text beside it like a photo. It shows a still picture from this site
+  and plays in its place after a click. Before the click, nothing is loaded from YouTube.
+- **PAG-11** Every link that leaves the site opens in a new window and shows a small arrow. Links inside the site do
+  neither. The site check stops the build otherwise.
+- **PAG-12** Links to GitHub carry its icon. The repositories of a project are listed with the facts below the cover, and
+  again with the other links at the end of the page.

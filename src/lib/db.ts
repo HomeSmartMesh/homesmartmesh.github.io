@@ -44,8 +44,14 @@ const projectSchema = z.strictObject({
     /** Photos are named without the project: `cover: parts` is `<project>/parts` in data/photos. */
     cover: z.string().optional(),
     intro: z.array(z.string()).default([]),
-    /** The story: a heading, a few sentences and the photos that show it. */
-    sections: z.array(z.strictObject({title: z.string(), text: z.array(z.string()), photos: z.array(z.string()).min(1)})).default([]),
+    /** The story: a heading, a few sentences and the photos or the video that show it. */
+    sections: z.array(z.strictObject({
+        title: z.string(), text: z.array(z.string()), photos: z.array(z.string()).default([]),
+        /** A video on YouTube. Its still picture is public/videos/<id>.webp, with its size here. */
+        video: z.strictObject({
+            id: z.string().regex(/^[\w-]{11}$/), alt: z.string(), caption: z.string(), seconds: z.number().int(), size: z.tuple([z.number(), z.number()]),
+        }).optional(),
+    }).refine(({photos, video}) => photos.length || video, 'needs a photo or a video')).default([]),
     /** For those who build it: opened on demand, as text or as a table with a name in the first column. */
     details: z.array(z.strictObject({
         title: z.string(), text: z.array(z.string()).default([]), table: z.array(z.array(z.coerce.string()).min(2)).default([]),

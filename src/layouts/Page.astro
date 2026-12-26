@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Out from '../components/Out.astro';
 import {href, site} from '../site';
 
 interface Props {
@@ -46,7 +47,7 @@ const nav = [
         <main id="content"><slot /></main>
         <footer>
             <p>{site.description}</p>
-            <p><a href={site.code}>Code of this site</a> <a href={href('database.json')}>All projects as data</a></p>
+            <p><Out href={site.code} title="Code of this site" /> <a href={href('database.json')}>All projects as data</a></p>
         </footer>
     </body>
 </html>
@@ -59,5 +60,5 @@ const nav = [
     nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
     footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 3rem; padding: var(--m) var(--edge) var(--l); color: var(--soft); font-size: var(--small); }
     footer p { margin: 0; }
-    footer a { color: inherit; margin-right: 1.25rem; }
+    footer :global(a) { color: inherit; margin-right: 1.25rem; }
 </style>

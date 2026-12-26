@@ -15,6 +15,15 @@ facts:
   - { label: Chassis, value: "Yahboom Rosmaster X3 Plus with mecanum wheels" }
   - { label: Software, value: "ROS 2 Jazzy on Ubuntu 24, without Docker" }
 sections:
+  - title: The real wheels at work
+    text:
+      - "Here a joystick controls the robot. It slides over the floor in any direction, without steering first."
+    video:
+      id: "-Qnhs4Jbu7k"
+      alt: "Green robot with four mecanum wheels driving on a wooden floor."
+      caption: "Rovi moving with its mecanum wheels"
+      seconds: 25
+      size: [1280, 720]
   - title: From a box of plates to a robot
     text:
       - "The chassis comes as plates, motors and four mecanum wheels. Each function was tested alone with small Python scripts first, then with a joystick, and only then with ROS 2."
@@ -32,6 +41,16 @@ sections:
     text:
       - "Red is what the lidar sees right now. From that, Rovi builds the map, finds itself in it and plans the way to its goal. The joystick can always take over."
     photos: [map-while-driving]
+  - title: It finds the way to its goal
+    text:
+      - "The goal is set on the map, and Rovi drives there by itself. The map is still being drawn on the way."
+      - "The camera picture at the top shows the real robot in the room. Below, the same moment on the map."
+    video:
+      id: TfBXTf1QenI
+      alt: "Screen recording: the robot in the living room at the top, and below it the map with the robot in green and the lidar points in red."
+      caption: "Rovi driving to a goal while it maps the room"
+      seconds: 17
+      size: [904, 720]
   - title: Close up
     text: []
     photos: [mecanum-wheel, tower-on-the-chassis]
@@ -50,5 +69,3 @@ details:
 links:
   - { title: ROS 2 workspace, url: "https://github.com/Roblibs/rovi_ros_ws" }
   - { title: Control board tests, url: "https://github.com/Roblibs/rovi_control_board" }
-  - { title: "Video: mapping and driving", url: "https://youtu.be/TfBXTf1QenI" }
-  - { title: "Video: moving sideways", url: "https://youtu.be/-Qnhs4Jbu7k" }

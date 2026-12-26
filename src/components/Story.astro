@@ -10,6 +10,7 @@ import Shot from './Shot.astro';
 import Shots from './Shots.astro';
 import Stories from './Stories.astro';
 import Today from './Today.astro';
+import Video from './Video.astro';
 
 /** The page of a project, composed from its data. The shapes of the photos decide how each section is laid out. */
 const {project} = Astro.props as {project: Project};
@@ -33,7 +34,7 @@ function rows(photos: Photo[]) {
 let turn = 0;
 const sections = project.sections.map((section) => {
     const photos = section.photos.map((name) => all.find((photo) => photo.id === `${project.id}/${name}`)!);
-    const beside = sum(photos) < 2.3;
+    const beside = sum(photos) + (section.video ? section.video.size[0] / section.video.size[1] : 0) < 2.3;
     return {...section, photos, beside, turned: beside && turn++ % 2 === 1};
 });
 const calm = project.level === 'small' || !cover || shape(cover) < 1.3;
@@ -61,7 +62,7 @@ const calm = project.level === 'small' || !cover || shape(cover) < 1.3;
                     <SheetsLink id={project.id} />
                 </div>
             </div>
-            <div class="facts"><Facts project={project} /></div>
+            <div class="facts"><Facts project={project} code /></div>
         </Fragment>
     )}
 
@@ -69,13 +70,13 @@ const calm = project.level === 'small' || !cover || shape(cover) < 1.3;
 
     {Moment && <Moment project={project} />}
 
-    {sections.map(({title, text, photos, beside, turned}) => (
+    {sections.map(({title, text, photos, video, beside, turned}) => (
         <section class:list={[beside ? 'beside' : 'band', {turned, bare: !text.length}]}>
             <div class="text">
                 <h2>{title}</h2>
                 <div>{text.map((line) => <p>{line}</p>)}</div>
             </div>
-            <div class="photos">{rows(photos).map((row) => <Shots photos={row} share={beside ? 0.64 : 1} />)}</div>
+            <div class="photos">{video && <Video {...video} />}{rows(photos).map((row) => <Shots photos={row} share={beside ? 0.64 : 1} />)}</div>
         </section>
     ))}
 

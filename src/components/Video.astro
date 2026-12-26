@@ -1,0 +1,47 @@
+---
+import type {Project} from '../lib/db';
+import {href} from '../site';
+import Out from './Out.astro';
+
+/** A video in the story, shown like a photo. A click plays it in its place, and only then YouTube is contacted. */
+const {id, alt, caption, seconds, size: [width, height]} = Astro.props as NonNullable<Project['sections'][number]['video']>;
+const watch = `https://www.youtube.com/watch?v=${id}`;
+const length = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+---
+<figure>
+    <div class="screen" style={`aspect-ratio:${width}/${height}`}>
+        <a href={watch} target="_blank" rel="noopener" data-video={id} data-title={caption} aria-label={`Play the video: ${caption}`}>
+            <img src={href(`videos/${id}.webp`)} {...{width, height, alt}} loading="lazy" decoding="async" />
+            <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>{length}</span>
+        </a>
+    </div>
+    <figcaption>{caption} <Out href={watch} title="On YouTube" /></figcaption>
+</figure>
+
+<script>
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-video]')) link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        const player = document.createElement('iframe');
+        player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1&playsinline=1&rel=0`;
+        player.title = link.dataset.title!;
+        player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+        player.allowFullscreen = true;
+        player.referrerPolicy = 'strict-origin-when-cross-origin';
+        link.replaceWith(player);
+        player.focus();
+    });
+</script>
+
+<style>
+    figure { margin: 0; }
+    .screen { position: relative; background: #000; }
+    .screen a, .screen img, .screen :global(iframe) { display: block; width: 100%; height: 100%; border: 0; }
+    .screen a:focus-visible { outline-offset: -4px; outline-color: #fff; }
+    .play { position: absolute; left: var(--s); bottom: var(--s); display: flex; align-items: center; gap: .6rem; padding: .7rem 1.1rem .7rem .8rem;
+        border-radius: 4px; background: #fff; color: #131516; font-weight: 600; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 1px #0003, 0 2px 12px #0006; }
+    .play svg { width: 1.75rem; height: 1.75rem; fill: var(--accent); }
+    a:hover .play { background: #e4e8e6; }
+    figcaption :global(a) { margin-left: .5em; }
+    figcaption { padding: .6rem var(--s) 1.1rem; font-size: var(--small); color: var(--soft); max-width: 46em; }
+</style>
