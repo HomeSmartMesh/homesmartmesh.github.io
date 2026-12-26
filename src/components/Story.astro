@@ -1,0 +1,125 @@
+---
+import {coverOf, photosOf, type Photo, type Project} from '../lib/db';
+import Details from './Details.astro';
+import Facts from './Facts.astro';
+import Lightbox from './Lightbox.astro';
+import Links from './Links.astro';
+import Picture from './Picture.astro';
+import Shot from './Shot.astro';
+import Shots from './Shots.astro';
+
+/** The page of a project, composed from its data. The shapes of the photos decide how each section is laid out. */
+const {project} = Astro.props as {project: Project};
+const moments = import.meta.glob<{default: any}>('/src/moments/*.astro', {eager: true});
+const Moment = moments[`/src/moments/${project.id}.astro`]?.default;
+const cover = coverOf(project);
+const all = photosOf(project);
+const shape = ({width, height}: Photo) => width / height;
+const sum = (photos: Photo[]) => photos.reduce((total, photo) => total + shape(photo), 0);
+
+/** At most two landscape photos in a row, so that they stay large. */
+function rows(photos: Photo[]) {
+    const found: Photo[][] = [];
+    for (const photo of photos) {
+        const last = found.at(-1);
+        if (last && sum(last) + shape(photo) <= 4.4) last.push(photo);
+        else found.push([photo]);
+    }
+    return found;
+}
+let turn = 0;
+const sections = project.sections.map((section) => {
+    const photos = section.photos.map((name) => all.find((photo) => photo.id === `${project.id}/${name}`)!);
+    const beside = sum(photos) < 2.3;
+    return {...section, photos, beside, turned: beside && turn++ % 2 === 1};
+});
+const calm = project.level === 'small' || !cover || shape(cover) < 1.3;
+---
+<article>
+    {calm ? (
+        <div class="opening">
+            {cover && <div class="photo"><Shot photo={cover} sizes="(max-width: 900px) 100vw, 60vw" /></div>}
+            <div class="about">
+                <h1>{project.title}</h1>
+                <p class="line">{project.line}</p>
+                {project.intro.map((text) => <p>{text}</p>)}
+                <Facts project={project} />
+                <Links project={project} />
+            </div>
+        </div>
+    ) : (
+        <Fragment>
+            <div class="hero">
+                <Picture photo={cover} first sizes="100vw" ratio={Math.max(2.05, shape(cover))} phoneRatio={0.95} style={`view-transition-name:cover-${project.id}`} />
+                <div>
+                    <h1>{project.title}</h1>
+                    <p>{project.line}</p>
+                </div>
+            </div>
+            <div class="facts"><Facts project={project} /></div>
+        </Fragment>
+    )}
+
+    {Moment && <Moment project={project} />}
+
+    {sections.map(({title, text, photos, beside, turned}) => (
+        <section class:list={[beside ? 'beside' : 'band', {turned, bare: !text.length}]}>
+            <div class="text">
+                <h2>{title}</h2>
+                <div>{text.map((line) => <p>{line}</p>)}</div>
+            </div>
+            <div class="photos">{rows(photos).map((row) => <Shots photos={row} share={beside ? 0.64 : 1} />)}</div>
+        </section>
+    ))}
+
+    {(project.details.length > 0 || !calm) && (
+        <div class="build">
+            {project.details.length > 0 && <Details details={project.details} />}
+            {!calm && <Links project={project} />}
+        </div>
+    )}
+</article>
+<Lightbox photos={all} />
+
+<style>
+    .hero { position: relative; color: #fff; }
+    .hero > :global(img) { max-height: 88vh; }
+    .hero > div { position: absolute; inset: auto 0 0; padding: 9rem var(--edge) var(--m); background: linear-gradient(transparent, #0008 45%, #000b); }
+    .hero p { font-size: clamp(1.2rem, 2vw, 1.7rem); line-height: 1.35; margin: .8rem 0 0; max-width: 28em; }
+
+    .facts, .about { background: var(--accent); color: var(--on-accent); }
+    .facts { padding: var(--m) var(--edge) calc(var(--m) * 1.2); }
+    .facts :global(:focus-visible), .about :global(:focus-visible) { outline-color: #fff; }
+
+    .opening { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); background: var(--accent); }
+    .photo { display: grid; background: var(--ground); }
+    .photo :global(figure) { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+    .photo :global(img) { height: 100%; min-height: 55vh; max-height: 82vh; object-fit: cover; }
+    .about { display: grid; align-content: center; gap: var(--m); padding: var(--l) var(--edge) var(--l) clamp(1.25rem, 3.5vw, 3.5rem); }
+    .about h1 { font-size: clamp(2.4rem, 4.6vw, 4.4rem); }
+    .about p { margin: 0; max-width: 34em; }
+    .about .line { font-size: clamp(1.2rem, 1.8vw, 1.6rem); line-height: 1.35; }
+
+    .text h2 { margin-bottom: 1.1rem; }
+    .text p { max-width: 32em; }
+    .beside { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: start; }
+    .beside .photos { order: -1; }
+    .beside:not(.turned) { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+    .turned .photos { order: 1; }
+    .beside .text { position: sticky; top: 0; padding: clamp(2rem, 9vh, 6rem) clamp(1.25rem, 3.5vw, 3.5rem); }
+    .turned .text { padding-left: var(--edge); }
+    .band .text { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 var(--l); padding: var(--l) var(--edge) var(--m); }
+    .bare .text { padding-bottom: 0; }
+
+    .build { display: grid; gap: var(--m); padding: var(--l) var(--edge); color: #fff; background: color-mix(in oklab, var(--accent) 45%, #0b0f14); }
+    .build :global(:focus-visible) { outline-color: #ffc83d; }
+
+    @media (max-width: 900px) {
+        .opening, .beside, .beside:not(.turned), .band .text { grid-template-columns: minmax(0, 1fr); }
+        .photo :global(img) { min-height: 0; height: auto; }
+        .about { padding: var(--m) var(--edge) var(--l); }
+        .turned .photos { order: -1; }
+        .beside .text, .turned .text { position: static; padding: .5rem var(--edge) 2.75rem; }
+        .band .text { padding-top: 1.5rem; }
+    }
+</style>

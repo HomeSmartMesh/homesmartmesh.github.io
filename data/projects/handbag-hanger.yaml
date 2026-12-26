@@ -1,0 +1,13 @@
+id: handbag-hanger
+title: Handbag Hanger
+line: Hang a handbag the way you hang clothes.
+domain: [3d-printing]
+level: small
+order: 18
+color: "#74502c"
+topics: [3d-printing]
+cover: bag-in-the-wardrobe
+intro:
+  - "A printed hook for the wardrobe rail. The bag hangs by its handles, next to the clothes."
+links:
+  - { title: Hanger to print, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/Hang%20bag%20v2.stl" }

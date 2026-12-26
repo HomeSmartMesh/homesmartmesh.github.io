@@ -27,7 +27,8 @@ const projectSchema = z.strictObject({
     title: z.string(),
     line: z.string().max(110),
     domain: z.array(z.enum(keys(domains))).min(1),
-    status: z.enum(keys(statuses)),
+    /** Left out when no source says it. */
+    status: z.enum(keys(statuses)).optional(),
     level: z.enum(['lead', 'standard', 'small']),
     /** Place in the explorer. Projects without one come last, by title. */
     order: z.number().default(1000),
@@ -35,7 +36,15 @@ const projectSchema = z.strictObject({
     from: z.number().int().optional(),
     topics: z.array(id).default([]),
     parts: z.array(id).default([]),
+    /** Photos are named without the project: `cover: parts` is `<project>/parts` in data/photos. */
     cover: z.string().optional(),
+    intro: z.array(z.string()).default([]),
+    /** The story: a heading, a few sentences and the photos that show it. */
+    sections: z.array(z.strictObject({title: z.string(), text: z.array(z.string()), photos: z.array(z.string()).min(1)})).default([]),
+    /** For those who build it: opened on demand, as text or as a table with a name in the first column. */
+    details: z.array(z.strictObject({
+        title: z.string(), text: z.array(z.string()).default([]), table: z.array(z.array(z.coerce.string()).min(2)).default([]),
+    })).default([]),
     facts: z.array(z.strictObject({label: z.string(), value: z.string()})).default([]),
     links: z.array(z.strictObject({title: z.string(), url: z.url()})).default([]),
 });
@@ -88,12 +97,18 @@ export function photo(photoId: string): Photo {
     return found;
 }
 
+/** All photos of a project's page in the order they appear, the cover first. */
+export const photosOf = (project: Project): Photo[] =>
+    [...new Set([project.cover, ...project.sections.flatMap(({photos}) => photos)].filter((name) => name !== undefined))]
+        .map((name) => photo(`${project.id}/${name}`));
+export const coverOf = (project: Project) => project.cover === undefined ? undefined : photo(`${project.id}/${project.cover}`);
+
 export const projects: Project[] = projectFiles.map(([file, text]) => {
     const project = check(projectSchema, text, file);
     if (!file.endsWith(`/${project.id}.yaml`)) throw new Error(`${file}: the id "${project.id}" and the file name differ.`);
     for (const topic of project.topics) if (!topics.some((term) => term.id === topic)) throw new Error(`${file}: unknown topic "${topic}".`);
     for (const part of project.parts) if (!parts.some((term) => term.id === part)) throw new Error(`${file}: unknown part "${part}".`);
-    if (project.cover) photo(project.cover);
+    photosOf(project); // Stops the build if one is missing or not public.
     return project;
 }).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
 
@@ -106,21 +121,32 @@ export const projectsWith = (term: Term) => projects.filter((project) => project
 export const usedTerms = [...parts, ...topics].filter((term) => projectsWith(term).length);
 
 /** Other projects that share the most, each with the reason. */
+/** Projects with something in common. A rare part counts more than a common topic, and neighbours on the start page win a tie. */
 export function related(project: Project, count = 3) {
     const own = termsOf(project);
+    const uses = (term: (typeof own)[number]) => projects.filter((other) => termsOf(other).some(({id, kind}) => id === term.id && kind === term.kind)).length;
+    const weight = new Map(own.map((term) => [`${term.kind}/${term.id}`, 1 / uses(term)]));
+    const score = (shared: typeof own) => shared.reduce((sum, {id, kind}) => sum + weight.get(`${kind}/${id}`)!, 0);
+    const far = (other: Project) => Math.abs(other.order - project.order);
     return projects
         .filter((other) => other.id !== project.id)
         .map((other) => ({project: other, shared: termsOf(other).filter((term) => own.some((mine) => mine.id === term.id && mine.kind === term.kind))}))
         .filter(({shared}) => shared.length)
-        .sort((a, b) => b.shared.length - a.shared.length)
+        .sort((a, b) => score(b.shared) - score(a.shared) || far(a.project) - far(b.project))
         .slice(0, count);
 }
 
-export const statusOf = ({status, from}: Project) =>
-    status === 'in-use' && from ? `In use since ${from}` : from ? `${statuses[status]}, ${from}` : statuses[status];
+/** What is known about its state, or nothing. */
+export function statusOf({status, from}: Project): string | undefined {
+    if (!status) return from ? `Started in ${from}` : undefined;
+    if (!from) return statuses[status];
+    if (status === 'in-use') return `In use since ${from}`;
+    return status === 'finished' ? `Finished, ${from}` : `${statuses[status]}, started in ${from}`;
+}
+export const domainsOf = ({domain}: Project) => domain.map((id) => domains[id]).join(', ');
 
-/** Everything public, for other tools and agents. */
+/** Everything on the site, for other tools and agents. */
 export const everything = () => ({
     domains, statuses, topics: topics.map(({kind, ...term}) => term), parts: parts.map(({kind, ...term}) => term), projects,
-    photos: [...photos.values()].filter(({status}) => status === 'published').map(({preview, ...rest}) => rest),
+    photos: projects.flatMap(photosOf).map(({preview, ...rest}) => rest),
 });

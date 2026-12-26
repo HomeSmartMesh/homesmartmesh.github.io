@@ -9,11 +9,56 @@ color: "#1f6fd0"
 from: 2026
 topics: [nfc, bluetooth, 3d-printing, android]
 parts: [esp32, pn532, ntag215]
-cover: nfc-whale/owl-on-the-whale
+cover: owl-on-the-whale
 facts:
   - { label: Size, value: 110 × 72 × 44 mm }
   - { label: Power, value: "2000 mAh battery, charged over USB-C" }
   - { label: Controls, value: "No screen, no buttons to learn" }
+sections:
+  - title: It began with two boards and four wires
+    text:
+      - "An ESP32-C3 and an NFC reader were enough to try the idea on the desk. The first scan showed the ID of a tag on the tiny display."
+    photos: [parts, measuring-for-the-case, first-tag-scan]
+  - title: First it was a manta
+    text:
+      - "A tag on its back, a sound from the phone: the flat manta proved that it works."
+      - "The cable was the weak point. A toy that moves around the floor should not be tied to a phone."
+    photos: [manta-figurines-and-phone]
+  - title: Inside the manta
+    text: []
+    photos: [manta-open, manta-and-tags]
+  - title: Then the cable had to go
+    text:
+      - "The second version got a battery, a charger, a switch and Bluetooth. They went into a plain test box first. When it all fitted, the box became a whale."
+    photos: [battery-version-parts, box-manta-and-whale]
+  - title: Everything moved into the belly
+    text:
+      - "The blue top closes with three screws from below, and its flat back is the stage."
+    photos: [whale-open]
+  - title: Ready to play
+    text: []
+    photos: [whale-closed, threaded-insert]
+details:
+  - title: Parts, first for the manta, then for the whale
+    table:
+      - [Board, "ESP32-C3 with 0.42-inch OLED", ESP32-C3 SuperMini]
+      - [Reader, PN532 NFC Module V3, PN532 NFC Module V3]
+      - [To the phone, USB, Bluetooth LE]
+      - [Power, From the phone, "2000 mAh LiPo, USB-C charger, 5 V boost board"]
+      - [Tags, NTAG215 stickers, NTAG215 stickers]
+  - title: Wiring, first for the manta, then for the whale
+    text:
+      - "Set the small switch on the PN532 to I²C, 1 ON and 2 OFF, while the power is off."
+      - "Measure first. PN532 modules differ. Before connecting SDA and SCL, check that both lines idle at 3.3 V. The pins of the ESP32-C3 are not made for 5 V."
+    table:
+      - [GND, GND, GND]
+      - [VCC, 5V, 3V3]
+      - [SDA, GPIO0, GPIO4]
+      - [SCL, GPIO1, GPIO3]
+  - title: Printed shell
+    text:
+      - "Two parts, modelled in code. The blue top prints with its rim on the bed, so the outside stays smooth and most supports are hidden inside. The white belly prints on its floor without supports."
+      - "Three M3 screws go in from below, into brass inserts pressed into the top. The flat back is about 53 × 40 mm."
 links:
   - { title: Reader firmware, url: "https://github.com/ESP32Home/nfc-reader" }
   - { title: Android app, url: "https://github.com/ESP32Home/nfc-reader-android" }

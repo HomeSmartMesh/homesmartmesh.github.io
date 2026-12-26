@@ -1,0 +1,59 @@
+---
+import Moment from '../components/Moment.astro';
+---
+<Moment title="Try the first rule">
+    <Fragment slot="text">
+        <p>Open the window and see what the radiator does. This is a small model of the rule, not a view into the real home.</p>
+    </Fragment>
+    <div id="room">
+        <svg viewBox="0 0 640 330" role="img" aria-label="A room with a window and a radiator below it">
+            <path d="M0 270h640v60H0z" fill="#b98f63" /><path d="M0 0h640v270H0z" fill="var(--wall)" /><path d="M0 266h640v6H0z" fill="#fff" fill-opacity=".75" />
+            <rect x="215" y="26" width="210" height="140" fill="#fff" /><rect x="225" y="36" width="190" height="120" fill="#a9d3ee" />
+            <circle cx="385" cy="66" r="13" fill="#fff6c9" /><path d="M225 156c30-34 58-30 82-12 26-26 66-34 108 0v12z" fill="#7fae7b" />
+            <g class="air" fill="none" stroke="#5aa3cf" stroke-width="4" stroke-linecap="round"><path d="M250 76c40-16 60 14 100 0" /><path d="M262 104c40-16 60 14 100 0" /><path d="M250 132c40-16 60 14 100 0" /></g>
+            <g class="wing"><path d="M225 36h190v120H225z" fill="#d8eefb" fill-opacity=".45" stroke="#fff" stroke-width="10" /><path d="M400 88v18" stroke="#8b9094" stroke-width="6" stroke-linecap="round" /></g>
+            <g class="heat" fill="none" stroke="#e8663c" stroke-width="4" stroke-linecap="round"><path d="M260 190c-7-8 7-12 0-20" /><path d="M320 190c-7-8 7-12 0-20" /><path d="M380 190c-7-8 7-12 0-20" /></g>
+            <g class="radiator">{Array.from({length: 11}, (_, i) => <rect x={222 + i * 18} y="196" width="14" height="60" rx="5" />)}</g>
+            <path d="M420 226h14" stroke="#8b9094" stroke-width="5" /><rect x="432" y="214" width="30" height="24" rx="5" fill="#fff" stroke="#c9cdcf" /><circle class="lamp" cx="447" cy="226" r="4" />
+        </svg>
+        <div class="panel">
+            <dl>
+                <div><dt>Window</dt><dd data-shut="closed" data-open="open">closed</dd></div>
+                <div><dt>Valve</dt><dd data-shut="35% open" data-open="closed">35% open</dd></div>
+                <div><dt>Heating</dt><dd data-shut="on, target 21 °C" data-open="paused, the target is remembered">on, target 21 °C</dd></div>
+            </dl>
+            <button type="button" aria-pressed="false" hidden>Open the window</button>
+        </div>
+    </div>
+</Moment>
+
+<script>
+    const room = document.querySelector<HTMLElement>('#room')!;
+    const button = room.querySelector('button')!;
+    button.onclick = () => {
+        const open = room.classList.toggle('open');
+        button.setAttribute('aria-pressed', String(open));
+        button.textContent = open ? 'Close the window' : 'Open the window';
+        room.querySelectorAll('dd').forEach((value) => (value.textContent = value.dataset[open ? 'open' : 'shut']!));
+    };
+    button.hidden = false;
+</script>
+
+<style>
+    #room { --wall: light-dark(#e9e2f3, #4c4560); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--l); align-items: center; }
+    svg { width: 100%; }
+    .wing { transform-origin: 225px 96px; transition: transform .6s ease-in-out; }
+    .open .wing { transform: scaleX(.28) skewY(-8deg); }
+    .air { opacity: 0; transition: opacity .5s .3s; }
+    .open .air { opacity: 1; }
+    .heat { transition: opacity .6s; }
+    .open .heat { opacity: 0; }
+    .radiator { fill: #f0a184; transition: fill 1.2s; }
+    .open .radiator { fill: #dfe3e6; }
+    .lamp { fill: #d9532c; }
+    .open .lamp { fill: #3d8fc4; }
+    dl { margin: 0 0 var(--m); display: grid; gap: .9rem; min-height: 11.5rem; align-content: start; }
+    dt { color: var(--soft); font-size: var(--small); }
+    dd { margin: 0; font-size: 1.35rem; font-weight: 550; line-height: 1.3; }
+    @media (max-width: 800px) { #room { grid-template-columns: 1fr; gap: var(--m); } }
+</style>

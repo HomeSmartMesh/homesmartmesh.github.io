@@ -1,0 +1,30 @@
+id: house-model
+title: House Model
+line: A real house, printed in 3D, then painted and planted by hand.
+domain: [3d-printing]
+status: finished
+level: lead
+order: 6
+color: "#8a2f3c"
+topics: [3d-printing]
+cover: model-from-the-side
+facts:
+  - { label: House, value: "Printed" }
+  - { label: Roof, value: "Ready-made plastic, painted" }
+  - { label: Paint and plants, value: "All by hand" }
+sections:
+  - title: From the screen to the table
+    text:
+      - "The house was modelled in Fusion 360 first. The printed parts are plain. Paint, ivy and flowers bring it to life."
+    photos: [cad-and-model]
+  - title: Look closer
+    text:
+      - "The balcony under the roof has its own flower boxes and a deck chair."
+    photos: [model-from-the-front, roof-balcony]
+  - title: Lift the roof
+    text:
+      - "The rooms are furnished, with desks, chairs and a spiral staircase."
+    photos: [rooms-from-above]
+links:
+  - { title: Models to print, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/house.zip" }
+  - { title: Fusion 360 file, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/house%20model%20print.f3d" }

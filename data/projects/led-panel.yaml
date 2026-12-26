@@ -1,0 +1,22 @@
+id: led-panel
+title: LED Panel
+line: A bent panel of NeoPixels that paints the desk with colour.
+domain: [electronics, smart-home]
+level: standard
+order: 9
+color: "#8b2f74"
+from: 2018
+topics: [mqtt, wifi, web-app, 3d-printing]
+parts: [neopixel, esp32]
+cover: panel-lit
+facts:
+  - { label: Control, value: "From a web page, over MQTT" }
+  - { label: Base, value: "Its own power supply" }
+sections:
+  - title: The power supply is the stand
+    text:
+      - "Printed brackets hold the metal power supply and turn it into the base of the panel."
+    photos: [printed-feet]
+links:
+  - { title: Firmware, url: "https://github.com/HomeSmartMesh/esp32_iot/tree/master/rgb_led" }
+  - { title: Project log, url: "https://hackaday.io/project/162825-neopixels-animations-on-esp32-mqtt-json-webapp" }

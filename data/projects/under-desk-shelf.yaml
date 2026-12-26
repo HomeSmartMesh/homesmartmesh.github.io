@@ -1,0 +1,19 @@
+id: under-desk-shelf
+title: Under-desk Shelf
+line: A shelf that hangs from the desk on steel legs and printed joints.
+domain: [3d-printing]
+level: standard
+order: 12
+color: "#6a4632"
+topics: [3d-printing]
+cover: shelf-under-the-desk
+facts:
+  - { label: Legs, value: "Square steel tubes, 25 × 25 × 500 mm" }
+  - { label: Screws, value: "M10 × 40 mm" }
+sections:
+  - title: One joint does the work
+    text:
+      - "Each printed joint sits on the end of a steel leg and carries an edge of the shelf. An M10 screw ties them together."
+    photos: [joint-in-place, joint-and-screws]
+links:
+  - { title: Joint to print, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/pc_platform.stl" }

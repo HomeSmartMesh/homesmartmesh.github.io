@@ -1,0 +1,34 @@
+id: simple-mesh-sensortag
+title: Simple Mesh SensorTag
+line: A small sensor in a printed case that speaks its own radio protocol.
+domain: [electronics, smart-home]
+status: retired
+level: standard
+order: 15
+color: "#22559c"
+from: 2018
+topics: [simple-mesh, low-power, 3d-printing]
+parts: [nrf52832, bme280]
+cover: tag-in-its-case
+facts:
+  - { label: Measures, value: "Light, temperature, humidity and pressure" }
+  - { label: Asleep, value: "22 µA with its sensors" }
+  - { label: Battery, value: "CR2032 or CR2477 coin cell" }
+sections:
+  - title: The same board, front and back
+    text:
+      - "The BME280 measures the air and the MAX44009 the light. Two holes in the case let both of them do their work."
+    photos: [three-boards]
+details:
+  - title: Simple Mesh
+    text:
+      - "Simple Mesh is a radio network made for these projects, on nRF52 chips. A sensor wakes up, sends its values and sleeps again. There is no pairing. The network was tested with 300 packets per second and ran at home from 2018 for about seven years."
+  - title: Where the power went
+    table:
+      - [Clock and memory, "9.6 µA"]
+      - [With the sensors, "22 µA"]
+      - [Before a fix for the sensor bus, "470 µA"]
+      - [With text output, "500 µA"]
+links:
+  - { title: Board and firmware, url: "https://github.com/nRFMesh/nRF52_Mesh" }
+  - { title: Case to print, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/nrf/nrf52832_sensortag.stl" }

@@ -1,0 +1,43 @@
+id: indoor-positioning
+title: Indoor Positioning
+line: Radio modules in the corners of a room show where a tag is.
+domain: [electronics]
+level: standard
+order: 8
+color: "#6b4a12"
+from: 2021
+topics: [ultra-wideband, simple-mesh, 3d-printing]
+parts: [dwm1001, nrf52832]
+cover: anchor-with-battery
+facts:
+  - { label: Kit, value: "MDEK1001 with twelve identical modules" }
+  - { label: Measures, value: "How long the radio signal travels" }
+  - { label: Precision, value: "10 cm, according to the maker of the chip" }
+sections:
+  - title: Twelve modules in one box
+    text:
+      - "Any of them can be an anchor with a fixed place, or the tag that moves."
+    photos: [kit-unpacked]
+  - title: Four anchors and one tag
+    text:
+      - "The anchors stand in the corners. The app of the kit draws the tag between them."
+    photos: [tag-and-map]
+  - title: Then with custom software
+    text:
+      - "The radio only measures distances. The position is calculated from them. So this project moved the calculation to a server, where different methods can be tried in Python."
+      - "An oscilloscope shows how long one distance measurement takes, step by step."
+    photos: [measuring-the-timing]
+details:
+  - title: How the pieces talk
+    text:
+      - "Every module has two radios. Ultra-wideband measures, and Simple Mesh carries the commands and results. That way the server can still reach a module when its measurement fails."
+  - title: On the module
+    table:
+      - [Distance radio, "DW1000"]
+      - [Processor, "nRF52832"]
+      - [Motion sensor, "LIS2DH12"]
+      - [Battery, "Rechargeable 18650 in a printed box"]
+links:
+  - { title: Module firmware, url: "https://github.com/nRFMesh/sdk-uwb-zephyr" }
+  - { title: Python tools, url: "https://github.com/HomeSmartMesh/mesh_position" }
+  - { title: Battery box model, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/DWM1001-Dev-3dprint-18650.f3d" }

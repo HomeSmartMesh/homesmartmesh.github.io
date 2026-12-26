@@ -1,40 +1,17 @@
 ---
-import Facts from '../../components/Facts.astro';
-import Links from '../../components/Links.astro';
 import Related from '../../components/Related.astro';
-import Picture from '../../components/Picture.astro';
+import Story from '../../components/Story.astro';
 import Page from '../../layouts/Page.astro';
-import {photo, projects} from '../../lib/db';
+import {coverOf, projects} from '../../lib/db';
 import {pictureUrl} from '../../lib/pictures';
 
 export const getStaticPaths = () => projects.map((project) => ({params: {id: project.id}, props: {project}}));
 
-/** A project with a file in src/stories has its own composition. All others are made from their data. */
-const stories = import.meta.glob<{default: any}>('/src/stories/*.astro', {eager: true});
 const {project} = Astro.props;
-const Story = stories[`/src/stories/${project.id}.astro`]?.default;
-const cover = project.cover && photo(project.cover);
+const cover = coverOf(project);
 ---
-<Page title={project.title} description={project.line} color={project.color} image={cover ? pictureUrl(cover, 1280) : undefined}>
-    {Story ? <Story project={project} /> : (
-        <article>
-            {cover && <Picture photo={cover} first ratio={2.2} phoneRatio={1.1} sizes="100vw" style={`view-transition-name:cover-${project.id}`} />}
-            <div>
-                <h1>{project.title}</h1>
-                <p>{project.line}</p>
-                <Facts project={project} />
-                <Links project={project} />
-                {!cover && <small>The photos of this project are still being chosen.</small>}
-            </div>
-        </article>
-    )}
+<Page title={project.title} description={project.line} color={project.color}
+    image={cover && pictureUrl(cover, cover.widths.includes(1280) ? 1280 : Math.max(...cover.widths))}>
+    <Story project={project} />
     <Related project={project} />
 </Page>
-
-<style>
-    article { background: var(--accent); color: var(--on-accent); }
-    div { display: grid; gap: var(--l); padding: var(--l) var(--edge); }
-    p { font-size: clamp(1.3rem, 2.4vw, 2rem); line-height: 1.3; margin: calc(var(--m) - var(--l)) 0 0; max-width: 26em; }
-    article :global(:focus-visible) { outline-color: #fff; }
-    small { font-size: var(--small); }
-</style>

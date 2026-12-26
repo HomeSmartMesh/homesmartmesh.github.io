@@ -1,0 +1,24 @@
+id: dongle-programmer
+title: Dongle Programmer
+line: A printed clip that programs a USB dongle without soldering.
+domain: [electronics, 3d-printing]
+level: standard
+order: 13
+color: "#28527a"
+topics: [3d-printing]
+parts: [nrf52840, spring-pins]
+cover: clip-on-the-dongle
+facts:
+  - { label: For, value: "Nordic nRF52840 dongle, PCA10059" }
+  - { label: Pins, value: "P75-E2, 1.3 mm thick and 16.5 mm long" }
+sections:
+  - title: Spring pins instead of solder
+    text:
+      - "The dongle has contacts for a programmer, but no connector. The clip holds spring pins exactly where those contacts are."
+    photos: [spring-pins]
+  - title: Three tries
+    text:
+      - "The clip went through three versions."
+    photos: [three-versions]
+links:
+  - { title: Clip to print, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/nrf/nRF52840_usb_pogo_top.zip" }

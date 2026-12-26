@@ -1,17 +1,17 @@
 ---
 import Wall from '../components/Wall.astro';
 import Page from '../layouts/Page.astro';
-import {domains, parts, photo, projects, statuses, topics, usedTerms} from '../lib/db';
+import {coverOf, domains, parts, projects, statuses, topics, usedTerms} from '../lib/db';
 import {pictureUrl} from '../lib/pictures';
 
 const inUse = <T extends string>(list: Record<T, string>, used: T[]) =>
     (Object.entries(list) as [T, string][]).filter(([id]) => used.includes(id));
 const usedDomains = inUse(domains, projects.flatMap(({domain}) => domain));
-const usedStatuses = inUse(statuses, projects.map(({status}) => status));
+const usedStatuses = inUse(statuses, projects.flatMap(({status}) => status ?? []));
 const groups = [['Parts', parts], ['Topics', topics]] as const;
-const cover = projects.find((project) => project.cover)?.cover;
+const cover = projects.map(coverOf).find(Boolean);
 ---
-<Page image={cover && pictureUrl(photo(cover), 1280)}>
+<Page image={cover && pictureUrl(cover, 1280)}>
     <h1 class="all" id="all">Things that were really built</h1>
     <form class="sentence" id="filter" aria-label="Filter projects" hidden>
         <span>Show me</span>
@@ -79,9 +79,7 @@ const cover = projects.find((project) => project.cover)?.cover;
     function change() {
         const query = new URLSearchParams(selects.filter(({value}) => value).map(({name, value}) => [name, value]));
         history.pushState(null, '', query.size ? `?${query}` : location.pathname);
-        const apply = () => draw();
-        if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(apply);
-        else apply();
+        draw();
     }
 
     form.onchange = change;

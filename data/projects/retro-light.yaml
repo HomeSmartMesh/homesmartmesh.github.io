@@ -7,13 +7,43 @@ level: lead
 order: 2
 color: "#a9530f"
 from: 2017
-topics: [mqtt, wifi, 3d-printing, android]
+topics: [mqtt, wifi, 3d-printing, android, simple-mesh]
 parts: [stm32, esp32]
+cover: switched-on
 facts:
   - { label: Bulbs, value: "Eight, each dimmed on its own" }
-  - { label: Timing, value: "An STM32 cuts the mains wave, a hundred times per second" }
-  - { label: Network, value: "An M5 Atom Lite passes the values on from MQTT" }
+  - { label: Generation, value: "The third one, since 2026" }
   - { label: Without a server, value: "Still works from the wall switch" }
+sections:
+  - title: Best when it is almost off
+    text:
+      - "A filament bulb is at its best when it is dim, because you see the wire glow. So this lamp needs a good dimmer more than it needs power."
+    photos: [first-evening]
+  - title: Two chips, two jobs
+    text:
+      - "An STM32 Blue Pill does the timing. It must be exact, a hundred times per second for eight bulbs. The waits run in the timers of the chip, so the light stays steady when a message arrives."
+      - "An ESP32 in an M5 Atom Lite knows Wi-Fi and MQTT, and nothing about light. It passes text lines to the STM32 and back."
+    photos: [first-light-on-the-desk, mains-and-sync]
+  - title: Everything disappears on top of the beam
+    text:
+      - "The boards sit in one long row, so nobody sees them from below. Printed holders keep the cable of each bulb and its connector on the rail."
+    photos: [electronics-in-one-row, cables-on-the-rail, printed-holders]
+  - title: The computer went to the lamp
+    text:
+      - "The beam hangs high, and the lamp had no update over the air. So a Raspberry Pi with a touch screen, a power bank and a programmer went up to it."
+    photos: [mobile-flasher]
+details:
+  - title: Dim first, then bright
+    text:
+      - "After the wall switch, the STM32 starts all bulbs dim on its own. When the server sees the light, it makes it brighter. If the server is down, there is still light, only less."
+  - title: Three generations
+    table:
+      - [2017, "STM32 with the Simple Mesh radio network, controlled by the wall switch, a small beacon or MQTT"]
+      - ["2020 to 2021", "New firmware with text commands, and an ESP32 for Wi-Fi instead of the radio"]
+      - [2026, "The curve in the app, and a check that the STM32 really has the new values"]
+  - title: "Warning: mains voltage"
+    text:
+      - "Half of this project is connected to the mains. It has a fuse, a relay and a real switch. Do not copy it unless you know how to work with that, and never measure it with a grounded oscilloscope without an isolated probe."
 links:
   - { title: STM32 dimmer, url: "https://github.com/STM32Libs/f103_serial_dimmer" }
   - { title: ESP32 bridge, url: "https://github.com/ESP32Home/mqtt_serial" }

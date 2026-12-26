@@ -1,0 +1,11 @@
+id: cable-clips
+title: Cable Clips
+line: Clips that lead a cable along the edge of the floor.
+domain: [3d-printing]
+level: small
+order: 19
+color: "#6b5a3a"
+topics: [3d-printing]
+cover: fan-of-clips
+intro:
+  - "Network and antenna cables cross the room from one side to the other. The clips have the shape of the floor edge, so the cables follow it all the way."

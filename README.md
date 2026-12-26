@@ -20,7 +20,7 @@ npm run check    specs, build, links and size budgets, as before each deployment
 | `data/projects/` | One file per project: facts, status, topics, parts and links |
 | `data/topics.yaml`, `data/parts.yaml` | What the filters and the topic and part pages offer |
 | `data/photos/` | Photo records, written only by the photo tool |
-| `src/stories/` | Own compositions for projects that deserve one |
+| `src/moments/` | Something to try on a project page, one file per project |
 | `src/components/`, `src/styles/` | The building blocks and the design values |
 
 ## More

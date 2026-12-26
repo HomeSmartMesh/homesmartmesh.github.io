@@ -1,0 +1,29 @@
+id: kayak-trailer
+title: Kayak Trailer
+line: Two wheels that carry the kayak to the water, then ride along behind the seat.
+domain: [3d-printing]
+level: lead
+order: 5
+color: "#1c5d99"
+topics: [3d-printing]
+cover: kayak-on-its-trailer
+facts:
+  - { label: Kit, value: "Two wheels, a tube, two supports, two spacers and screws" }
+  - { label: Fits, value: "In the kayak, behind the seat" }
+sections:
+  - title: Lift one end and walk
+    text:
+      - "The trailer carries the back of the kayak, and one person pulls it by the front."
+      - "At the water it comes apart and goes into the hatch. It never waits on the shore."
+    photos: [pulled-by-hand, behind-the-seat]
+  - title: Small enough to take along
+    text:
+      - "The printed parts are only the ones that touch the kayak. Wheels, tube and screws are ready-made."
+    photos: [all-the-parts]
+  - title: It broke first
+    text:
+      - "The first spacers carried the weight on PLA alone, and snapped. After that, the weight went onto the screw."
+      - "The supports changed too. The first shape was round, the second one follows the kayak and has a slot for the strap."
+    photos: [what-broke, first-and-second-shape, support-on-the-printer]
+links:
+  - { title: Ask for the models, url: "https://github.com/HomeSmartMesh/home-automation/discussions" }

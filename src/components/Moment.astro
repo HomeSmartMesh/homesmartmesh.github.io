@@ -1,0 +1,21 @@
+---
+/** A place on a project page where something can be tried. Text on one side, the thing itself in the default slot. */
+interface Props { title: string; dark?: boolean }
+const {title, dark = false} = Astro.props;
+---
+<section class:list={['moment', {dark}]}>
+    <div class="say"><h2>{title}</h2><slot name="text" /></div>
+    <div class="try"><slot /></div>
+</section>
+
+<style is:global>
+    .moment { padding: var(--l) var(--edge); background: var(--sheet); display: grid; gap: var(--m) var(--l); }
+    .moment.dark { background: #120f0d; color: #f3efe8; }
+    .moment .say { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem var(--l); align-items: start; }
+    .moment .say p { max-width: 34em; margin: 0 0 .7em; }
+    .moment button { background: none; border: 1.5px solid currentColor; border-radius: 4px; padding: .65rem 1rem; font-weight: 550; }
+    .moment button:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+    .moment label { display: grid; gap: .3rem; }
+    .moment input[type='range'] { width: 100%; height: 1.75rem; margin: 0; accent-color: var(--range, var(--link)); cursor: pointer; }
+    @media (max-width: 900px) { .moment .say { grid-template-columns: 1fr; } }
+</style>

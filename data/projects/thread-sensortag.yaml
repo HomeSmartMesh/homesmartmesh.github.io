@@ -1,0 +1,45 @@
+id: thread-sensortag
+title: Thread SensorTag
+line: A battery sensor on its own circuit board, for light, temperature, humidity and pressure.
+domain: [electronics, smart-home]
+status: retired
+level: standard
+order: 7
+color: "#2f5a86"
+from: 2021
+topics: [thread, low-power, mqtt, 3d-printing]
+parts: [nrf52840, ms8607, veml6030, spring-pins]
+cover: tag-in-its-adapter
+facts:
+  - { label: Radio, value: "nRF52840 on an MS88SF2 module" }
+  - { label: Versions, value: "1.0 in February and 1.1 in April 2021" }
+  - { label: Today, value: "Zigbee sensors do this job" }
+sections:
+  - title: First on a breadboard
+    text:
+      - "Before the board was designed, an nRF52840 dongle and ready-made sensor modules showed that the idea works."
+    photos: [breadboard-test]
+  - title: Then one round board
+    text:
+      - "The front holds the radio, the sensors and two buttons. The battery holder fills the back. Version 1.1 added a colour LED."
+    photos: [board-top, board-bottom]
+  - title: Programmed without solder
+    text:
+      - "A printed adapter presses spring pins onto the contacts of the board. A J-Link programmer does the rest."
+    photos: [programming-the-tag]
+details:
+  - title: On the board
+    table:
+      - [Radio module, "MS88SF2 with nRF52840"]
+      - [Light, "VEML6030, address 0x48"]
+      - ["Humidity, pressure, temperature", "MS8607, addresses 0x40 and 0x76"]
+      - [Sensor bus, "SCL on P1.13, SDA on P1.15"]
+      - [Buttons, "Reset on P0.18, user button on P1.09"]
+      - [Colour LED, "P0.04, P0.06 and P0.08, from version 1.1"]
+  - title: Software
+    text:
+      - "The firmware is based on Zephyr and OpenThread. The tag wakes up, sends its values to all listeners and sleeps again. A Raspberry Pi passes them on to MQTT."
+links:
+  - { title: Board design, url: "https://github.com/HomeSmartMesh/nrf52_thread_sensortag" }
+  - { title: Firmware, url: "https://github.com/HomeSmartMesh/sdk-hsm-sensortag" }
+  - { title: Adapter to print, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/thread4_lower.stl" }

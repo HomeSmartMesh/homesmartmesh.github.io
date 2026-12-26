@@ -1,0 +1,11 @@
+id: charging-cable-holder
+title: Charging Cable Holder
+line: The cables wait at the edge of the table instead of falling behind it.
+domain: [3d-printing]
+level: small
+order: 21
+color: "#9a2f33"
+topics: [3d-printing]
+cover: cables-in-place
+intro:
+  - "One printed bar with a slot for each cable."

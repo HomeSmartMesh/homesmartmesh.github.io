@@ -1,9 +1,15 @@
-- { id: nfc, title: NFC, line: Reading a small tag by touch. }
-- { id: bluetooth, title: Bluetooth, line: Short messages between a device and a phone. }
-- { id: android, title: Android, line: Apps made for one home. }
 - { id: 3d-printing, title: 3D printing, line: "Cases, holders and shapes that can't be bought." }
+- { id: android, title: Android, line: Apps made for one home. }
+- { id: bluetooth, title: Bluetooth, line: Short messages between a device and a phone. }
+- { id: low-power, title: Low power, line: Devices that sleep almost all the time to save their battery. }
 - { id: mqtt, title: MQTT, line: The message broker that connects devices and programs. }
+- { id: nfc, title: NFC, line: Reading a small tag by touch. }
+- { id: ros2, title: ROS 2, line: The software framework of the robot. }
+- { id: simple-mesh, title: Simple Mesh, line: "A radio network made for these projects, on nRF52 chips, in use from 2018 for about seven years." }
+- { id: slam, title: SLAM, line: Drawing a map while finding the way in it. }
+- { id: solar, title: Solar, line: Small devices that charge their battery from light. }
+- { id: thread, title: Thread, line: A low-power radio network that speaks IPv6. }
+- { id: ultra-wideband, title: Ultra-wideband, line: Radio that measures the distance between two devices. }
+- { id: web-app, title: Web app, line: Tools that run in the browser. }
 - { id: wifi, title: Wi-Fi, line: Devices in the home network. }
 - { id: zigbee, title: Zigbee, line: Battery sensors and valves in a mesh. }
-- { id: ros2, title: ROS 2, line: The software framework of the robot. }
-- { id: slam, title: SLAM, line: Drawing a map while finding the way in it. }

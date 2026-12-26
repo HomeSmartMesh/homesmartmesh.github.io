@@ -1,0 +1,20 @@
+id: motor-test-bench
+title: Motor Test Bench
+line: A printed stand that measures exactly how a motor turns.
+domain: [electronics, 3d-printing]
+level: small
+order: 17
+color: "#434a54"
+from: 2019
+topics: [3d-printing, simple-mesh]
+parts: [nrf52832]
+cover: motor-meets-encoder
+facts:
+  - { label: Motor, value: "Brushless" }
+  - { label: Encoder, value: "Optical, 600 pulses per turn" }
+  - { label: Sends, value: "Position and time by radio" }
+intro:
+  - "The motor and the encoder share one shaft. An nRF52832 records the position with an exact time and sends it over Simple Mesh."
+links:
+  - { title: Encoder firmware, url: "https://github.com/nRFMesh/nRF52_Mesh/tree/master/applications/05_rotary_decoder" }
+  - { title: Motor firmware, url: "https://github.com/nRFMesh/nRF52_Mesh/tree/master/applications/06_bldc_52832" }

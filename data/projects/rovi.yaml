@@ -6,13 +6,49 @@ status: building
 level: lead
 order: 4
 color: "#0b6b45"
+from: 2025
 topics: [ros2, slam]
 parts: [raspberry-pi-5, rplidar-a1, astra-stereo-s-u3]
+cover: rovi-with-controller
 facts:
-  - { label: Drive, value: "Mecanum wheels, so it can also move sideways" }
-  - { label: Software, value: "ROS 2 Jazzy on Ubuntu 24" }
-  - { label: Works, value: "Driving by joystick, mapping, and driving to a goal" }
-  - { label: Next, value: "Avoiding obstacles with the depth camera" }
+  - { label: Name, value: "Short for Room View Bot" }
+  - { label: Chassis, value: "Yahboom Rosmaster X3 Plus with mecanum wheels" }
+  - { label: Software, value: "ROS 2 Jazzy on Ubuntu 24, without Docker" }
+sections:
+  - title: From a box of plates to a robot
+    text:
+      - "The chassis comes as plates, motors and four mecanum wheels. Each function was tested alone with small Python scripts first, then with a joystick, and only then with ROS 2."
+    photos: [parts-unpacked, chassis-assembled]
+  - title: Then it got its senses
+    text:
+      - "The RPLidar A1 looks around in a circle and measures the distance to the walls. The Orbbec Astra Stereo S U3 sees depth in front of the robot."
+      - "Both connect by USB to a Raspberry Pi 5 between the metal plates."
+    photos: [lidar-camera-and-hub, computer-between-the-decks]
+  - title: Two batteries for a longer drive
+    text:
+      - "The 12 V battery moves the motors. A separate 20000 mAh power bank feeds the Raspberry Pi and everything on USB."
+    photos: [power-test-on-the-bench]
+  - title: It draws the map while it drives
+    text:
+      - "Red is what the lidar sees right now. From that, Rovi builds the map, finds itself in it and plans the way to its goal. The joystick can always take over."
+    photos: [map-while-driving]
+  - title: Close up
+    text: []
+    photos: [mecanum-wheel, tower-on-the-chassis]
+details:
+  - title: Stages
+    table:
+      - [Done, "Driving with a joystick"]
+      - [Done, "Drawing a map with the lidar"]
+      - [Done, "Driving to a goal while mapping"]
+      - [Next, "Avoiding obstacles with the depth camera"]
+      - [Later, "Stereo camera for looking around from far away in virtual reality"]
+      - [Later, "Talking with it"]
+  - title: Power on USB
+    text:
+      - "A Raspberry Pi 5 could draw 5 A at 5 V, and the power bank delivers 4.5 A. A powered USB hub covers the difference. Without its USB devices, the Pi runs at about 3 W when idle."
 links:
   - { title: ROS 2 workspace, url: "https://github.com/Roblibs/rovi_ros_ws" }
-  - { title: Video of mapping and driving, url: "https://youtu.be/TfBXTf1QenI" }
+  - { title: Control board tests, url: "https://github.com/Roblibs/rovi_control_board" }
+  - { title: "Video: mapping and driving", url: "https://youtu.be/TfBXTf1QenI" }
+  - { title: "Video: moving sideways", url: "https://youtu.be/-Qnhs4Jbu7k" }

@@ -1,0 +1,76 @@
+---
+import Moment from '../components/Moment.astro';
+import {cells, scatter} from '../lib/voronoi';
+
+// The same first picture at every build.
+let state = 7;
+const random = () => (state = (state * 16807) % 2147483647) / 2147483647;
+const first = cells(scatter(80, random), 7);
+---
+<Moment title="Make your own cells">
+    <Fragment slot="text">
+        <p>Every cell holds the points that are closest to its seed. Move over the disc and one more seed follows you. Tap to leave it there.</p>
+    </Fragment>
+    <div id="cells">
+        <svg viewBox="0 0 400 400" role="img" aria-label="A disc filled with rounded cells">{first.map((d) => <path d={d} />)}</svg>
+        <form hidden>
+            <label>Number of cells<input type="range" name="count" min="8" max="160" value="80" /></label>
+            <label>Gap between them<input type="range" name="gap" min="0" max="20" step=".5" value="7" /></label>
+            <button type="button">New cells</button>
+        </form>
+    </div>
+</Moment>
+
+<script>
+    import {cells, scatter, type Point} from '../lib/voronoi';
+    const box = document.querySelector<HTMLElement>('#cells')!;
+    const svg = box.querySelector('svg')!;
+    const form = box.querySelector('form')!;
+    const [count, gap] = form.querySelectorAll('input');
+    let seeds = scatter(Number(count.value));
+    let guest: Point | null = null;
+    let waiting = false;
+
+    function draw() {
+        if (waiting) return;
+        waiting = true;
+        requestAnimationFrame(() => {
+            waiting = false;
+            const paths = cells(guest ? [...seeds, guest] : seeds, Number(gap.value));
+            while (svg.children.length < paths.length) svg.append(document.createElementNS(svg.namespaceURI, 'path'));
+            while (svg.children.length > paths.length) svg.lastChild!.remove();
+            paths.forEach((d, i) => {
+                svg.children[i].setAttribute('d', d);
+                svg.children[i].classList.toggle('guest', Boolean(guest) && i === seeds.length);
+            });
+        });
+    }
+    const place = ({clientX, clientY}: PointerEvent): Point | null => {
+        const {left, top, width} = svg.getBoundingClientRect();
+        const point: Point = [((clientX - left) / width) * 400, ((clientY - top) / width) * 400];
+        return Math.hypot(point[0] - 200, point[1] - 200) < 192 ? point : null;
+    };
+    svg.onpointermove = (event) => { guest = place(event); draw(); };
+    svg.onpointerleave = () => { guest = null; draw(); };
+    svg.onclick = (event) => {
+        const point = place(event as PointerEvent);
+        if (point) seeds.push(point);
+        guest = null;
+        draw();
+    };
+    count.oninput = () => { seeds = scatter(Number(count.value)); draw(); };
+    gap.oninput = draw;
+    form.querySelector('button')!.onclick = () => { seeds = scatter(Number(count.value)); draw(); };
+    form.hidden = false;
+    draw();
+</script>
+
+<style>
+    #cells { display: grid; grid-template-columns: minmax(0, 34rem) minmax(0, 20rem); gap: var(--l); align-items: center; }
+    svg { width: 100%; cursor: crosshair; }
+    svg :global(path) { fill: light-dark(#8a4a25, #d08a5c); }
+    svg :global(.guest) { fill: light-dark(#1b62ba, #84b6f5); }
+    form { display: grid; gap: var(--m); justify-items: start; }
+    label { width: 100%; }
+    @media (max-width: 800px) { #cells { grid-template-columns: 1fr; gap: var(--m); } }
+</style>

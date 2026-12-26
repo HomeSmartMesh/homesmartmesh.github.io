@@ -5,7 +5,7 @@ import {href} from '../site';
 const {project} = Astro.props as {project: Project};
 ---
 <dl>
-    <div><dt>Status</dt><dd>{statusOf(project)}</dd></div>
+    {statusOf(project) && <div><dt>Status</dt><dd>{statusOf(project)}</dd></div>}
     {project.facts.map(({label, value}) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
     <div>
         <dt>Made with</dt>

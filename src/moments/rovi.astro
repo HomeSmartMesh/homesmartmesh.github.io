@@ -1,0 +1,73 @@
+---
+import Moment from '../components/Moment.astro';
+
+/** Name, arrow, sideways, forward, turn. */
+const moves = [
+    ['Forward and left', '↖', -1, 1, 0], ['Forward', '↑', 0, 1, 0], ['Forward and right', '↗', 1, 1, 0],
+    ['Left', '←', -1, 0, 0], ['Turn', '↻', 0, 0, 1], ['Right', '→', 1, 0, 0],
+    ['Back and left', '↙', -1, -1, 0], ['Back', '↓', 0, -1, 0], ['Back and right', '↘', 1, -1, 0],
+] as const;
+const wheels = [['front left', 66, 62, 1], ['front right', 194, 62, -1], ['back left', 66, 178, -1], ['back right', 194, 178, 1]] as const;
+---
+<Moment title="Sideways, without turning first">
+    <Fragment slot="text">
+        <p>The rollers on a mecanum wheel sit at an angle. When the four wheels turn in different directions, their pushes add up to any movement. Pick one and watch the wheels.</p>
+    </Fragment>
+    <div id="drive">
+        <svg viewBox="0 0 260 240" role="img" aria-label="The robot from above, with four mecanum wheels">
+            <g class="robot">
+                <rect x="84" y="34" width="92" height="172" rx="8" fill="#0b6b45" /><rect x="96" y="48" width="68" height="144" rx="5" fill="#0f8557" />
+                <circle cx="130" cy="84" r="22" fill="#15191b" /><circle cx="130" cy="84" r="7" fill="#d8362f" /><path d="M112 40h36v9h-36z" fill="#15191b" />
+                {wheels.map(([name, x, y, slant]) => (
+                    <g class="wheel" data-name={name}>
+                        <rect x={x - 16} y={y - 34} width="32" height="68" rx="5" fill="#23292c" stroke="#8d979b" stroke-opacity=".55" />
+                        <path d={[-22, -8, 6, 20].map((dy) => `M${x - 11} ${y + dy + slant * 7}L${x + 11} ${y + dy - slant * 7}`).join('')} stroke="#8d979b" stroke-width="5" stroke-linecap="round" />
+                        <path class="arrow" d={`M${x + (x < 130 ? -32 : 32)} ${y + 22}v-44m-8 9 8-10 8 10`} style={`transform-origin:${x + (x < 130 ? -32 : 32)}px ${y}px`} />
+                    </g>
+                ))}
+            </g>
+        </svg>
+        <div class="pad" hidden>
+            {moves.map(([name, arrow, side, ahead, turn]) => <button type="button" aria-label={name} aria-pressed="false" data-side={side} data-ahead={ahead} data-turn={turn}>{arrow}</button>)}
+        </div>
+        <p id="wheels" role="status"></p>
+    </div>
+</Moment>
+
+<script>
+    const drive = document.querySelector<HTMLElement>('#drive')!;
+    const robot = drive.querySelector<SVGGElement>('.robot')!;
+    const wheels = [...drive.querySelectorAll<SVGGElement>('.wheel')];
+    const pad = drive.querySelector<HTMLElement>('.pad')!;
+    const buttons = [...pad.querySelectorAll('button')];
+
+    function go(button: HTMLButtonElement) {
+        const [side, ahead, turn] = [button.dataset.side, button.dataset.ahead, button.dataset.turn].map(Number);
+        // How a mecanum drive mixes a movement: front left, front right, back left, back right.
+        const speeds = [ahead + side + turn, ahead - side - turn, ahead - side + turn, ahead + side - turn].map(Math.sign);
+        wheels.forEach((wheel, i) => (wheel.dataset.turns = ['back', 'still', 'forward'][speeds[i] + 1]));
+        robot.style.transform = `translate(${side * 14}px, ${-ahead * 14}px) rotate(${turn * 24}deg)`;
+        buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+        const list = (way: string) => wheels.filter(({dataset}) => dataset.turns === way).map(({dataset}) => dataset.name).join(' and ');
+        const all = (way: string) => wheels.every(({dataset}) => dataset.turns === way);
+        drive.querySelector('#wheels')!.textContent = `${button.ariaLabel}: ` + (all('forward') ? 'all wheels turn forward.' : all('back') ? 'all wheels turn back.'
+            : [['forward', 'forward'], ['back', 'back'], ['still', 'not at all']].filter(([way]) => list(way)).map(([way, say]) => `${list(way)} ${say}`).join(', ') + '.');
+    }
+    buttons.forEach((button) => (button.onclick = () => go(button)));
+    pad.hidden = false;
+    go(buttons.find(({ariaLabel}) => ariaLabel === 'Right')!);
+</script>
+
+<style>
+    #drive { display: grid; grid-template-columns: minmax(0, 26rem) auto; gap: var(--m) var(--l); align-items: center; justify-content: start; }
+    svg { width: 100%; overflow: visible; }
+    .robot { transform-origin: 130px 120px; transition: transform var(--slow); }
+    .arrow { fill: none; stroke: light-dark(#0b6b45, #63d6a1); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--slow), opacity var(--quick); opacity: 0; }
+    :global([data-turns='forward']) .arrow, :global([data-turns='back']) .arrow { opacity: 1; }
+    :global([data-turns='back']) .arrow { transform: rotate(180deg); stroke: light-dark(#c2410c, #ff9d66); }
+    .pad { display: grid; grid-template-columns: repeat(3, 4rem); gap: .4rem; }
+    .pad button { height: 4rem; font-size: 1.6rem; padding: 0; }
+    .pad [aria-pressed='true'] { background: #0b6b45; border-color: #0b6b45; color: #fff; }
+    #wheels { grid-column: 1 / -1; margin: 0; min-height: 3.2em; max-width: 40em; }
+    @media (max-width: 700px) { #drive { grid-template-columns: 1fr; justify-items: center; } svg { max-width: 17rem; } #wheels { justify-self: start; } }
+</style>

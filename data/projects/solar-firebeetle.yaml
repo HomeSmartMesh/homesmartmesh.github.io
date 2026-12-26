@@ -1,0 +1,26 @@
+id: solar-firebeetle
+title: Solar FireBeetle
+line: A small ESP32 board that runs from a solar panel and a battery.
+domain: [electronics]
+level: standard
+order: 16
+color: "#5d5212"
+from: 2021
+topics: [solar, low-power, wifi, mqtt]
+parts: [esp32]
+cover: charging
+facts:
+  - { label: Board, value: "DFRobot FireBeetle ESP32" }
+  - { label: Deep sleep, value: "10 µA, according to the maker" }
+  - { label: Sends, value: "Its battery voltage, over MQTT" }
+sections:
+  - title: Many small boards
+    text:
+      - "Between the panel and the ESP32 sits a solar charger board. A current sensor shows what really flows."
+    photos: [boards-side-by-side]
+details:
+  - title: Two traps with this board
+    text:
+      - "The two resistors for measuring the battery were not fitted, so they need solder bridges. The pin for that also gets in the way of Wi-Fi, so the program measures first and connects after."
+links:
+  - { title: Program, url: "https://github.com/ESP32Home/firebeetle_solar_small" }

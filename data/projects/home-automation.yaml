@@ -7,14 +7,47 @@ level: lead
 order: 3
 color: "#4a3a8c"
 from: 2018
-topics: [zigbee, mqtt, wifi, android]
-parts: []
+topics: [zigbee, mqtt, wifi, android, 3d-printing, web-app]
+parts: [aqara-switch, hue]
+cover: heating-on-the-wall
 facts:
   - { label: Heating, value: "Pauses while a window is open" }
   - { label: Bathroom fan, value: "Follows the light and the humidity" }
-  - { label: Health, value: "Shows weak batteries and silent sensors" }
-  - { label: Access, value: "App, web page, 3D view and AI agents on one API, no cloud needed" }
+  - { label: Standby power, value: "The PC socket switches itself off after seven minutes below 10 W" }
+  - { label: Cloud, value: "None needed" }
+sections:
+  - title: One line for every room
+    text:
+      - "Most of it works without anyone touching a screen. For the rest there is an Android app with rooms, heating, lights and sockets."
+      - "It also shows which battery is empty and which sensor went silent."
+    photos: [app-home-screen, app-heating]
+  - title: The lamps are where they really are
+    text:
+      - "The 3D view shows the rooms as a model in the browser. App, web page, 3D view and AI agents all use the same API on a server at home, so they see the same state."
+    photos: [home-in-3d]
+  - title: Buttons that look like they belong
+    text:
+      - "Printed frames and holders make ready-made switches fit the wall and the furniture."
+    photos: [hue-dimmer-cover, fan-button]
+details:
+  - title: Sent is not done
+    text:
+      - "A command counts as done when the device confirms it, not when it was sent. A battery valve can sleep and miss the message, so the server repeats it until the valve reports the new target."
+  - title: What goes wrong
+    table:
+      - ["A radiator valve heats on its own", "The Eurotronic Spirit can report closed while the radiator is hot. A second sensor on the radiator notices it."]
+      - ["A valve disappears", "Its display looks normal, but its radio is off. Only taking out the batteries helped."]
+      - ["A sensor changes its parent", "You pair it next to a good socket, and later it talks through a weak one in another room."]
+      - ["The battery says 100%", "Many coin cell sensors show 100% until they almost die. The age of the last message says more."]
+  - title: How it got here
+    table:
+      - [2018, "Python and Node.js scripts on a Raspberry Pi, with sensors on a radio network of its own, Simple Mesh"]
+      - [2019, "The rooms as a 3D model in the browser"]
+      - [2021, "Battery sensors with Thread"]
+      - [2022, "First version of the web page that still runs today"]
+      - [2026, "One API for everything, the Android app, and access for AI agents. Zigbee took over from Thread"]
 links:
   - { title: "Server, API and rules", url: "https://github.com/HomeSmartMesh/home-automation" }
   - { title: Android app, url: "https://github.com/HomeSmartMesh/home-console" }
+  - { title: Web page, url: "https://github.com/MicroWebStacks/astro-home-control" }
   - { title: 3D view, url: "https://github.com/HomeSmartMesh/smart_home_3d_webapp" }

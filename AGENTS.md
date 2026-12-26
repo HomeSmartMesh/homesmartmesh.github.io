@@ -7,7 +7,8 @@
   `homesmartmesh.github.io` or `astro-huge-doc`. The old site is a source of facts and photos only.
 - Website content is never Markdown. Markdown is only for specs, changes and agent files.
 - A new project is one file in `data/projects/`. That alone gives it a tile, a page and its filters. A project
-  with a story to tell gets its own composition in `src/stories/<id>.astro`.
+  with a story gets `sections` with photos and `details` in the same file.
+- Something to try on a page goes into `src/moments/<id>.astro`. It must also make sense without JavaScript.
 - Use a photo by its id through `Picture` or `Shot`. The build refuses photos that are not published.
 - Make links with `href()` from `src/site.ts`, because the site lives under a sub-path.
 - Run `npm run check` before a push to `main`. A push to `main` deploys the site.

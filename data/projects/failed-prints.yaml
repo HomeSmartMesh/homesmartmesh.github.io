@@ -1,0 +1,11 @@
+id: failed-prints
+title: Failed Prints
+line: Every good print has a pile of failed ones behind it.
+domain: [3d-printing]
+level: small
+order: 23
+color: "#555555"
+topics: [3d-printing]
+cover: failed-prints
+intro:
+  - "A table full of prints that did not make it."

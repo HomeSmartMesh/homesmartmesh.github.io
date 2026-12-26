@@ -1,0 +1,25 @@
+id: wall-switch-cover
+title: Wall Switch Cover
+line: A printed frame puts a smart switch on top of the old one.
+domain: [smart-home, 3d-printing]
+level: standard
+order: 11
+color: "#4f5a2a"
+topics: [zigbee, 3d-printing]
+parts: [aqara-switch, hue]
+cover: cover-on-the-wall
+facts:
+  - { label: Switch, value: "Wireless Aqara switch" }
+  - { label: Controls, value: "Philips Hue lamps" }
+sections:
+  - title: The lamp should keep its power
+    text:
+      - "A smart lamp without power can't be reached. So the old switch stays on, out of sight, and nobody turns it off by habit."
+    photos: [the-old-switch]
+  - title: In the colour of the room
+    text:
+      - "The same frame, printed in cream, grey, white and black."
+    photos: [frames-in-four-colours]
+links:
+  - { title: Frame for one switch, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/switch_cover_switch.stl" }
+  - { title: Frame for switch and socket, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/wall_switch_double.stl" }

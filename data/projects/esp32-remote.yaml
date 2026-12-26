@@ -1,0 +1,31 @@
+id: esp32-remote
+title: ESP32 Remote
+line: Two buttons and a display that set the heating of a room.
+domain: [smart-home, electronics]
+level: standard
+order: 10
+color: "#35606e"
+from: 2020
+topics: [mqtt, wifi, low-power, 3d-printing]
+parts: [esp32, ttgo-t-display]
+cover: remote-switched-on
+facts:
+  - { label: Display, value: "1.14 inch, 135 × 240 pixels" }
+  - { label: Battery, value: "380 mAh, rechargeable" }
+  - { label: Sleep, value: "Wakes up when a button is pressed" }
+sections:
+  - title: Three things in a slim case
+    text:
+      - "The TTGO T-Display already has the ESP32, the display, two buttons and a charger. It only needed a battery and a case."
+    photos: [remote-parts]
+  - title: It took ten attempts
+    text:
+      - "A case that small has no room for errors. Every print showed what to change in the next one."
+    photos: [ten-attempts]
+details:
+  - title: On the display
+    text:
+      - "Target temperature, current temperature, the temperature of the radiator metal, the hot water flow, and a request that is still on its way."
+links:
+  - { title: Firmware, url: "https://github.com/ESP32Home/t-display_controller" }
+  - { title: Case to print, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/esp32_remote.zip" }

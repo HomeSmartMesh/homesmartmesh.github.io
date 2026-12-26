@@ -1,0 +1,27 @@
+---
+import type {Photo} from '../lib/db';
+import Shot from './Shot.astro';
+
+/** Photos next to each other at the same height, whatever their shapes. On a phone they stand below each other. */
+interface Props {
+    photos: Photo[];
+    /** Share of the page width this row gets, from 0 to 1. */
+    share?: number;
+}
+const {photos, share = 1} = Astro.props;
+const shape = ({width, height}: Photo) => width / height;
+const total = photos.reduce((sum, photo) => sum + shape(photo), 0);
+---
+<div class="shots">
+    {photos.map((photo) => (
+        <div style={`flex-grow:${shape(photo).toFixed(3)}`}>
+            <Shot photo={photo} sizes={`(max-width: 900px) 100vw, ${Math.ceil((shape(photo) / total) * share * 100)}vw`} />
+        </div>
+    ))}
+</div>
+
+<style>
+    .shots { display: flex; gap: var(--gap); }
+    .shots > div { flex-basis: 0; }
+    @media (max-width: 900px) { .shots { flex-direction: column; } }
+</style>

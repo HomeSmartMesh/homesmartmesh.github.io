@@ -1,0 +1,24 @@
+---
+import type {Project} from '../lib/db';
+const {details} = Astro.props as {details: Project['details']};
+---
+<div>
+    {details.map(({title, text, table}) => (
+        <details>
+            <summary>{title}</summary>
+            {text.map((line) => <p>{line}</p>)}
+            {table.length > 0 && <table><tbody>{table.map(([name, ...cells]) => <tr><th scope="row">{name}</th>{cells.map((cell) => <td>{cell}</td>)}</tr>)}</tbody></table>}
+        </details>
+    ))}
+</div>
+
+<style>
+    details { border-top: 1px solid #ffffff40; }
+    details:last-of-type { border-bottom: 1px solid #ffffff40; }
+    summary { cursor: pointer; padding: 1rem 0; font-size: var(--title-3); font-weight: 550; }
+    p, table { margin-bottom: 1.25rem; }
+    p { max-width: 44em; }
+    table { border-collapse: collapse; width: 100%; max-width: 60rem; }
+    th, td { text-align: left; padding: .5rem 1rem .5rem 0; vertical-align: top; border-bottom: 1px solid #ffffff24; }
+    th { font-weight: 550; width: 32%; }
+</style>

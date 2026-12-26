@@ -1,0 +1,11 @@
+id: icon-buttons
+title: Icon Buttons
+line: Printed buttons that say what they do.
+domain: [3d-printing]
+level: small
+order: 22
+color: "#3d4470"
+topics: [3d-printing]
+cover: eight-buttons
+intro:
+  - "Light, bed, sofa, sound, and a good or a bad mood. An icon needs no label and no language."
