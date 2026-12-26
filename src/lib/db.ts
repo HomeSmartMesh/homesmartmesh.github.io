@@ -50,6 +50,11 @@ const projectSchema = z.strictObject({
     details: z.array(z.strictObject({
         title: z.string(), text: z.array(z.string()).default([]), table: z.array(z.array(z.coerce.string()).min(2)).default([]),
     })).default([]),
+    /** What other people did with it. Each one links to its public source, and may have a small photo. */
+    stories: z.strictObject({
+        intro: z.string().optional(),
+        list: z.array(z.strictObject({title: z.string(), text: z.string(), source: z.string(), url: z.url(), photo: z.string().optional()})).min(1),
+    }).optional(),
     facts: z.array(z.strictObject({label: z.string(), value: z.string()})).default([]),
     links: z.array(z.strictObject({title: z.string(), url: z.url()})).default([]),
 });
@@ -104,7 +109,7 @@ export function photo(photoId: string): Photo {
 
 /** All photos of a project's page in the order they appear, the cover first. */
 export const photosOf = (project: Project): Photo[] =>
-    [...new Set([project.cover, ...project.sections.flatMap(({photos}) => photos)].filter((name) => name !== undefined))]
+    [...new Set([project.cover, ...project.sections.flatMap(({photos}) => photos), ...(project.stories?.list ?? []).map(({photo}) => photo)].filter((name) => name !== undefined))]
         .map((name) => photo(`${project.id}/${name}`));
 export const coverOf = (project: Project) => project.cover === undefined ? undefined : photo(`${project.id}/${project.cover}`);
 

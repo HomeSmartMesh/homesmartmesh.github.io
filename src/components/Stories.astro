@@ -1,0 +1,35 @@
+---
+import {photo, type Project} from '../lib/db';
+import Picture from './Picture.astro';
+/** What other people did with a project, each with a link to its public source. */
+const {project} = Astro.props as {project: Project};
+const {stories} = project;
+---
+{stories && (
+    <section>
+        <div class="head"><h2>What others made with it</h2>{stories.intro && <p>{stories.intro}</p>}</div>
+        <ul>
+            {stories.list.map(({title, text, source, url, photo: name}) => (
+                <li>
+                    {name && <Picture photo={photo(`${project.id}/${name}`)} sizes="(max-width: 600px) 100vw, 25vw" ratio={4 / 3} />}
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                    <a href={url}>{source}</a>
+                </li>
+            ))}
+        </ul>
+    </section>
+)}
+
+<style>
+    section { padding: var(--l) var(--edge); }
+    .head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: .5rem var(--l); margin-bottom: var(--m); }
+    .head p { margin: 0; }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--m); }
+    li { display: flex; flex-direction: column; align-items: start; border-top: 2px solid currentColor; padding-top: 1rem; }
+    li :global(img) { width: 100%; margin-bottom: 1rem; }
+    h3 { font-size: var(--title-3); margin-bottom: .5rem; }
+    li p { margin: 0 0 1rem; }
+    li a { margin-top: auto; }
+    @media (max-width: 900px) { .head { grid-template-columns: 1fr; } }
+</style>
