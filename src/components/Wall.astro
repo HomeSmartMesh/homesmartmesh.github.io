@@ -33,7 +33,7 @@ const sizes = wall(projects.length);
 </ul>
 
 <style is:global>
-    .wall { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(5.5rem, 8.4vw, 9rem); }
+    .wall { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(5.3rem, min(8.4vw, 10.6vh), 9rem); }
     .wall li { grid-column: span 4; grid-row: span 2; }
     .wall .lead { grid-column: span 8; grid-row: span 4; }
     .wall .tall { grid-row: span 6; }

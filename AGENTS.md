@@ -6,6 +6,11 @@
 - This site is new. Do not copy layout, components, navigation, URL structure or tooling from
   `homesmartmesh.github.io` or `astro-huge-doc`. The old site is a source of facts and photos only.
 - Website content is never Markdown. Markdown is only for specs, changes and agent files.
+- A new project is one file in `data/projects/`. That alone gives it a tile, a page and its filters. A project
+  with a story to tell gets its own composition in `src/stories/<id>.astro`.
+- Use a photo by its id through `Picture` or `Shot`. The build refuses photos that are not published.
+- Make links with `href()` from `src/site.ts`, because the site lives under a sub-path.
+- Run `npm run check` before a push to `main`. A push to `main` deploys the site.
 - Never invent a fact about a project. Leave the field out and list the gap in the change.
 - Never publish a photo that has not passed the checks in [photos](specs/photos.md).
 - For anything about project photos, use the photo tool described below.

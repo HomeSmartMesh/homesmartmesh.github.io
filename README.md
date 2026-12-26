@@ -2,8 +2,28 @@
 
 Showcase website for projects in smart home, robotics and electronics.
 
-The repository is in its concept phase: there is no website code yet. The site is defined
-in [specs](specs/README.md) first, then built from them.
+Live at <https://homesmartmesh.github.io/smart-home-projects/>. Every push to `main` is checked and
+deployed there. The site is a first version: its [specs](specs/README.md) are still drafts and change with it.
+
+## Work on it
+
+Needs Node.js 24.
+
+```text
+npm install      once
+npm run dev      the site on this computer, updated while you edit
+npm run check    specs, build, links and size budgets, as before each deployment
+```
+
+| Folder | What it holds |
+| --- | --- |
+| `data/projects/` | One file per project: facts, status, topics, parts and links |
+| `data/topics.yaml`, `data/parts.yaml` | What the filters and the topic and part pages offer |
+| `data/photos/` | Photo records, written only by the photo tool |
+| `src/stories/` | Own compositions for projects that deserve one |
+| `src/components/`, `src/styles/` | The building blocks and the design values |
+
+## More
 
 - [Specs](specs/README.md): what the website must be
 - [How it works](docs/README.md): diagrams of the functions, and links to the UI mocks
