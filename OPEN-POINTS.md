@@ -50,8 +50,6 @@ Rules for the agent:
 | OP-17 | Motor Test Bench | Which motor is it? |
 | OP-18 | Indoor Positioning | What could wake it up again, and how precise was it in your rooms? |
 | OP-19 | LED Panel | How many LEDs does it have, and what does it show? |
-| OP-20 | Solar FireBeetle | It is shown as sleeping, because no reason against it is known. Is that right? Did the sun give enough power? |
-| OP-24 | Thread SensorTag | Who updated the firmware, and where is it? |
 | OP-21 | Under-desk Shelf | What stands on it? |
 | OP-22 | Cable Clips, Wire Spools, Charging Cable Holder | Can the models be shared for printing? |
 | OP-23 | Failed Prints | Which failure taught you the most? |
@@ -70,5 +68,7 @@ Ideas for one project are in its data file, as `next`, and show on its page. Ide
 | ID | Point | Answer | Date |
 | --- | --- | --- | --- |
 | OP-01 | Which projects are still in use? | A new state, sleeping, for projects that are not in use but not given up. Deprecated means replaced, or a reason against it. States and reasons are on the pages | 2026-12-26 |
+| OP-20 | Solar FireBeetle: is sleeping right? | No, deprecated. The solar panel is too big for a use at home. A plant sensor on the balcony could bring it back | 2026-12-26 |
+| OP-24 | Thread SensorTag: what could bring it back? | Light sensors, longer battery life with the new firmware by Informaticore, and interest in Thread. See the [plan in electro-context](https://github.com/VectorMind/electro-context/blob/main/plans/2026-12/26/thread-sensortag-revival/plan.md) | 2026-12-26 |
 | OP-16 | Icon Buttons: what do they control? | Not in use. Aqara buttons do the job, ideas are on the page | 2026-12-26 |
 | OP-00 | House Model: can the photo of the real house be shown? | Yes, as it is | 2026-12-26 |

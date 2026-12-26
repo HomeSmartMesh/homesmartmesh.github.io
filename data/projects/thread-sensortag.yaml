@@ -5,7 +5,10 @@ domain: [electronics, smart-home]
 status: sleeping
 today: "Zigbee sensors do this job now. The tags are on hold."
 next:
-  - "Test the tags with the updated firmware"
+  - "Test the new firmware from December 2026. Its author, Informaticore, estimates 3 to 4 years on one coin cell"
+  - "Use the tags as light sensors, because a cheap one is still missing at home"
+  - "Find out why the USB dongle crashes after a few months"
+  - "Better printed cases"
 level: standard
 order: 7
 color: "#2f5a86"
@@ -42,6 +45,7 @@ details:
     text:
       - "The firmware is based on Zephyr and OpenThread. The tag wakes up, sends its values to all listeners and sleeps again. A Raspberry Pi passes them on to MQTT."
 links:
-  - { title: Board design, url: "https://github.com/HomeSmartMesh/nrf52_thread_sensortag" }
-  - { title: Firmware, url: "https://github.com/HomeSmartMesh/sdk-hsm-sensortag" }
+  - { title: Board and new firmware, url: "https://github.com/HomeSmartMesh/nrf52_thread_sensortag" }
+  - { title: Older firmware, url: "https://github.com/HomeSmartMesh/sdk-hsm-sensortag" }
+  - { title: Plan for the next test, url: "https://github.com/VectorMind/electro-context/blob/main/plans/2026-12/26/thread-sensortag-revival/plan.md" }
   - { title: Adapter to print, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/thread4_lower.stl" }
