@@ -58,6 +58,7 @@ structure, without a copy of each page and without what does not make sense.
   YouTube, and their still pictures come from there, as with Rovi.
 - Pins were compared with a second source: the display boards with HomeDing, the UART dongle with its firmware, the
   Espressif boards with Espressif, Trick Tracker with its schematic.
+- The old demo of Home in 3D is offline (404), so its page links to one of the twelve smaller demos.
 - The chat program of the robot vacuum is described as on the old page. The published code only shows the menu.
 
 ## Evidence
