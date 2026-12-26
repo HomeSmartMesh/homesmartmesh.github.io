@@ -1,0 +1,67 @@
+- id: indoor-positioning/anchor-with-battery
+  hash: 080f1c84f670ef5f
+  status: published
+  alt: A blue battery and a green circuit board in an open white printed box
+  caption: A printed box gives a DWM1001 radio anchor a rechargeable 18650 battery
+  role: hero
+  focus:
+    - 0.5
+    - 0.5
+  width: 1898
+  height: 950
+  widths:
+    - 480
+    - 1280
+    - 1898
+  color: "#a8a8a8"
+  preview: data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAwAgCdASoQAAgAA4BaJZQCdEf/gbp5ndwgAAD8zkcn6Nac1QcAUlGxWctB5t7PiT9J1uP2xkGiuBLfx40h4j6YAAA=
+- id: indoor-positioning/kit-unpacked
+  hash: 3c12c8cad539a77a
+  status: published
+  alt: A cardboard box with twelve white plastic modules in two rows, with cables between them
+  caption: "The MDEK1001 kit: twelve identical radio modules that measure the distance to each other"
+  role: parts
+  focus:
+    - 0.5
+    - 0.5
+  width: 1293
+  height: 751
+  widths:
+    - 480
+    - 1280
+    - 1293
+  color: "#c8b8a8"
+  preview: data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwAgCdASoQAAkAA4BaJQBOgMXDz6jcSxF3AAD9U24nPjJdpP8rIH9h68LW/ufEvkel3jfW+V7vk6yKpCK4/q51+CPFFx7viuEdM3N7yr10AA==
+- id: indoor-positioning/tag-and-map
+  hash: df2b196fece4ccf8
+  status: published
+  alt: A white radio module with a green light, next to an app screen with one yellow point joined to four red triangles
+  caption: Four anchors in the corners, and the app shows where the tag is
+  role: result
+  focus:
+    - 0.35
+    - 0.45
+  width: 1186
+  height: 535
+  widths:
+    - 480
+    - 1186
+  color: "#b8b8b8"
+  preview: data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACwAQCdASoQAAcAA4BaJaQAApFlcegAAP7SsAXjHmbMWvuUre2S9JK9eyS3rLjJn3EFcwAA
+- id: indoor-positioning/measuring-the-timing
+  hash: edfc9e7d77b04cb5
+  status: published
+  alt: Two open white modules on a table, connected by yellow probes to a grey oscilloscope box
+  caption: Two DWM1001 boards on an oscilloscope, to see how long one distance measurement takes
+  role: process
+  focus:
+    - 0.5
+    - 0.55
+  width: 1609
+  height: 802
+  widths:
+    - 480
+    - 1280
+    - 1609
+  color: "#989898"
+  preview: data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAgAA4BaJZQCdADp6mNIvdQAAP6i9OenmDLbSwVTXYf63GyWnjdn5v1aLu8OYEadAL+cABtMjMrxgFSQRd9QN68RCHxEHAAAAA==

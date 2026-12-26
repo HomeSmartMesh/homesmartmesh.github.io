@@ -1,0 +1,87 @@
+- id: thread-sensortag/tag-in-its-adapter
+  hash: 52ced6d816a77b61
+  status: published
+  alt: A round green circuit board in a blue printed frame, with four metal pins touching its contacts
+  caption: A Thread sensor tag with an nRF52840 module, held in a printed adapter with spring pins for programming
+  role: hero
+  focus:
+    - 0.48
+    - 0.6
+  width: 1381
+  height: 837
+  widths:
+    - 480
+    - 1280
+    - 1381
+  color: "#b8b8b8"
+  preview: data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAgCdASoQAAoAA4BaJQBOj+ADGIwdI6bgAP6u4YXovlb+N1SW661Rj7Xik/BdsPkrPfZq3KPujydZSb6SgnHqp+JOc1SzGOAAAA==
+- id: thread-sensortag/board-top
+  hash: 8cfce7ffd9f6cd52
+  status: published
+  alt: A round green circuit board with a large metal radio module and two small buttons
+  caption: "Version 1.0: the MS88SF2 module with its nRF52840, an MS8607 sensor for temperature, humidity and pressure, and a VEML6030 for light"
+  role: detail
+  focus:
+    - 0.47
+    - 0.5
+  width: 3000
+  height: 4000
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#a8a898"
+  preview: data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JagC/OBhxrcOFX/dCKmAA/c6ekj79LmWlUl57B8eWV8ifAT8jCKylCA0Q1mt0nuSduchFG+LQU3cLLzQ7sPW0b+UT6+a5yQLQqeE0WAA=
+  rotate: 90
+- id: thread-sensortag/board-bottom
+  hash: 0f35efb99fb69b63
+  status: published
+  alt: The back of a round green circuit board with an empty beige battery holder
+  caption: The battery holder fills the back of the board
+  role: detail
+  focus:
+    - 0.5
+    - 0.5
+  width: 4000
+  height: 3000
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#a8a898"
+  preview: data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAwAA4BaJQBOgB4JmL5O+/gA/KuAKKDODQ+jpqhUmG3f/xsQOsGe9iF/Kl2uBqQig6x5VCO8pqOm+DyTdk0OFq64TbKTlIM9z5MAAAA=
+  rotate: 180
+- id: thread-sensortag/breadboard-test
+  hash: c5d19013ecff4015
+  status: published
+  alt: A USB circuit board on a red breadboard, with three more USB boards and a heap of small purple sensor modules around it
+  caption: "Before the board was designed: an nRF52840 dongle and BME280 sensor modules on a breadboard"
+  role: process
+  focus:
+    - 0.35
+    - 0.6
+  width: 1367
+  height: 783
+  widths:
+    - 480
+    - 1280
+    - 1367
+  color: "#888878"
+  preview: data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAkAA4BaJYwCdADMAs/GXwAA379Zznb3e5RXwBzg1dTUa75QbXmTczOHsAEgV604SX9pWQAAAA==
+- id: thread-sensortag/programming-the-tag
+  hash: bb67caa9745488fb
+  status: published
+  alt: A round circuit board in a blue printed frame, connected by a yellow taped cable to a white box
+  caption: The printed adapter connects the tag to a J-Link programmer, with nothing to solder
+  role: process
+  focus:
+    - 0.35
+    - 0.5
+  width: 4032
+  height: 1908
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#a8a8a8"
+  preview: data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAgAA4BaJQBOja/gN7GUwAD+WIUBheiT3ez3wyA/id91Hpw3ghdr/h9OmxNvb5BVejRCLoAAAA==

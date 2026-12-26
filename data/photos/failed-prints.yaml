@@ -1,0 +1,17 @@
+- id: failed-prints/failed-prints
+  hash: 0bdbbd2766e45f6b
+  status: published
+  alt: A table covered with dozens of white, grey, black and red printed parts
+  caption: Every good print has a pile of failed ones behind it
+  role: hero
+  focus:
+    - 0.5
+    - 0.5
+  width: 2097
+  height: 989
+  widths:
+    - 480
+    - 1280
+    - 2097
+  color: "#d8d8d8"
+  preview: data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQAAgAA4BaJZQCdAYuHS2j/84AAPZEN5e5fePeVN+peZxcS/MxxddrKYDmocrVCIiz7XPvBAIyMnjwMHG5dcglKisxukUIhqRm5LAA

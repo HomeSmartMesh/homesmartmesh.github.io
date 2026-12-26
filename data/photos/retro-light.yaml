@@ -1,0 +1,136 @@
+- id: retro-light/switched-on
+  hash: dd37569e70259dcb
+  status: published
+  alt: Eight glowing filament bulbs hanging at different heights from a dark wooden beam next to a bookshelf
+  caption: Eight filament bulbs on a wooden beam, each with its own brightness
+  role: hero
+  focus:
+    - 0.55
+    - 0.45
+  width: 1605
+  height: 935
+  widths:
+    - 480
+    - 1280
+    - 1605
+  color: "#c8a898"
+  preview: data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQAAkAA4BaJQBOgCHHdfSYAP2dTs2SQHg4eOrxUxPO8Gpko01l4ROZbdLP4boAAAA=
+- id: retro-light/first-evening
+  hash: 442a318f500d0d98
+  status: published
+  alt: Eight dim orange filament bulbs hanging in a dark room with a wooden ceiling
+  caption: At its dimmest you see only the glowing wire
+  role: result
+  focus:
+    - 0.45
+    - 0.45
+  width: 1600
+  height: 1200
+  widths:
+    - 480
+    - 1280
+    - 1600
+  color: "#080808"
+  preview: data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABwAQCdASoQAAwAA4BaJZQCdAGIQAD+9NBU3Odkgef/+VaBq4E0ixEAAAA=
+- id: retro-light/first-light-on-the-desk
+  hash: e10bd7b824002ec2
+  status: published
+  alt: Four clear bulbs with faintly glowing wires on a wooden bar, connected to a yellow and a green circuit board by many coloured wires
+  caption: "December 2017, the first light on the desk: an STM32 Blue Pill on the green board drives a yellow four-channel dimmer"
+  role: process
+  focus:
+    - 0.45
+    - 0.4
+  width: 1600
+  height: 1200
+  widths:
+    - 480
+    - 1280
+    - 1600
+  color: "#a8a8a8"
+  preview: data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoQAAwAA4BaJZwAAfYKl8DEwAD+72nvrqGcRarXnO3uyxcY53I58Y16My5gH7cyiaiTny5ht++H4FY2NzJrjg2XIzz2X5QVIAA=
+- id: retro-light/electronics-in-one-row
+  hash: 833574eeb9c7a0f0
+  status: published
+  alt: A long row of green, yellow and blue circuit boards on a white desk in front of small plastic storage boxes
+  caption: Two dimmer boards, a relay, a radio board and the STM32 in one long row, so that all of it disappears on top of the beam
+  role: parts
+  focus:
+    - 0.55
+    - 0.75
+  width: 1600
+  height: 1200
+  widths:
+    - 480
+    - 1280
+    - 1600
+  color: "#787878"
+  preview: data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoQAAwAA4BaJZQAAlxOYJoYAAD+3LvxhLBgP2miovtbLjEljBvqfoATsbc2Hb75QV+EjT+YOrMfY+waId8z608OYyYAAA==
+- id: retro-light/printed-holders
+  hash: 80707133ad11d942
+  status: published
+  alt: Rows of grey printed cable holders on the bed of a 3D printer
+  caption: Every bulb gets a printed holder for its cable and connector
+  role: detail
+  focus:
+    - 0.5
+    - 0.5
+  width: 1424
+  height: 780
+  widths:
+    - 480
+    - 1280
+    - 1424
+  color: "#584838"
+  preview: data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAkAA4BaJQBOgCB5LVrUz38AAP6sF/bJuRZPAt+lH00TeF1kE38ruX8riMhP3bNBTE3fuYHIZ/XPmeLzymUnloUN1NsUlrnxs4KN0AA=
+- id: retro-light/cables-on-the-rail
+  hash: 66467ccb3850ed03
+  status: published
+  alt: Twisted brown cables clipped into grey printed holders on a metal rail
+  caption: The holders keep each cable and its connector in place on the rail
+  role: detail
+  focus:
+    - 0.35
+    - 0.45
+  width: 1732
+  height: 700
+  widths:
+    - 480
+    - 1280
+    - 1732
+  color: "#e8c8a8"
+  preview: data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoQAAYAA4BaJZACdAEO5O3Z9gAA/ms6i4IUBoFa9q28Uo/rN7Vo4DxeB939HuMjgjCY+BCazI2y0UaAAAA=
+- id: retro-light/mobile-flasher
+  hash: 4f47d69d06a86959
+  status: published
+  alt: A small touch screen showing a terminal, connected to a power bank and a blue USB programmer on a carpet
+  caption: "The beam hangs high, so the computer went to the lamp: a Raspberry Pi with a touch screen, a power bank and a programmer for the STM32"
+  role: process
+  focus:
+    - 0.5
+    - 0.4
+  width: 1400
+  height: 788
+  widths:
+    - 480
+    - 1280
+    - 1400
+  color: "#080808"
+  preview: data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAkAA4BaJZwAAtthhFxlH4AA/nxyqggo1fUA7aT/fUdNDXGmMkxPZ9OZj62WttGE37sQyGIKXvH1VMWpkm8XAAA=
+- id: retro-light/mains-and-sync
+  hash: 1ed9ae4050778a49
+  status: published
+  alt: Oscilloscope picture with a green sine wave and a yellow square wave
+  caption: "Measured in 2017: the mains in green and the signal that tells the STM32 when the wave crosses zero in yellow"
+  role: diagram
+  focus:
+    - 0.5
+    - 0.5
+  width: 1400
+  height: 659
+  widths:
+    - 480
+    - 1280
+    - 1400
+  color: "#080808"
+  preview: data:image/webp;base64,UklGRigAAABXRUJQVlA4IBwAAAAwAQCdASoQAAgAA4BaJaQAA3AA/vT8tG8Xl2AA

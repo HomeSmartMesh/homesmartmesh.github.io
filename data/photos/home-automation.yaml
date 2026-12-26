@@ -1,0 +1,99 @@
+- id: home-automation/heating-on-the-wall
+  hash: a210edc52e4b414c
+  status: published
+  alt: A phone in a white wall frame, seen through plant leaves, showing room names with temperatures
+  caption: An old Samsung J3 in a printed wall frame shows the heating of every room, and that a window is open
+  role: result
+  focus:
+    - 0.62
+    - 0.45
+  width: 1284
+  height: 528
+  widths:
+    - 480
+    - 1280
+    - 1284
+  color: "#987858"
+  preview: data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAcAA4BaJZgCdADRG8kIgAD9JuAPmXiqQoMrWINqFKbmudXy3SK7tDl6vMx6tcgAsBzLrbsCBptwAAA=
+- id: home-automation/hue-dimmer-cover
+  hash: 2cc49b2fa1a844f8
+  status: published
+  alt: A white wireless dimmer with four buttons in a white frame on a wall, with long plant leaves on the left
+  caption: A printed frame makes the Philips Hue dimmer look like part of the wall
+  role: detail
+  focus:
+    - 0.72
+    - 0.5
+  width: 1256
+  height: 812
+  widths:
+    - 480
+    - 1256
+  color: "#887878"
+  preview: data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADQAQCdASoQAAoAA4BaJZQCdADb7wo4AAD+q9ut5Bo0kMhmrWJgYzMfxK/77SkD1N3oAA==
+- id: home-automation/fan-button
+  hash: 488a67a190031a3d
+  status: published
+  alt: A square white button with a fan symbol, hanging on the edge of a white cabinet
+  caption: A printed holder with a fan symbol turns an Aqara button into the fan switch
+  role: detail
+  focus:
+    - 0.4
+    - 0.45
+  width: 1375
+  height: 529
+  widths:
+    - 480
+    - 1280
+    - 1375
+  color: "#987868"
+  preview: data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACQAQCdASoQAAYAA4BaJQBOgBXMowAAxGvI5ag+J1pxecLNDLfNMjPWmGpOYXAAAAA=
+- id: home-automation/home-in-3d
+  hash: 8beb144e8c36ad1a
+  status: published
+  alt: A 3D model of a flat with white walls, purple furniture, glowing lamps and light blue radiators
+  caption: The 3D view shows every lamp and radiator where it really is
+  role: screenshot
+  focus:
+    - 0.5
+    - 0.5
+  width: 1400
+  height: 720
+  widths:
+    - 480
+    - 1280
+    - 1400
+  color: "#486888"
+  preview: data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwAgCdASoQAAgAA4BaJQBWAMWM4LHBaRJPAAD+BMPsfaKjyMz9l7FygZsI2LuWn+ZIJfp2YNT2az63XzSGGesaddoH7pGLQDTAB6AmBIQikhkx2TtWRGuOEAA=
+- id: home-automation/app-home-screen
+  hash: d47233b5872261b2
+  status: published
+  alt: App screen with the weather, buttons for Away and All lights off, and the temperature and humidity of two rooms
+  caption: Every room has one line in the Android app, and opening it shows the last 24 hours
+  role: screenshot
+  focus:
+    - 0.5
+    - 0.4
+  width: 760
+  height: 849
+  widths:
+    - 480
+    - 760
+  color: "#f8f8f8"
+  preview: data:image/webp;base64,UklGRqYAAABXRUJQVlA4WAoAAAAQAAAADwAAEQAAQUxQSCAAAAABFyAQSEN2CexwRMQBgQDFCs90wjOuOhDR/zCoW74GAVZQOCBgAAAAsAMAnQEqEAASAD7tYqlNqaWjojAIATAdiWcAsOwh2Bo3xkd7uQAA/tfxEtwKe+iuQx2isW3x7GAUEukBLPpbGXNhH9ngIoOBt6K/cdqBbXqozmElZEfzxCRETZO1xowA
+- id: home-automation/app-heating
+  hash: f21c77155ce0ff83
+  status: published
+  alt: App screen with the living room at 20.4 degrees, a slider set to 21 degrees and three presets
+  caption: "One room in the heating tab: the target, the valve and which windows are open"
+  role: screenshot
+  focus:
+    - 0.5
+    - 0.45
+  width: 720
+  height: 904
+  widths:
+    - 480
+    - 720
+  color: "#f8f8f8"
+  preview: data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JZQC7ACHhgix9pQAA/tYq+LBLwn0P7hbPYjdw6iyMOX2wjYJ1qwc+B/AQEsodA2YGlm1e2ayofUwmT2NO2oramShC8md+muTAiTgA

@@ -1,0 +1,101 @@
+- id: house-model/model-from-the-side
+  hash: 83120c44eb0ca003
+  status: published
+  alt: A detailed model house with ivy, balconies, flowers, small figures and cars
+  caption: A real house, printed in 3D and then painted and planted by hand
+  role: hero
+  focus:
+    - 0.5
+    - 0.45
+  width: 2560
+  height: 1920
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#080808"
+  preview: data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoQAAwAA4BaJQBOgB0lX2iCIAD+7Sox7LBFJPhA86JXVLqxX8IOBDpx4MA5Zqn4Um9hwPEpFonRZtqaMUqr2nVYqrVgELfQE/q3aAAA
+- id: house-model/model-from-the-front
+  hash: 41aec0587ba42a49
+  status: published
+  alt: Front of the model house with three balconies, red flowers and a small garden
+  caption: The house is printed, the roof is ready-made plastic, and all of it is painted by hand
+  role: result
+  focus:
+    - 0.5
+    - 0.5
+  width: 1920
+  height: 2560
+  widths:
+    - 480
+    - 1280
+    - 1920
+  color: "#281808"
+  preview: data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JQBOmUABiBRy2QAOcv4icEsfgAP4tkYrzVopoXuWQsPyYxGKOEDqAU3Y3+k2j8VFnp6RSEzEuwahqV0JKAMotmRgS/lP5AQWrLGBkZBXZXaU/6zGBie1eT9RMhAC30HGbyGh3W8czzW8xjHLqfb8ktL6zCETqX7NpYAAA
+- id: house-model/roof-balcony
+  hash: bae6e9672580f9bd
+  status: published
+  alt: Close-up of a small roof balcony with red flowers and a red and white chair
+  caption: The balcony under the roof has its own flower boxes and a deck chair
+  role: detail
+  focus:
+    - 0.5
+    - 0.5
+  width: 1920
+  height: 2560
+  widths:
+    - 480
+    - 1280
+    - 1920
+  color: "#684838"
+  preview: data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JQBOgAx3g+gMY6g/Ew4AA/nGuHQR79yhU5ovOZv6Ltw75zbo/gZKJZalRwZ5MUM6V5FvWp+umxjAzGgrfqONGirLKVqXW1Q/zcfyC9YVD/6S2KVtj1r2fT6QpM1rg4yKt7NSKTAwJpyT8INVPEAAA
+- id: house-model/rooms-from-above
+  hash: e7e620a9ee5c6925
+  status: published
+  alt: View from above into model rooms with a desk, chairs, green floors and a spiral staircase
+  caption: Lift the roof and the rooms are furnished
+  role: detail
+  focus:
+    - 0.5
+    - 0.5
+  width: 2560
+  height: 1920
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#180808"
+  preview: data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACQAgCdASoQAAwAA4BaJYgCdAYvryYpDVsb2yAaQAD+6lo6S/ri4iY1/rsztYALPY5QtjgRuPzHM4uCANYqFZS3migY0RJYrWX/C2sIb/LqQRN76bhiFq3Q4DPRf7Tn3rUhBTJJJxrOzwAA
+- id: house-model/cad-and-model
+  hash: a9357bde2578fa39
+  status: published
+  alt: A laptop with a grey 3D model of a house, next to the small painted house on a table
+  caption: The CAD model on the screen and the printed house behind it
+  role: process
+  focus:
+    - 0.6
+    - 0.5
+  width: 5312
+  height: 2988
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#180808"
+  preview: data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAQCdASoQAAkAA4BaJYgCsADJx2vNcAAA9nglmduPkRwqg/R96PSmHTcRKYki6SwFnGRG3Qov5YaBvd6BE67Wacd7tHwCt+2hpARxgDPxe9T1KbSvp11OvgndUOeBvDjl5gAA
+- id: house-model/the-real-house
+  hash: 237f46511c38b763
+  status: published
+  alt: A white house with three wooden balconies full of flowers and a side wall covered in ivy
+  caption: The real house that the model was made from
+  role: detail
+  focus:
+    - 0.45
+    - 0.45
+  width: 947
+  height: 1463
+  widths:
+    - 480
+    - 947
+  color: "#f8f8f8"
+  preview: data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAABwBQCdASoQABkAPu1iqU2ppaOiMAgBMB2JbADDOXuF4GGCZjGItKKyKdO/6HrWwidXIDAAAP7uNCbSGPHA7FS+Aul9BGSnYYZwAvYvenivcEDI+KZo5EQam9Z9VBDbaaqYI6mMWAjOyVCp1c5HAZT5vaXmFVzhloLNB+NQ/gd9ECGM7p/ZkBoe/aLQRMlKkeBvGrqz4mkoo+2tx4l6FAyW8I36j/F47xTb80veC6DnIYsvU7CAAA==

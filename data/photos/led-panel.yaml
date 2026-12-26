@@ -1,0 +1,34 @@
+- id: led-panel/panel-lit
+  hash: 82e11e558a6bf7e8
+  status: published
+  alt: A curved panel of glowing LEDs, green on the left and purple on the right, on a desk in front of small storage boxes
+  caption: A bent NeoPixel panel, driven by an ESP32, paints the desk with colour
+  role: hero
+  focus:
+    - 0.5
+    - 0.55
+  width: 5312
+  height: 2988
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#682828"
+  preview: data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAQCdASoQAAkAA4BaJbACdAEQzWbx0wAA/unsdktyBAIwZ6t+V1UZLGHCP5UXufuqprHGpCwaXY69u4f/Lm4cWqv0uevwRvq+Cby2Bhnsh8nWMhhsOJzzAAA=
+- id: led-panel/printed-feet
+  hash: 83f25f2a0e8703f1
+  status: published
+  alt: The underside of a metal power supply held by two dark printed brackets
+  caption: Printed brackets turn the power supply into the base of the panel
+  role: detail
+  focus:
+    - 0.5
+    - 0.5
+  width: 1803
+  height: 820
+  widths:
+    - 480
+    - 1280
+    - 1803
+  color: "#989898"
+  preview: data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABQAgCdASoQAAcAA4BaJYgCdH8AGALq5dnCNoAA/t4WUNUzs/qEkN62a2xADjJ02JjG9nUs0oX4o2Ezj8rQNLIRRAAAAA==

@@ -83,3 +83,121 @@
   color: "#888888"
   preview: data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAkAA4BaJYgCdAEewBzDhwAA9rCkBEYIZqgnm8vfvQlWnL+H7StDiNO/PP8M92krjPppCAAAAA==
   rotate: 90
+- id: nfc-whale/first-tag-scan
+  hash: 6c27ed359e1c97a6
+  status: published
+  alt: Two fingers holding a round tag over a red reader, wired to a small board with a lit blue display
+  caption: "The first scan: the PN532 reads the tag and the ESP32-C3 shows its ID on the display"
+  role: process
+  focus:
+    - 0.6
+    - 0.45
+  width: 1280
+  height: 720
+  widths:
+    - 480
+    - 1280
+  color: "#685848"
+  preview: data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAkAA4BaJZACdAEe0q/WLqngAP6hJmCBmJW2RIOiejTmxTofJqVQP6kINAzL1Viccb6TEh5XHL2TmElGIIvW6Fi+fH7GaQAAAA==
+- id: nfc-whale/manta-open
+  hash: 1b0bc775195e9a7c
+  status: published
+  alt: A white star-shaped printed case with a red reader and a small board with a display inside
+  caption: "Inside the manta: a PN532 reader and an ESP32-C3 with a 0.42-inch OLED display, joined by four wires"
+  role: detail
+  focus:
+    - 0.55
+    - 0.4
+  width: 1600
+  height: 901
+  widths:
+    - 480
+    - 1280
+    - 1600
+  color: "#b8b8b8"
+  preview: data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAkAA4BaJZACdAEWpyzwVbQAAP5JQsSUQ1+SN8Gqkzyq6gNWVgEW1qxhDXvnqqAuNF2YkXIB2gDWYDxQv+Q9BptK3oSYn/kllob8AAA=
+- id: nfc-whale/manta-and-tags
+  hash: 0d1db270e05bfdb4
+  status: published
+  alt: A blue printed manta ray with a small lit display on a dark wooden table, with round tags behind it
+  caption: The manta with its display lit, next to the NFC tags it reads
+  role: process
+  focus:
+    - 0.45
+    - 0.6
+  width: 1600
+  height: 901
+  widths:
+    - 480
+    - 1280
+    - 1600
+  color: "#584838"
+  preview: data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAkAA4BaJYgCdADhHEveAAD+wTonmI70JybtF437Bz6VOWN1rvZeTaWFgDKTkdn8F7HS+kP86RuT1NR4zOgAAAA=
+- id: nfc-whale/battery-version-parts
+  hash: ce2e57cc8ff4da81
+  status: published
+  alt: A small black board, a red reader, a switch, a white charger board and a silver battery in a row on a grey mat
+  caption: "The parts of the wireless version: ESP32-C3 SuperMini, PN532 reader, switch, charger and a 2000 mAh battery"
+  role: parts
+  focus:
+    - 0.5
+    - 0.5
+  width: 1600
+  height: 901
+  widths:
+    - 480
+    - 1280
+    - 1600
+  color: "#988888"
+  preview: data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoQAAkAA4BaJQBOgBoekbuAAMLbCFZW2XOWhp2Ob8jbQczt8J9XzPgulfdArPR1+AAAAA==
+- id: nfc-whale/box-manta-and-whale
+  hash: d4e0c785b27c3520
+  status: published
+  alt: An open blue box with electronics, a blue manta ray, a blue whale top and a box lid on a wooden table
+  caption: "From box to whale: a plain test box proved that everything fits, then it got a tail"
+  role: process
+  focus:
+    - 0.4
+    - 0.5
+  width: 1600
+  height: 901
+  widths:
+    - 480
+    - 1280
+    - 1600
+  color: "#886848"
+  preview: data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAQCdASoQAAkAA4BaJagCdADrrgQAAP4ZrDVPPiuFWoF/H+tRUDdNcKIV35Fefa+8dZfx3GliNUNNVEAAAA==
+- id: nfc-whale/threaded-insert
+  hash: 4e9f27f404088ef3
+  status: published
+  alt: Close-up of a brass threaded insert in blue printed plastic
+  caption: Brass inserts in the printed top hold the M3 screws
+  role: detail
+  focus:
+    - 0.42
+    - 0.55
+  width: 1600
+  height: 901
+  widths:
+    - 480
+    - 1280
+    - 1600
+  color: "#c88858"
+  preview: data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoQAAkAA4BaJbACdAD5PHUb3HwAAP7vaYaSFO7OY1H+z5uUnriWv2aULoMdGcbu87OCSZiU+D6+cn5cjmK2sHZi+rA1ltvNgAA=
+- id: nfc-whale/whale-closed
+  hash: f2e93fb1f39357c5
+  status: published
+  alt: A blue printed whale with a white belly on a wooden table
+  caption: "The flat back is the stage: a figurine stands on it, right above the reader"
+  role: result
+  focus:
+    - 0.55
+    - 0.5
+  width: 1600
+  height: 901
+  widths:
+    - 480
+    - 1280
+    - 1600
+  color: "#786848"
+  preview: data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoQAAkAA4BaJbACdAEMW8L6wAD+b4welfBWUKNJCCUTAabyKiUOmifI8Ijid5/4Ytzg5q+bgqlPnrDV2RIxdgAA

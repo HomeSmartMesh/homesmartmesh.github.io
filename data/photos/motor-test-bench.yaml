@@ -1,0 +1,17 @@
+- id: motor-test-bench/motor-meets-encoder
+  hash: 75b69b9b1450e3f3
+  status: published
+  alt: A black motor and a rotary encoder joined on one shaft, held by two grey printed A-frames
+  caption: A printed stand couples a brushless motor to a 600-pulse rotary encoder, to measure exactly how it turns
+  role: hero
+  focus:
+    - 0.55
+    - 0.4
+  width: 1403
+  height: 1005
+  widths:
+    - 480
+    - 1280
+    - 1403
+  color: "#080808"
+  preview: data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAsAA4BaJZwAD4/RdSF1kO6wAP7xp4CswPFiNvVRhMp9zajiCc2cjHreBbEXL7ZDYD0X1IZ5z6fmPT1YUPN3Xc0YxJ99+rbAAA==

@@ -1,0 +1,34 @@
+- id: solar-firebeetle/charging
+  hash: e655fff3bc543d5d
+  status: published
+  alt: A solar panel, a battery, a power bank and an ESP32 board wired to a small black charger board
+  caption: A solar panel and a battery keep an ESP32 FireBeetle running, here with a power bank to help
+  role: hero
+  focus:
+    - 0.55
+    - 0.5
+  width: 1979
+  height: 934
+  widths:
+    - 480
+    - 1280
+    - 1979
+  color: "#989898"
+  preview: data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoQAAgAA4BaJZwAAxdER+rgAP3bnVrqX/rfT0Y4J0WnTMDQNbtIiiElLdjW5IP5yTl4AA==
+- id: solar-firebeetle/boards-side-by-side
+  hash: 874d30971ee51294
+  status: published
+  alt: A black solar panel and four circuit boards laid out on a grey surface
+  caption: "The parts before wiring: a small solar panel, two solar charger boards, a current sensor and the FireBeetle"
+  role: parts
+  focus:
+    - 0.45
+    - 0.5
+  width: 1972
+  height: 938
+  widths:
+    - 480
+    - 1280
+    - 1972
+  color: "#988888"
+  preview: data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoQAAgAA4BaJYwCdAEVWzEGJgD+iW/W4eNDgw/zdOAMvtYcwTElIVXYMzSfaVekiEBhRrW6ADCqAAAA

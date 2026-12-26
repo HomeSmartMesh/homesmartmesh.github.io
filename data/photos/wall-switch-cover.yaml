@@ -1,0 +1,51 @@
+- id: wall-switch-cover/cover-on-the-wall
+  hash: 6e98f58fb3bf4055
+  status: published
+  alt: A white square switch in a black printed frame on a white wall
+  caption: The old light switch disappears behind a smart one in a printed frame
+  role: hero
+  focus:
+    - 0.55
+    - 0.4
+  width: 4032
+  height: 1908
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#c8b8b8"
+  preview: data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQAAgAA4BaJYwCdAEGdXQAAP7Wnj6WqM3g4YeVX4bkrzHwi8SJx0dyKrBdVwghQAA=
+- id: wall-switch-cover/the-old-switch
+  hash: b523b67306f40466
+  status: published
+  alt: A white light switch with a small orange light on a white wall
+  caption: "Before: a normal light switch"
+  role: process
+  focus:
+    - 0.5
+    - 0.45
+  width: 4032
+  height: 1908
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#a89898"
+  preview: data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAADwAQCdASoQAAgAA4BaJZQCdAEK09VHDAAA/rSXcsgcrM7mzhcYAA==
+- id: wall-switch-cover/frames-in-four-colours
+  hash: 4cfba42334aaca10
+  status: published
+  alt: A white square switch between four printed frames in cream, grey, white and black
+  caption: One wireless Aqara switch and printed frames in four colours
+  role: parts
+  focus:
+    - 0.5
+    - 0.55
+  width: 4032
+  height: 1908
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#787878"
+  preview: data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQAgCdASoQAAgAA4BaJZwAA1GV3k9igiNUAM0+WG2Thw7fKqMfaOOyX+bRaaFAzY98pYsMRUIaCs50tx++aZ/gAAA=

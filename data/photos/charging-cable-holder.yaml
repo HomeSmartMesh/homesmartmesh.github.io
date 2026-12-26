@@ -1,0 +1,17 @@
+- id: charging-cable-holder/cables-in-place
+  hash: 7e02d0d2e1323195
+  status: published
+  alt: Four red and black charging cables held in the slots of a white printed bar
+  caption: The cables wait at the edge of the table instead of falling behind it
+  role: hero
+  focus:
+    - 0.55
+    - 0.3
+  width: 1819
+  height: 821
+  widths:
+    - 480
+    - 1280
+    - 1819
+  color: "#b8a8a8"
+  preview: data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAcAA4BaJZwC7ACqqkIVMAD+k85sW/9ts1vxl6cZ2yOg/SyeY7EtdwjHKx4PMQ32XIwOpGXpHCTYMAAAAA==

@@ -1,0 +1,17 @@
+- id: handbag-hanger/bag-in-the-wardrobe
+  hash: 6ad590a201a9cddd
+  status: published
+  alt: A brown leather bag hanging by its handles from a white printed hook on a wardrobe rail
+  caption: Hang a handbag the way you hang clothes
+  role: hero
+  focus:
+    - 0.5
+    - 0.35
+  width: 4032
+  height: 1908
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#988868"
+  preview: data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoQAAgAA4BaJQBOgBo2pRXuBgAA34eVyVODvqpeZbMNFe4C1AB7G8lAOhqDrvDReqBN2BgAAAA=

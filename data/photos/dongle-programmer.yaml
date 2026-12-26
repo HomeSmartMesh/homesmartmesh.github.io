@@ -1,0 +1,51 @@
+- id: dongle-programmer/clip-on-the-dongle
+  hash: 2a4cd31a9e6d021c
+  status: published
+  alt: A blue printed clip on a small circuit board on a red breadboard, connected by a taped cable to a white programmer
+  caption: The printed clip presses spring pins onto an nRF52840 dongle, so it can be programmed without soldering
+  role: hero
+  focus:
+    - 0.45
+    - 0.55
+  width: 4032
+  height: 1908
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#a89888"
+  preview: data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoQAAgAA4BaJYwCdAEVlrG1EAD+YWPzVx9IlaiI8kqw0SXhVXGJ86Sh4WBu1r8uJ01R7F/sWZdwBAQFDwcwAAAA
+- id: dongle-programmer/spring-pins
+  hash: eeeafb76049c8ea9
+  status: published
+  alt: A blue printed clip with metal pins, next to its small printed wedge
+  caption: P75-E2 spring pins stick out where the dongle has its contacts
+  role: detail
+  focus:
+    - 0.55
+    - 0.45
+  width: 4032
+  height: 1908
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#887878"
+  preview: data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACQAQCdASoQAAgAA4BaJZQCdAC3zgAA2a6nRJ2TxB4WeRJzu6ELZR6EEQbeV1zcKG8R6RMYAAA=
+- id: dongle-programmer/three-versions
+  hash: d7935d7f81a0b5da
+  status: published
+  alt: Two blue and one grey printed clip with pins, above a small circuit board
+  caption: Three versions of the clip, next to the nRF52840 dongle they are made for
+  role: process
+  focus:
+    - 0.45
+    - 0.5
+  width: 3226
+  height: 1526
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#887878"
+  preview: data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAABwAQCdASoQAAgAA4BaJQBYdgirIADiHzyoHHzCxa5ZZBGnhGGb/C2IoWxMYprNQAA=

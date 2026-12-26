@@ -1,0 +1,33 @@
+- id: simple-mesh-sensortag/tag-in-its-case
+  hash: 4f085c3e6fec9225
+  status: published
+  alt: A small oval blue case with two round holes, next to a copper coin
+  caption: An nRF52832 sensor tag in its printed case, with two holes for the light and air sensors
+  role: hero
+  focus:
+    - 0.5
+    - 0.4
+  width: 880
+  height: 592
+  widths:
+    - 480
+    - 880
+  color: "#985828"
+  preview: data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAQCdASoQAAsAA4BaJbFefRgAiwAA/urlvqRefwJz2Dvn/NoMrJ2PN/MorO0wzmRz/OrWgDdfgpj5g8N/lDtWw1IAAA==
+- id: simple-mesh-sensortag/three-boards
+  hash: d2e5161d873573c4
+  status: published
+  alt: Three small green circuit boards in a row, one with a black coin cell holder and two with purple sensor modules
+  caption: "The same board from behind and from the front: nRF52832 radio module, BME280 for air and MAX44009 for light"
+  role: detail
+  focus:
+    - 0.5
+    - 0.5
+  width: 1380
+  height: 451
+  widths:
+    - 480
+    - 1280
+    - 1380
+  color: "#f8f8f8"
+  preview: data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAUAA4BaJZQC7AEPAzt12AD+B69qiO6rPY7xaiC7WiL1m5YExBEqTchL83DbQe/kioMWXHT4Gc3f722hgsyQAAA=

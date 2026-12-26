@@ -1,0 +1,153 @@
+- id: rovi/rovi-with-controller
+  hash: d605b972a90dfdc7
+  status: published
+  alt: A green robot with four black mecanum wheels and two long antennas on a wooden floor, next to a black game controller
+  caption: Rovi drives on a Yahboom X3 Plus mecanum chassis and can be steered with a game controller
+  role: hero
+  focus:
+    - 0.47
+    - 0.58
+  width: 4000
+  height: 2252
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#c8b898"
+  preview: data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAkAA4BaJZACdAEYEk8jor4AAP61Ba+OTdqPBeqHNAhsWWwq0uwLyMoxkz92zxZHXB3gJQMLzQ9p7pthOqVMiiKqKUbs2GGIpzcQAAA=
+- id: rovi/parts-unpacked
+  hash: 0dc90f69dd9ee2c3
+  status: published
+  alt: Green metal plates, motors, a long black metal part, a screwdriver and four mecanum wheels laid out on the floor, most still in bubble wrap
+  caption: The Yahboom X3 Plus chassis comes as plates, motors and four mecanum wheels
+  role: parts
+  focus:
+    - 0.55
+    - 0.55
+  width: 4000
+  height: 2252
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#a88868"
+  preview: data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAQCdASoQAAkAA4BaJbACdADRLZvIAPukV/SW881vLu2X926AtkOFdejkVSILfrEULw+RqCxmI0lFREGNJkRObNjh7zEXmfbo0AAA
+- id: rovi/chassis-assembled
+  hash: 1595dfcc3adbe257
+  status: published
+  alt: A two-storey green metal chassis on four black mecanum wheels
+  caption: The chassis just after assembly, still without a computer or sensors
+  role: process
+  focus:
+    - 0.5
+    - 0.5
+  width: 4000
+  height: 2252
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#080808"
+  preview: data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoQAAkAA4BaJagCdADvbf5vwAD990PAwvd/8IDxVW8QNPUrq+EGMFc5gCe3ifBQrDGam5WT0rvWl/CKJE+5rRPw82xY9YAA
+- id: rovi/mecanum-wheel
+  hash: 98c82d97c4f44771
+  status: published
+  alt: Close-up of a black wheel with slanted rubber rollers around its rim, with a motor and a spring behind it
+  caption: The slanted rollers of the mecanum wheels let Rovi move in any direction without turning first
+  role: detail
+  focus:
+    - 0.55
+    - 0.55
+  width: 4000
+  height: 2252
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#080808"
+  preview: data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoQAAkAA4BaJQBOgBt+fT3AAAD+mhsvhxfQ1A262p7h2rUiB8H9r1H7Obxb7K5OWBBTTt4UQABD7Lq/7L0QbCkYTwtrR+AA
+- id: rovi/tower-on-the-chassis
+  hash: f8df706d3f7171a8
+  status: published
+  alt: A round green tower with a tilting bracket on top of the green robot chassis
+  caption: "A tower that turns and tilts, meant for a future project: a stereo camera to look around from afar with a VR headset"
+  role: process
+  focus:
+    - 0.45
+    - 0.35
+  width: 4000
+  height: 2252
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#c8b898"
+  preview: data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQAAkAA4BaJZACdADxB/uLebYAAP6zKf0iGSH4jQOFR5mGKjERrg863tMU6tjWUxZ22AegxxGitlkSUsJBgjC5ww/omKBSablcAAAA
+- id: rovi/lidar-camera-and-hub
+  hash: d34c17ab4daaf32b
+  status: published
+  alt: A round black lidar, a depth camera with its mount and cable, and a circuit board with four USB ports, all on a wooden table
+  caption: "The senses arrive: an RPLidar A1, an Orbbec Astra Stereo S U3 depth camera and a USB hub board"
+  role: parts
+  focus:
+    - 0.5
+    - 0.5
+  width: 4000
+  height: 2252
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#181818"
+  preview: data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAkAA4BaJZACdACn3FofFYAA/C6+B0617VtPXGU5V/9ge3VERC7jFhYH+IWrxhNZoHZrEo0xK0ckc2jf0IFE04xnqSoRlAAAAA==
+- id: rovi/power-test-on-the-bench
+  hash: d0500883d36aa7ae
+  status: published
+  alt: The corner of the green robot on a table full of cables, with a power bank, a USB hub and a round lidar with a red light
+  caption: "Testing the USB power on the bench: a 20000 mAh power bank feeds an Acer USB 3 hub and the lidar"
+  role: process
+  focus:
+    - 0.6
+    - 0.55
+  width: 4000
+  height: 2252
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#887858"
+  preview: data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAQCdASoQAAkAA4BaJZACdADHVviIkAD+otgfzZOfdpLV5rgyOYvpod0sen7GIplBe+HNUEjmFAGUCtRTqlzkKx+/0xSYwRi4tZYhu9/0vxUh3RbIbAAA
+- id: rovi/computer-between-the-decks
+  hash: 9410a8f7875a8a14
+  status: published
+  alt: A black computer case between green metal plates, with a flat cable, black wires and a circuit board below it
+  caption: The Raspberry Pi 5 sits in its case above the motor control board
+  role: detail
+  focus:
+    - 0.5
+    - 0.35
+  width: 4000
+  height: 2252
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#080808"
+  preview: data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQAAkAA4BaJZgC7AYu5dTcI2OQAP63T/P+xg997FmQHaoAxboPZAhg97/5e9O1jMDDfhO7eVtZm6oHt6nJDVh0e3AAUALD5NgamcrwLnIbtu4pQgAAAA==
+- id: rovi/map-while-driving
+  hash: f2190060c58d9aed
+  status: published
+  alt: A 3D view on a computer screen with a small green robot on a grey and white map, surrounded by red dots
+  caption: "Rovi draws a map of the room while it drives: red is what the lidar sees right now"
+  role: screenshot
+  focus:
+    - 0.62
+    - 0.55
+  width: 1716
+  height: 1030
+  widths:
+    - 480
+    - 1280
+    - 1716
+  color: "#c8c8c8"
+  preview: data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoQAAoAA4BaJZwAAudN68UNzUAA/vUCH1JPAH5jINIo+rXqLcPq9rF0ia5MWQNHKlBhGqxL5sVyab557MvfNVHjo5RwBfkAAAA=

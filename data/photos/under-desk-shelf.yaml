@@ -1,0 +1,51 @@
+- id: under-desk-shelf/shelf-under-the-desk
+  hash: 656462e0c428d704
+  status: published
+  alt: A light wooden shelf hanging between black table legs above a wooden floor
+  caption: A shelf that hangs from the desk on steel legs and printed joints
+  role: hero
+  focus:
+    - 0.45
+    - 0.5
+  width: 4032
+  height: 1908
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#181818"
+  preview: data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQAAgAA4BaJZACdH8AFX1IH0OgAPa9kwyDyEhm4RwXfImV7HU7dUTs/k7GTJvB9ADd2o+vhrEO5N22pV3ZzUgnidemOMNjNLhvwAAA
+- id: under-desk-shelf/joint-and-screws
+  hash: f479971f514639c6
+  status: published
+  alt: Two black printed joints, two square steel tubes, a large screw and a socket on a white table
+  caption: An M10 screw ties each printed joint to its 25 mm steel leg
+  role: parts
+  focus:
+    - 0.45
+    - 0.55
+  width: 4032
+  height: 1908
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#d8b898"
+  preview: data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoQAAgAA4BaJQBOgMW07NGWYkltAAD+fq2h2+G8WF+nMXaEF3LU3KbLLczUT6yVWJpNrJc38pO7BVfA+TH+AUhW8SoSM6Q5avllAMCAAAA=
+- id: under-desk-shelf/joint-in-place
+  hash: 962e5894718fac2b
+  status: published
+  alt: A black steel leg from the desk down to a printed joint that holds a wooden shelf
+  caption: The printed joint carries the edge of the shelf
+  role: detail
+  focus:
+    - 0.5
+    - 0.7
+  width: 1908
+  height: 4032
+  widths:
+    - 480
+    - 1280
+    - 1908
+  color: "#080808"
+  preview: data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAwBQCdASoQACIAPu1cqE2ppKOiNVgIATAdiUAVhmX43htyfOaNJON3zZvrwlAUzzYNAAD+GWHSv3W3hqd8YqVVvw5jTsYMAQP+dAD/orET8hnlfrFbH/AgXQkVMoY+fxKJMQ3xgDGOigyXRKfTm7Aq+EnWNI3RmxkmzBvleCiaFro2gDzS+0EB4QYJlv9u1aH5wSP5EWNscta04JNuEfm58HSVf0qAAAA=

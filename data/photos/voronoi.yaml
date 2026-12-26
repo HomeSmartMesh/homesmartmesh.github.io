@@ -1,0 +1,17 @@
+- id: voronoi/cells-circle
+  hash: 795e1ec227c47046
+  status: published
+  alt: A round brown printed disc covered in raised cells, small at the edge and large in the middle
+  caption: A disc of random cells, made with my own generator in the browser
+  role: hero
+  focus:
+    - 0.48
+    - 0.5
+  width: 4032
+  height: 1908
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#d8c8b8"
+  preview: data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoQAAgAA4BaJYwCdADv3Ar4gAD+6qOXGMmyFvU7oM3fkir9WZwLq3ZgIV6GObqcB9BIW5IUgAA=

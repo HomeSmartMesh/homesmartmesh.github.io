@@ -1,0 +1,118 @@
+- id: kayak-trailer/kayak-on-its-trailer
+  hash: 3056d36632343a72
+  status: published
+  alt: A blue kayak strapped onto a small two-wheeled trailer in the grass
+  caption: Two wheels, a tube and a few printed parts carry a kayak to the water
+  role: hero
+  focus:
+    - 0.5
+    - 0.45
+  width: 1703
+  height: 806
+  widths:
+    - 480
+    - 1280
+    - 1703
+  color: "#080808"
+  preview: data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoQAAgAA4BaJagCdAEPfmxHTeAA/U/8eKGQh+AIxFczCyxS+7YhJq1JIjoBMDu+GjCqmoxC/Cz5ved67bIFDanFxLAkzjAfWyheqnNr6qAAAA==
+- id: kayak-trailer/pulled-by-hand
+  hash: 7f840e049228a15b
+  status: published
+  alt: A person holding the front of a blue kayak that rolls on two small wheels at its back
+  caption: "Lift one end and walk: the trailer carries the other"
+  role: result
+  focus:
+    - 0.5
+    - 0.45
+  width: 1426
+  height: 480
+  widths:
+    - 480
+    - 1280
+    - 1426
+  color: "#d8d8c8"
+  preview: data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoQAAUAA4BaJYgCsAEC0MWcYAD+m307xBP0eCliwJIHWMQ/6DCo00KNI0AQj5BUrhBo7170YDCK8dAA
+- id: kayak-trailer/behind-the-seat
+  hash: 144303d34c866eb3
+  status: published
+  alt: View into the open hatch of a blue kayak with the red trailer parts inside
+  caption: On the water the trailer rides along behind the seat
+  role: result
+  focus:
+    - 0.5
+    - 0.6
+  width: 1704
+  height: 803
+  widths:
+    - 480
+    - 1280
+    - 1704
+  color: "#080808"
+  preview: data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAQCdASoQAAgAA4BaJbACdAD6yfCyKAAA/nK89sTouJUu8Fu1fHB4Kl+oKYP99LyOg/KpcMLS4cl8EWPUX9tj6bKzvckd3g7pNI2owEoDCkxEL/g1nnRdyp/nJF5TKxFaEDc/QpC38mQaFgA=
+- id: kayak-trailer/all-the-parts
+  hash: ffeae3a0f593b85a
+  status: published
+  alt: Two black wheels, a black tube with two red printed blocks, red spacers, screws and nuts on a grey surface
+  caption: "The whole kit: two wheels, a tube, two printed supports, two printed spacers and their screws"
+  role: parts
+  focus:
+    - 0.5
+    - 0.6
+  width: 1821
+  height: 979
+  widths:
+    - 480
+    - 1280
+    - 1821
+  color: "#d8d8d8"
+  preview: data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAkAA4BaJYwCdAEDyQDoaWAAAPl7rkOnuZfRep4UOie974NpW8yM4/I7WrDvvFs/QDsMNaYO2d9w5fvbky+fQdo2eeUsdmGWjguntIAAAA==
+- id: kayak-trailer/first-and-second-shape
+  hash: 443bdd56ef6c5bdb
+  status: published
+  alt: A trailer axle with two wheels, one round blue and one red printed support
+  caption: First shape in blue, second in red with a slot for the strap
+  role: process
+  focus:
+    - 0.5
+    - 0.5
+  width: 1826
+  height: 892
+  widths:
+    - 480
+    - 1280
+    - 1826
+  color: "#a89888"
+  preview: data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoQAAgAA4BaJYwCdEf/gdP2XJELQAD9AMz80XDEhOlHgeX0Fb0TIuk34Fz4KTxzS1DCQ/vjgIOTzd5KGTB0NGo1E+U48cxjL51e/NhTAAA=
+- id: kayak-trailer/what-broke
+  hash: cb9af8bd564b07ea
+  status: published
+  alt: A red printed ring snapped in two next to a black wheel
+  caption: The first spacers carried the weight on PLA alone, and broke
+  role: process
+  focus:
+    - 0.45
+    - 0.65
+  width: 871
+  height: 1204
+  widths:
+    - 480
+    - 871
+  color: "#a8a8a8"
+  preview: data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoQABYAPu1iqU2ppaOiMAgBMB2JZgC/OCDgmpjt7Sy+W0AA/c6NtM1Qzppw3UAvWBEnOPmVEgMU0uylGELwvzNRXQZ5ZxMRKubDYtH0YXfK0vuEKCS9VAAA
+- id: kayak-trailer/support-on-the-printer
+  hash: df58fef746cacdd2
+  status: published
+  alt: A 3D printer nozzle above a half-finished red part with a zigzag pattern inside
+  caption: The second support on the printer, with its zigzag filling still open
+  role: process
+  focus:
+    - 0.6
+    - 0.45
+  width: 1625
+  height: 761
+  widths:
+    - 480
+    - 1280
+    - 1625
+  color: "#888888"
+  preview: data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAQCdASoQAAcAA4BaJYgCdACCbeoAAOJvBVNGQYqOwT2Q5nHCK/EyMXug4AivXFY2KmUTuDx4uNPfDv2DfYRTKWkpHAAA

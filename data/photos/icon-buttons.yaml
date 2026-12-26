@@ -1,0 +1,16 @@
+- id: icon-buttons/eight-buttons
+  hash: 2b65207a56ce9bf9
+  status: published
+  alt: Eight round dark buttons, each with a white square and a black icon
+  caption: "Printed buttons that say what they do: light, bed, sofa, sound and a good or bad mood"
+  role: hero
+  focus:
+    - 0.5
+    - 0.5
+  width: 955
+  height: 574
+  widths:
+    - 480
+    - 955
+  color: "#a8a8b8"
+  preview: data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAoAA4BaJZQAAh+sPr5PkAD+JaM6A4yAgnSaooFSwYFVrnyeWUYbvg5UULlaCoIV7mleTVaNdLMAAAA=

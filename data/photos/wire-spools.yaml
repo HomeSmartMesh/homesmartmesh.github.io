@@ -1,0 +1,17 @@
+- id: wire-spools/spools-on-the-stand
+  hash: 54f986f7315c6972
+  status: published
+  alt: Ten spools of coloured wire side by side on a grey printed stand
+  caption: Ten printed spools on one stand keep every colour of wire in its place
+  role: hero
+  focus:
+    - 0.5
+    - 0.5
+  width: 1713
+  height: 790
+  widths:
+    - 480
+    - 1280
+    - 1713
+  color: "#885848"
+  preview: data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoQAAcAA4BaJZACdACkhjVCgAD+cei6/zj0wuZsVlSzyQB74Ffit+EoOgh9bb2U27e0b0HBNl8xL2j00uWDgAAA

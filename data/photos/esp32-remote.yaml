@@ -1,0 +1,50 @@
+- id: esp32-remote/remote-switched-on
+  hash: b8d1ec3fafc63acb
+  status: published
+  alt: A slim white remote with a small blue display that shows five values
+  caption: "Two buttons and a display: the remote sets the heating of a room"
+  role: hero
+  focus:
+    - 0.3
+    - 0.5
+  width: 1378
+  height: 499
+  widths:
+    - 480
+    - 1280
+    - 1378
+  color: "#c8b8a8"
+  preview: data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoQAAYAA4BaJYwCdAEPdw1ie3GAAPfKgMpIwd8FNF6u/bPcGsZ81ZyMBgrF7zz3ByXYJ8goTKAlwAAA
+- id: esp32-remote/remote-parts
+  hash: 6e2465a7d052fe07
+  status: published
+  alt: A small board with a display, a silver battery and an open white case with its lid
+  caption: A TTGO T-Display, a 380 mAh battery and a printed case
+  role: parts
+  focus:
+    - 0.45
+    - 0.5
+  width: 1095
+  height: 832
+  widths:
+    - 480
+    - 1095
+  color: "#c8b8a8"
+  preview: data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAwAA4BaJYwCdADdpKUHG0AA72JrHK73x9BKMGOxydlUAwl91HRv/FvTkkSiJ1nPlRg9Wlu8mwS4DbUKhEHS+fx3OQAA
+- id: esp32-remote/ten-attempts
+  hash: ab81be59adcb5ef2
+  status: published
+  alt: Ten white printed case parts in a row on a dark fabric
+  caption: It took many prints until the case was right
+  role: process
+  focus:
+    - 0.5
+    - 0.5
+  width: 4032
+  height: 1908
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#282828"
+  preview: data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAQCdASoQAAgAA4BaJZwAAmg5ix8AAP5KCr7cbNxJnn2FipSup5cCrOPKBXXLxXDNo/eVurC0mWGYsty8AA==
