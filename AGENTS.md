@@ -17,9 +17,20 @@
   answers one.
 - Never publish a photo that has not passed the checks in [photos](specs/photos.md).
 - For anything about project photos, use the photo tool described below.
-- Put scratch files in the ignored `.tmp/` folder.
 - Run `node scripts/check-specs.mjs` after editing specs or changes.
-- Leave commits, pushes and deployment to the maintainer unless asked.
+- Commit and push finished, checked work. Nothing useful may exist on one computer only.
+
+## Any computer, any agent
+
+The maintainer changes computers and agents. The next one must be able to continue from a fresh clone.
+
+- Knowledge, decisions, plans and instructions are Markdown files in this repository. Larger or private files are in
+  the maintainer's Google Drive. An agent's own memory is never the only place for something worth keeping.
+- Write no path, tool or setting that only one computer has into a shared file, unless the text names that computer.
+- Generated tests, pictures for checking and other throwaway files go into `.cache/`, which git ignores. Anyone may
+  delete that folder at any time, so nothing in it may be needed.
+- Keys and passwords stay in ignored `.env` files. The matching `.env.example` lists what to fill in.
+- [Working notes](docs/working-notes.md) hold what earlier agents learned here. Add to them in the same change.
 
 ## Photo tool
 

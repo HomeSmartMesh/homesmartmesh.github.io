@@ -12,6 +12,7 @@ These pages explain the proposed functions with diagrams. They are a basis for d
 | [3D viewer](3d-viewer.md) | How are printable models shown? |
 | [Site and repositories](site-and-repositories.md) | What belongs here, and what in electro-context and the project repositories? |
 | [UI mocks](ui-mocks.md) | What could all of this look like? |
+| [Working notes](working-notes.md) | How does work go on, on any computer and with any agent? |
 
 ## Where things live
 

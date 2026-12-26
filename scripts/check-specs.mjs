@@ -52,7 +52,7 @@ for (const {name} of changes) {
     for (const id of covered) if (!ids.has(id)) problems.push(`${path}: unknown requirement ${id}`);
 }
 
-const skip = new Set(['.git', '.tmp', 'node_modules', 'dist']);
+const skip = new Set(['.git', '.cache', 'node_modules', 'dist']);
 function markdown(dir) {
     return readdirSync(dir).filter((n) => !skip.has(n)).flatMap((n) => {
         const path = join(dir, n);

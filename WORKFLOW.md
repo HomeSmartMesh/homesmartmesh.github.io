@@ -9,7 +9,7 @@ idea -> spec -> change plan -> build -> verify -> publish
 1. **Spec.** Describe the behaviour a visitor or author gets, as numbered requirements such as
    `EXP-03`. Say what and why, not how.
 2. **Accept.** The maintainer changes the status from Draft to Accepted. Code for a Draft spec
-   is a throwaway prototype and lives in `.tmp/` or on a prototype branch. The first version of the site is
+   is a throwaway prototype and lives in `.cache/` or on a prototype branch. The first version of the site is
    an exception, see D-08 in [decisions](specs/decisions.md).
 3. **Change.** Create `changes/YYYY-MM-DD-<slug>/plan.md` with a `Status:` line, the requirement
    IDs it covers, the tasks and how each one is verified.
