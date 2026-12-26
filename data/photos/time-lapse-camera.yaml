@@ -1,0 +1,16 @@
+- id: time-lapse-camera/from-camera-to-raspberry-pi
+  hash: 31feeea6bed06826
+  status: published
+  alt: "Diagram: a small camera sends pictures to a Raspberry Pi with an MQTT broker and an image recorder"
+  caption: One picture every five minutes for eight days, collected by a Raspberry Pi
+  role: hero
+  focus:
+    - 0.4
+    - 0.5
+  width: 799
+  height: 344
+  widths:
+    - 480
+    - 799
+  color: "#383838"
+  preview: data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoQAAcAA4BaJZwAApztVWDXMAD+2nyJksVZOtB2ZM8gxzLsxILnw3Vl3CClEqs+b8D1f6hAAAA=

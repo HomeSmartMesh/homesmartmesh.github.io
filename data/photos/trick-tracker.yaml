@@ -1,0 +1,33 @@
+- id: trick-tracker/board-front
+  hash: d4bf623bf6458593
+  status: published
+  alt: Computer picture of a dark green circuit board with the text Tricktracker, plugs on both sides and USB-C at the bottom
+  caption: The board as drawn in KiCad, with the BMX160 motion sensor in the upper half
+  role: hero
+  focus:
+    - 0.5
+    - 0.45
+  width: 860
+  height: 791
+  widths:
+    - 480
+    - 860
+  color: "#383838"
+  preview: data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAA8AA4BaJZwAApQdgB0T8AAA/und0m4x33VaT9d4YH6YMbiX4EDlcXuiNCKvf0PGP+GkAHyOPRAmC1xQicdvQknUC4IPWblYAlIA
+- id: trick-tracker/both-sides
+  hash: 48a3e097bd4ed8f2
+  status: published
+  alt: Computer picture of both sides of the board, with labels for sensors, plugs, buttons, radio module, card reader and buzzer
+  caption: Front and back with the names of the parts
+  role: parts
+  focus:
+    - 0.5
+    - 0.5
+  width: 1518
+  height: 816
+  widths:
+    - 480
+    - 1280
+    - 1518
+  color: "#283838"
+  preview: data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAkAA4BaJZwCsADPClKku4AA/uaF/7oukvXVCRq+bCcW682iuki7m1QixC6RvLhu4e8p55rXO1icvioEVBGBzRgAAA==

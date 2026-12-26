@@ -1,0 +1,32 @@
+- id: rover-balance/concept
+  hash: 364e2eecc307866f
+  status: published
+  alt: Collage with a game controller, a simulated robot, a limb with two wheels, a radio dongle and a motor
+  caption: "The idea of 2019: simulation, radio between the limbs, and motors with Hall sensors"
+  role: diagram
+  focus:
+    - 0.5
+    - 0.5
+  width: 1278
+  height: 711
+  widths:
+    - 480
+    - 1278
+  color: "#383838"
+  preview: data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAkAA4BaJYgCdAEe6uN0bywAAP5BN+6LkTOuvp7EfLEOdbrkfaOunW822t0+LN4DRPUDx6NXZTMkf3pRSvUSvYnxATyHVpWY6Loz8JGRgAAA
+- id: rover-balance/robot-in-the-simulation
+  hash: 8ff7e65f6bbb6ca9
+  status: published
+  alt: Simulated robot on a grey floor with an orange body, four long violet limbs and green wheels
+  caption: The robot in the Gazebo simulator
+  role: hero
+  focus:
+    - 0.6
+    - 0.4
+  width: 1280
+  height: 720
+  widths:
+    - 480
+    - 1280
+  color: "#989898"
+  preview: data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAAAwAQCdASoQAAkAA4BaJaQAA3AA/soeO8qHCoOvtwAAAA==

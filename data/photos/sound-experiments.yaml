@@ -1,0 +1,64 @@
+- id: sound-experiments/browser-and-python
+  hash: 00c8f6bbd4e806c5
+  status: published
+  alt: "Diagram: microphone and speaker at a browser, which exchanges data with a Python server through a WebSocket"
+  caption: The browser sends sound to Python and plays what comes back
+  role: hero
+  focus:
+    - 0.5
+    - 0.5
+  width: 1139
+  height: 352
+  widths:
+    - 480
+    - 1139
+  color: "#383838"
+  preview: data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoQAAUAA4BaJYwCdAED9XeZQAD+6fdVlKhWhAM/ZUFUd3M3mV6mxMNIBHIE2wAA
+- id: sound-experiments/dongle-as-sound-card
+  hash: f208b9892dec7f34
+  status: published
+  alt: "Diagram: sound goes from a computer over USB to an nRF52840 and back as a microphone signal"
+  caption: An nRF52840 with Zephyr returns the sound that the computer sends
+  role: diagram
+  focus:
+    - 0.5
+    - 0.5
+  width: 994
+  height: 418
+  widths:
+    - 480
+    - 994
+  color: "#383838"
+  preview: data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAcAA4BaJQBOgB6MpfiaAAD+wHlz5d5chfe99lhKPkJ3chDYZvRn5QvcSwxVmDjBxZfAl6vhoBG1QAA=
+- id: sound-experiments/python-alone
+  hash: 8612f9a2a063c2d1
+  status: published
+  alt: "Diagram: microphone, PortAudio, a processing step in Python, and a speaker"
+  caption: Python works on the sound between input and output
+  role: diagram
+  focus:
+    - 0.5
+    - 0.5
+  width: 638
+  height: 268
+  widths:
+    - 480
+    - 638
+  color: "#383838"
+  preview: data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoQAAcAA4BaJQBOgB8nU1zGAAD+6PJH4fAmBI4I1ITdMVqmH5dfC+LmT9IQO4sF/DyQPYO2cAA=
+- id: sound-experiments/see-sound
+  hash: d8e923f7890d20e5
+  status: published
+  alt: "Diagram: a sound source, an analyser and a canvas inside the Web Audio part of a browser, connected to a speaker"
+  caption: See Sound draws a playing sound in the browser
+  role: diagram
+  focus:
+    - 0.5
+    - 0.5
+  width: 667
+  height: 325
+  widths:
+    - 480
+    - 667
+  color: "#383838"
+  preview: data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAgAA4BaJaACdAEN+z3wAYAA/uvwFJ2Nd18XN9DQw+m/99iopk2mQelbojr8CbmVfs78gnnsAojAkYkAAAAA

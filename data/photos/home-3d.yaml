@@ -1,0 +1,33 @@
+- id: home-3d/model-in-blender
+  hash: a465235b4b371962
+  status: published
+  alt: Grey 3D model of the same rooms on a grid, with thin lines for the light of each lamp
+  caption: The model in Blender, where each lamp gets its name
+  role: process
+  focus:
+    - 0.5
+    - 0.5
+  width: 1680
+  height: 726
+  widths:
+    - 480
+    - 1280
+    - 1680
+  color: "#383838"
+  preview: data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADwAQCdASoQAAcAA4BaJaQAAt4+QXEcSAAA/uvuVP9m+DBJEyxvQTd1AAA=
+- id: home-3d/rooms-in-the-browser
+  hash: d47f70a6ce37159b
+  status: published
+  alt: 3D model of a flat without a roof, seen from above, with lamps as balls and cones, blue floors and blue radiators
+  caption: The colour of the floor is the temperature of the room
+  role: hero
+  focus:
+    - 0.5
+    - 0.5
+  width: 1253
+  height: 521
+  widths:
+    - 480
+    - 1253
+  color: "#f8f8f8"
+  preview: data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAQCdASoQAAcAA4BaJZQAAv5d9DNwAP72alQkXivwj1cjsoOzofSuyO7fU9mz98ATrJdJzE21pgqPwcwZ67PQuWnQ58Zt/dkBLUOah+3lChbiHAAAAA==

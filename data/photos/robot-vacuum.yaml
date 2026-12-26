@@ -1,0 +1,48 @@
+- id: robot-vacuum/chat
+  hash: b5d40916b9cefb5d
+  status: published
+  alt: "Telegram chat in which a command for the living room is answered with: Starting the livingroom cleaning"
+  caption: A chat message sends the robot to a room
+  role: screenshot
+  focus:
+    - 0.5
+    - 0.7
+  width: 926
+  height: 922
+  widths:
+    - 480
+    - 926
+  color: "#78b8d8"
+  preview: data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQAgCdASoQABAAA4BaJbACdEf/gbiDIUXoAP72V2eyv7nvJqrLcHpNHWqG10QLZCCZbSKN5bp0up1JKXpDv3XdzsrwzepwAAA=
+- id: robot-vacuum/map-of-the-rooms
+  hash: abb12778db49b668
+  status: published
+  alt: Floor plan in four colours with the robot, its path, a blocked area and a virtual wall
+  caption: The map that the robot drew with its lidar
+  role: screenshot
+  focus:
+    - 0.5
+    - 0.4
+  width: 830
+  height: 727
+  widths:
+    - 480
+    - 830
+  color: "#b8b8b8"
+  preview: data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQAgCdASoQAA4AA4BaJagCdADRW4essgYYAP7uPWDlLDGaUF6XdNrJh5imzC8/N9eJvIJvQ08FKNMOQKa7h6SSVbz537jrz7KDWTkzPeF086KjzGRhA5z+OT5PRA1+IYwtksAA
+- id: robot-vacuum/web-page
+  hash: b1ed8bb3ef55b7d9
+  status: published
+  alt: Web page with blue buttons such as Start, Spot, Go to and Zones, and a battery at 100%
+  caption: The web page of Valetudo, served by the robot itself
+  role: screenshot
+  focus:
+    - 0.5
+    - 0.4
+  width: 938
+  height: 490
+  widths:
+    - 480
+    - 938
+  color: "#e8e8f8"
+  preview: data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABwAgCdASoQAAgAA4BaJagCdFkAbn+B6Jsspn6UAP7rsI2sUYaRwXfsFPt+rA5zeUSdfQmrXTGZbwPE5tqOCK7y2sT6hyHK9ubeCoMpdoAAAA==
