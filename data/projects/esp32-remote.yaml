@@ -2,6 +2,10 @@ id: esp32-remote
 title: ESP32 Remote
 line: Two buttons and a display that set the heating of a room.
 domain: [smart-home, electronics]
+status: sleeping
+today: "Not in use at the moment."
+next:
+  - "A new remote with an e-ink display that needs very little battery"
 level: standard
 order: 10
 color: "#35606e"

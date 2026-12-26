@@ -1,0 +1,18 @@
+---
+import type {Project} from '../lib/db';
+/** Why the project is in its state, and what could come next. Shown only where it is known. */
+const {project: {today, next}} = Astro.props as {project: Project};
+---
+{(today || next.length > 0) && (
+    <section>
+        {today && <div><h2>Today</h2><p>{today}</p></div>}
+        {next.length > 0 && <div><h2>What could come next</h2><ul>{next.map((idea) => <li>{idea}</li>)}</ul></div>}
+    </section>
+)}
+
+<style>
+    section { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--m) var(--l); padding: var(--l) var(--edge); }
+    h2 { font-size: var(--title-3); margin-bottom: .6rem; }
+    p, li { font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.4; max-width: 30em; margin: 0; }
+    ul { margin: 0; padding-left: 1.1em; display: grid; gap: .4rem; }
+</style>

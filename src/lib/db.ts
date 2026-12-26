@@ -8,8 +8,9 @@ import {z} from 'astro/zod';
 export const domains = {
     'smart-home': 'Smart home', robotics: 'Robotics', electronics: 'Electronics', toys: 'Toys', '3d-printing': '3D printing',
 } as const;
+/** Sleeping: not in use, but not given up. Deprecated: something else replaced it, or there is a reason against it. */
 export const statuses = {
-    idea: 'Idea', building: 'Being built', 'in-use': 'In use', finished: 'Finished', retired: 'Retired',
+    idea: 'Idea', building: 'Being built', 'in-use': 'In use', finished: 'Finished', sleeping: 'Sleeping', deprecated: 'Deprecated',
 } as const;
 
 const keys = <T extends object>(list: T) => Object.keys(list) as [keyof T & string, ...(keyof T & string)[]];
@@ -29,6 +30,10 @@ const projectSchema = z.strictObject({
     domain: z.array(z.enum(keys(domains))).min(1),
     /** Left out when no source says it. */
     status: z.enum(keys(statuses)).optional(),
+    /** Why it is in this state, in one or two sentences. */
+    today: z.string().optional(),
+    /** Ideas and open questions for the next step. */
+    next: z.array(z.string()).default([]),
     level: z.enum(['lead', 'standard', 'small']),
     /** Place in the explorer. Projects without one come last, by title. */
     order: z.number().default(1000),
@@ -120,7 +125,6 @@ export const projectsWith = (term: Term) => projects.filter((project) => project
 /** Parts and topics that at least one project uses. */
 export const usedTerms = [...parts, ...topics].filter((term) => projectsWith(term).length);
 
-/** Other projects that share the most, each with the reason. */
 /** Projects with something in common. A rare part counts more than a common topic, and neighbours on the start page win a tie. */
 export function related(project: Project, count = 3) {
     const own = termsOf(project);

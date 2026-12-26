@@ -2,6 +2,7 @@ id: wire-spools
 title: Wire Spools
 line: Ten printed spools on one stand, one for each colour of wire.
 domain: [3d-printing, electronics]
+status: in-use
 level: small
 order: 20
 color: "#7c3a2b"

@@ -2,6 +2,8 @@ id: led-panel
 title: LED Panel
 line: A bent panel of NeoPixels that paints the desk with colour.
 domain: [electronics, smart-home]
+status: deprecated
+today: "Thrown away. It needed too much space and too much power."
 level: standard
 order: 9
 color: "#8b2f74"

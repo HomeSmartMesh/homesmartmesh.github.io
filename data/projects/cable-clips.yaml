@@ -2,6 +2,7 @@ id: cable-clips
 title: Cable Clips
 line: Clips that lead a cable along the edge of the floor.
 domain: [3d-printing]
+status: in-use
 level: small
 order: 19
 color: "#6b5a3a"

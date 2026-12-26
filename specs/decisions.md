@@ -12,6 +12,7 @@
 | D-06 | The site is first deployed under a path on GitHub Pages, so every link and file must work from a sub-path. Name and final address come later | 2026-12-25 |
 | D-07 | The Cloudflare R2 bucket for media is `projects-media` | 2026-12-25 |
 | D-08 | Build and deploy the real site now, while the specs are drafts, and refine both together | 2026-12-25 |
+| D-09 | States are idea, being built, in use, finished, sleeping and deprecated. Sleeping is not in use but not given up. Deprecated has a replacement or a reason | 2026-12-26 |
 
 ## Open
 
@@ -27,3 +28,4 @@
 | Q-08 | Are 3D models part of the database, with their own viewer? | Yes, see [3D viewer](../docs/3d-viewer.md) |
 | Q-09 | Where do videos live? | Longer ones on YouTube, uploaded by hand. Short silent clips follow the photo flow |
 | Q-10 | What is the site called, and at which final address? | Decide after the first deployment. The maintainer considers leaving the "mesh" name behind and going beyond the home network |
+| Q-11 | What belongs on the site, in electro-context and in the project repositories? | See [site and repositories](../docs/site-and-repositories.md) |

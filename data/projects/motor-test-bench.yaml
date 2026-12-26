@@ -2,6 +2,10 @@ id: motor-test-bench
 title: Motor Test Bench
 line: A printed stand that measures exactly how a motor turns.
 domain: [electronics, 3d-printing]
+status: deprecated
+today: "It was a one-off experiment. The motors of Rovi come with encoders."
+next:
+  - "Is it worth the effort to solder boards by hand that sense a motor?"
 level: small
 order: 17
 color: "#434a54"

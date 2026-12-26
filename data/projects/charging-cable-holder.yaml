@@ -2,6 +2,8 @@ id: charging-cable-holder
 title: Charging Cable Holder
 line: The cables wait at the edge of the table instead of falling behind it.
 domain: [3d-printing]
+status: deprecated
+today: "A charger with several ports sits in a drawer now, with short cables."
 level: small
 order: 21
 color: "#9a2f33"

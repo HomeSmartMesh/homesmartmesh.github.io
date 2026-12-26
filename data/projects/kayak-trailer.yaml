@@ -2,6 +2,7 @@ id: kayak-trailer
 title: Kayak Trailer
 line: Two wheels that carry the kayak to the water, then ride along behind the seat.
 domain: [3d-printing]
+status: in-use
 level: lead
 order: 5
 color: "#1c5d99"

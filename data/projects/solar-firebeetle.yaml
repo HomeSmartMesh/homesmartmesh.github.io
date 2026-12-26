@@ -2,6 +2,8 @@ id: solar-firebeetle
 title: Solar FireBeetle
 line: A small ESP32 board that runs from a solar panel and a battery.
 domain: [electronics]
+status: sleeping
+today: "Not in use at the moment."
 level: standard
 order: 16
 color: "#5d5212"

@@ -2,7 +2,8 @@ id: simple-mesh-sensortag
 title: Simple Mesh SensorTag
 line: A small sensor in a printed case that speaks its own radio protocol.
 domain: [electronics, smart-home]
-status: retired
+status: deprecated
+today: "Zigbee sensors do this job now."
 level: standard
 order: 15
 color: "#22559c"

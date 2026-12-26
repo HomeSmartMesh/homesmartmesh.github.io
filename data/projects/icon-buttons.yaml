@@ -2,6 +2,12 @@ id: icon-buttons
 title: Icon Buttons
 line: Printed buttons that say what they do.
 domain: [3d-printing]
+status: deprecated
+today: "Ready-made Aqara buttons do this job now."
+next:
+  - "Which uses deserve a button of their own?"
+  - "Tags and figurines instead of buttons, as with the NFC Whale"
+  - "A dashboard made of buttons"
 level: small
 order: 22
 color: "#3d4470"

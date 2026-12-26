@@ -2,6 +2,8 @@ id: indoor-positioning
 title: Indoor Positioning
 line: Radio modules in the corners of a room show where a tag is.
 domain: [electronics]
+status: sleeping
+today: "Not in use at the moment, but not given up."
 level: standard
 order: 8
 color: "#6b4a12"

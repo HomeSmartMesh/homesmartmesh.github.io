@@ -2,6 +2,10 @@ id: dongle-programmer
 title: Dongle Programmer
 line: A printed clip that programs a USB dongle without soldering.
 domain: [electronics, 3d-printing]
+status: sleeping
+today: "It still works, but the tags it was used for are on hold."
+next:
+  - "A better design first, because the spring pins slip out easily"
 level: standard
 order: 13
 color: "#28527a"

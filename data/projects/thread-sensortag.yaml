@@ -2,7 +2,10 @@ id: thread-sensortag
 title: Thread SensorTag
 line: A battery sensor on its own circuit board, for light, temperature, humidity and pressure.
 domain: [electronics, smart-home]
-status: retired
+status: sleeping
+today: "Zigbee sensors do this job now. The tags are on hold."
+next:
+  - "Test the tags with the updated firmware"
 level: standard
 order: 7
 color: "#2f5a86"
@@ -13,7 +16,6 @@ cover: tag-in-its-adapter
 facts:
   - { label: Radio, value: "nRF52840 on an MS88SF2 module" }
   - { label: Versions, value: "1.0 in February and 1.1 in April 2021" }
-  - { label: Today, value: "Zigbee sensors do this job" }
 sections:
   - title: First on a breadboard
     text:

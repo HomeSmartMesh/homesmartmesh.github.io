@@ -24,16 +24,17 @@ Rules for the agent:
 
 ## Next question
 
-**OP-01**
+**OP-06**
 
 ## All projects
 
 | ID | Question | What it improves |
 | --- | --- | --- |
-| OP-01 | Which of these are still in use, finished or retired? Kayak Trailer, Indoor Positioning, LED Panel, ESP32 Remote, Wall Switch Cover, Under-desk Shelf, Dongle Programmer, Voronoi Shapes, Solar FireBeetle, Motor Test Bench, Handbag Hanger, Cable Clips, Wire Spools, Charging Cable Holder, Icon Buttons | The state filter and the line below each title |
 | OP-02 | In which year did these start? Kayak Trailer, House Model, Wall Switch Cover, Under-desk Shelf, Dongle Programmer, Handbag Hanger, Cable Clips, Wire Spools, Charging Cable Holder, Icon Buttons | The line below each title |
 | OP-03 | Are these start years right? They come from repository dates: LED Panel 2018, Simple Mesh SensorTag 2018, Motor Test Bench 2019, ESP32 Remote 2020, Voronoi Shapes 2020 | Correct facts |
 | OP-04 | Which projects should be large on the start page, and in which order? | The first impression |
+| OP-06 | Does the [proposal for the site, electro-context and the repositories](docs/site-and-repositories.md) fit, and is Rovi the right first page for "Schematics and pins"? | The site as a tool, not only a gallery |
+| OP-07 | Should some ideas stay private? | What goes on the pages |
 | OP-05 | Which project is missing completely? | The collection |
 
 ## By project
@@ -46,21 +47,28 @@ Rules for the agent:
 | OP-13 | Home Automation | Which rule do you notice most in daily life? |
 | OP-14 | Retro Light | Where did the beam come from? |
 | OP-15 | Kayak Trailer | How far has it rolled, and does the second version hold? Can the models be shared? |
-| OP-16 | Icon Buttons | What do they control? |
-| OP-17 | Motor Test Bench | Which motor is it, and what did you want to find out? |
-| OP-18 | Indoor Positioning | What was the plan for it, and how precise was it in your rooms? |
+| OP-17 | Motor Test Bench | Which motor is it? |
+| OP-18 | Indoor Positioning | What could wake it up again, and how precise was it in your rooms? |
 | OP-19 | LED Panel | How many LEDs does it have, and what does it show? |
-| OP-20 | Solar FireBeetle | Did the sun give enough power to run it all the time? |
+| OP-20 | Solar FireBeetle | It is shown as sleeping, because no reason against it is known. Is that right? Did the sun give enough power? |
+| OP-24 | Thread SensorTag | Who updated the firmware, and where is it? |
 | OP-21 | Under-desk Shelf | What stands on it? |
 | OP-22 | Cable Clips, Wire Spools, Charging Cable Holder | Can the models be shared for printing? |
 | OP-23 | Failed Prints | Which failure taught you the most? |
 
 ## Ideas
 
-None yet. The maintainer's ideas are collected here.
+Ideas for one project are in its data file, as `next`, and show on its page. Ideas across projects:
+
+- **Control the home without a phone.** An e-ink remote, a dashboard of buttons, or tags and figurines as with
+  the NFC Whale. Which use fits which?
+- **A site for thinking.** See the state of all projects, and get to schematics and pinouts in one click. See the
+  [proposal](docs/site-and-repositories.md).
 
 ## Answered
 
 | ID | Point | Answer | Date |
 | --- | --- | --- | --- |
+| OP-01 | Which projects are still in use? | A new state, sleeping, for projects that are not in use but not given up. Deprecated means replaced, or a reason against it. States and reasons are on the pages | 2026-12-26 |
+| OP-16 | Icon Buttons: what do they control? | Not in use. Aqara buttons do the job, ideas are on the page | 2026-12-26 |
 | OP-00 | House Model: can the photo of the real house be shown? | Yes, as it is | 2026-12-26 |

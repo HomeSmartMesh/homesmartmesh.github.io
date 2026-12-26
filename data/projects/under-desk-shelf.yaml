@@ -2,6 +2,7 @@ id: under-desk-shelf
 title: Under-desk Shelf
 line: A shelf that hangs from the desk on steel legs and printed joints.
 domain: [3d-printing]
+status: in-use
 level: standard
 order: 12
 color: "#6a4632"

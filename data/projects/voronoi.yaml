@@ -2,6 +2,7 @@ id: voronoi
 title: Voronoi Shapes
 line: Random cells from the browser, ready for the 3D printer.
 domain: [3d-printing]
+status: in-use
 level: standard
 order: 14
 color: "#7a3e1d"

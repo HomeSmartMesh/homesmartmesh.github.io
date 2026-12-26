@@ -2,6 +2,7 @@ id: handbag-hanger
 title: Handbag Hanger
 line: Hang a handbag the way you hang clothes.
 domain: [3d-printing]
+status: in-use
 level: small
 order: 18
 color: "#74502c"

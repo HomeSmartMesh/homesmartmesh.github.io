@@ -2,6 +2,7 @@ id: wall-switch-cover
 title: Wall Switch Cover
 line: A printed frame puts a smart switch on top of the old one.
 domain: [smart-home, 3d-printing]
+status: in-use
 level: standard
 order: 11
 color: "#4f5a2a"

@@ -22,7 +22,7 @@ id: nfc-whale
 title: NFC Whale
 line: Put a figurine on the whale and the phone plays its song.
 domain: [toys, electronics]
-status: finished        # idea | building | in-use | finished | retired
+status: finished        # idea | building | in-use | finished | sleeping | deprecated
 level: lead             # lead | standard | small
 parts: [m5-atom-lite]
 topics: [nfc, bluetooth, 3d-printing]

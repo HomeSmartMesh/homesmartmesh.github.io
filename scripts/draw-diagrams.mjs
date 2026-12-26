@@ -140,3 +140,21 @@ diagram('visitor-paths', 1000, 470, 'Visitors enter at the explorer or directly 
   d.arrow('topic.t', 'project.b');
 });
 console.log('Diagrams written to docs/diagrams.');
+
+diagram('site-and-repositories', 1000, 500, 'Project repositories hold the detail, electro-context connects them, the site gives the overview and the short way to the detail', d => {
+  d.region(20, 20, 290, 460, 'Project repositories');
+  d.region(355, 20, 290, 460, 'electro-context');
+  d.region(690, 20, 290, 460, 'This site');
+  d.box('code', 45, 70, 240, 90, 'Code and setup', ['commands, firmware,', 'build and flash steps'], 'grey');
+  d.box('issues', 45, 200, 240, 90, 'Technical detail', ['protocols, measurements,', 'diagrams, few photos'], 'grey');
+  d.box('map', 380, 70, 240, 90, 'Map of each project', ['which repositories, files', 'and pages belong to it'], 'sand');
+  d.box('plans', 380, 200, 240, 90, 'Plans and decisions', ['across electronics,', 'firmware and printing'], 'sand');
+  d.box('agent', 380, 330, 240, 90, 'Agent ends a plan', ['did state, next step', 'or wiring change?'], 'sand');
+  d.box('look', 715, 70, 240, 90, 'Look', ['photos and story,', 'for everyone'], 'green');
+  d.box('think', 715, 200, 240, 90, 'Think', ['state, reason, next ideas,', 'all projects at once'], 'green');
+  d.box('bench', 715, 330, 240, 90, 'Work', ['schematic, pinout, wiring,', 'link to the exact file'], 'blue');
+  d.arrow('map.l', 'code.r'); d.arrow('map.l', 'issues.r', '', { a: .75 });
+  d.arrow('plans.b', 'agent.t');
+  d.arrow('agent.r', 'think.l', 'updates', { b: .7, ly: 5 });
+  d.arrow('agent.r', 'bench.l');
+});
