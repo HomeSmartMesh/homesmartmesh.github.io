@@ -1,13 +1,18 @@
 ---
-import {sheetsOf, sheetsPath} from '../lib/sheets';
+import type {Project, Term} from '../lib/db';
+import {boardsOf, sheetsOf, sheetsPath} from '../lib/sheets';
 import {href} from '../site';
-/** The short way from a project to its schematics and pins. */
-const {id} = Astro.props as {id: string};
+/** The short way to the schematics and pins of a project or a part. A project without its own sheets leads to its boards. */
+const {of} = Astro.props as {of: Project | Term};
+const links = sheetsOf(of.id) ? [{id: of.id, title: 'Schematics and pins'}]
+    : 'parts' in of ? boardsOf(of).map(({id, title}) => ({id, title: `Pins of the ${title}`})) : [];
 ---
-{sheetsOf(id) && <a href={href(sheetsPath(id))}>Schematics and pins</a>}
+{links.map(({id, title}) => <a class:list={{plain: !('parts' in of)}} href={href(sheetsPath(id))}>{title}</a>)}
 
 <style>
     a { display: inline-block; justify-self: start; padding: .7rem 1.1rem; border-radius: 4px; background: #fff; color: #131516; font-weight: 600; text-decoration: none; }
     a:hover { background: #e4e8e6; }
-    a:focus-visible { outline-color: #fff; }
+    .plain { margin-top: 1.5rem; background: var(--ink); color: var(--ground); }
+    .plain:hover { background: var(--soft); }
+    a:not(.plain):focus-visible { outline-color: #fff; }
 </style>

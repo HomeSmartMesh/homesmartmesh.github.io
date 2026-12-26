@@ -14,14 +14,6 @@ schematics:
     file: nfc-manta.svg
     size: [960, 486]
     source: { title: "Notes on the reader", url: "https://github.com/VectorMind/electro-context/blob/main/projects/nfc-reader/README.md#c3-wiring" }
-  - id: display-board
-    title: Schematic of the manta's board
-    text:
-      - "ESP32-C3 with 0.42-inch OLED. The whale has an ESP32-C3 SuperMini instead."
-    alt: "Schematic of the ESP32-C3 board with USB-C, voltage regulator, OLED, two buttons and two rows of pins."
-    file: esp32-c3-oled.svg
-    size: [1122.6667, 793.33331]
-    source: { title: "Example for this board", url: "https://github.com/ESP32Home/oled_042" }
 sheets:
   - id: reader
     title: Reader wiring

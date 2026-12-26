@@ -46,6 +46,8 @@ The site needs no keys. Only the photo tool does, and it runs on the home server
   repository, because it is larger than 50 MB.
 - `Zoom.astro` moves a cached picture of the drawing and redraws the lines only at rest. Moving a large SVG directly
   took about 300 ms per frame on a computer with a weak graphics chip, now it is about 33 ms.
+- Pinouts of bought boards are made by `scripts/draw-pinouts.mjs`, checked against the maker's documents. A sheet file in
+  `data/sheets` is named after a project or a part. If a project has no sheet of its own, its button leads to its boards.
 - Before adding an SVG, remove invisible texts. They made one drawing slow.
 - `Video.astro` shows a still from `public/videos/<id>.webp`. Cut black bars off the still, and give its size in the
   project file, so that the player has the right shape.

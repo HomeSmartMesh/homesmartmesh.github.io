@@ -1,0 +1,8 @@
+---
+import Sheets from '../../../components/Sheets.astro';
+import {ownersWithSheets} from '../../../lib/sheets';
+
+export const getStaticPaths = () =>
+    ownersWithSheets.filter(({path}) => path.startsWith('parts/')).map((owner) => ({params: {id: owner.id}, props: {owner}}));
+---
+<Sheets owner={Astro.props.owner} />

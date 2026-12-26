@@ -3,6 +3,7 @@
 - { id: bme280, title: BME280, line: "Sensor for temperature, humidity and pressure." }
 - { id: dwm1001, title: DWM1001, line: Radio module that measures distances with ultra-wideband. }
 - { id: esp32, title: ESP32, line: Microcontroller with Wi-Fi and Bluetooth. }
+- { id: esp32-c3, title: ESP32-C3, line: "Small microcontroller with Wi-Fi and Bluetooth, on tiny boards." }
 - { id: hue, title: Philips Hue, line: Lamps and dimmers for Zigbee. }
 - { id: ms8607, title: MS8607, line: "Sensor for temperature, humidity and pressure." }
 - { id: neopixel, title: NeoPixel, line: LEDs that take a colour each from a single wire. }

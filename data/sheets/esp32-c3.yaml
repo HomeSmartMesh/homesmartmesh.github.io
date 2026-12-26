@@ -1,0 +1,41 @@
+# Shown on /parts/esp32-c3/schematics-and-pins/. The pinout is drawn by scripts/draw-pinouts.mjs.
+schematics:
+  - id: supermini
+    title: Pins of the SuperMini
+    text:
+      - "The small board with USB-C and no display. Several makers sell it, so compare the names printed on yours. From below, left and right are swapped."
+    alt: "SuperMini with USB at the top. Left from top to bottom: 5, 6, 7, 8, 9, 10, 20, 21. Right: 5V, G, 3V3, 4, 3, 2, 1, 0."
+    file: esp32-c3-supermini.svg
+    size: [900, 482]
+    source: { title: "nologo.tech, a maker of this board", url: "https://www.nologo.tech/en/product/esp32/esp32c3SuperMini/esp32C3SuperMini.html" }
+  - id: display-board
+    title: Board with the small display
+    text:
+      - "ESP32-C3 with a 0.42-inch OLED, 72 × 40 pixels."
+    alt: "Schematic of the ESP32-C3 board with USB-C, voltage regulator, OLED, two buttons and two rows of pins."
+    file: esp32-c3-oled.svg
+    size: [1122.6667, 793.33331]
+    source: { title: "Example for this board", url: "https://github.com/ESP32Home/oled_042" }
+sheets:
+  - id: boards
+    title: The two boards side by side
+    head: [Use, SuperMini, With display]
+    rows:
+      - ["Pins on the edges", "GPIO0 to 10, 20, 21", "GPIO0 to 10, 20, 21"]
+      - ["Blue LED, on when low", GPIO8, GPIO8]
+      - ["BOOT button", GPIO9, GPIO9]
+      - ["Serial", "RX GPIO20, TX GPIO21", "RX GPIO20, TX GPIO21"]
+      - ["I²C", "SDA GPIO8, SCL GPIO9, unless the program sets others", "Display: SDA GPIO5, SCL GPIO6, address 0x3C"]
+      - ["SPI, as preset", "SCK GPIO4, MISO GPIO5, MOSI GPIO6, SS GPIO7", ""]
+    source: { title: "Schematic of the board with display", schematic: display-board }
+  - id: care
+    title: Pins that need care
+    head: [Pin, Why]
+    rows:
+      - ["GPIO2, 8, 9", "Read at the start. A wrong level there can keep the program from starting."]
+      - ["GPIO0 to 5", "The only ones that can wake the chip from deep sleep."]
+      - ["GPIO12 to 17", "Usually taken by the flash memory, and not on the edges."]
+      - ["GPIO18, 19", "USB."]
+    notes:
+      - "The pins work with 3.3 V. They are not made for 5 V."
+    source: { title: "Espressif, pins of the ESP32-C3", url: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/api-reference/peripherals/gpio.html" }

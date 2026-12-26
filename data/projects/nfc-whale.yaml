@@ -8,7 +8,7 @@ order: 1
 color: "#1f6fd0"
 from: 2026
 topics: [nfc, bluetooth, 3d-printing, android]
-parts: [esp32, pn532, ntag215]
+parts: [esp32, esp32-c3, pn532, ntag215]
 cover: owl-on-the-whale
 facts:
   - { label: Size, value: 110 × 72 × 44 mm }

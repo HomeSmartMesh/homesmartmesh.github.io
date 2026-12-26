@@ -47,7 +47,7 @@ const calm = project.level === 'small' || !cover || shape(cover) < 1.3;
                 <h1>{project.title}</h1>
                 <p class="line">{project.line}</p>
                 {project.intro.map((text) => <p>{text}</p>)}
-                <SheetsLink id={project.id} />
+                <SheetsLink of={project} />
                 <Facts project={project} />
                 <Links project={project} />
             </div>
@@ -59,7 +59,7 @@ const calm = project.level === 'small' || !cover || shape(cover) < 1.3;
                 <div>
                     <h1>{project.title}</h1>
                     <p>{project.line}</p>
-                    <SheetsLink id={project.id} />
+                    <SheetsLink of={project} />
                 </div>
             </div>
             <div class="facts"><Facts project={project} code /></div>

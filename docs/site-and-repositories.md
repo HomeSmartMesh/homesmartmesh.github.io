@@ -53,7 +53,7 @@ The facts come from drawings and notes that were spread over the old site and th
 | --- | --- |
 | Thread SensorTag | Schematic, board drawing, sensor addresses and pins |
 | Simple Mesh SensorTag | Schematic, both sides of the board |
-| NFC Whale | Wiring of both versions, schematic of the first ESP32-C3 board |
+| NFC Whale | Wiring of both versions |
 | Indoor Positioning | Schematic of the DWM1001 board |
 | Retro Light | Signal chain, cut of the mains wave, pinout of the M5 Atom |
 | Solar FireBeetle | Schematic at the maker |

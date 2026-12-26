@@ -2,6 +2,7 @@
 import type {Term} from '../lib/db';
 import {projectsWith} from '../lib/db';
 import Page from '../layouts/Page.astro';
+import SheetsLink from './SheetsLink.astro';
 import Wall from './Wall.astro';
 const {term} = Astro.props as {term: Term};
 const found = projectsWith(term);
@@ -10,6 +11,7 @@ const found = projectsWith(term);
     <div>
         <h1>{term.title}</h1>
         <p>{term.line} Used in {found.length === 1 ? 'one project' : `${found.length} projects`}.</p>
+        <SheetsLink of={term} />
     </div>
     <Wall projects={found} />
 </Page>

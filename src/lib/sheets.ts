@@ -1,8 +1,8 @@
 import {parse} from 'yaml';
 import {z} from 'astro/zod';
-import {projects} from './db';
+import {parts, projects, type Project} from './db';
 
-/** Reference sheets for work at the desk: schematics, pins, wiring and commands of a project. One file per project in data/sheets. */
+/** Reference sheets for work at the desk: schematics, pins, wiring and commands of a project, or of a board that several projects can use. One file per project or part in data/sheets. */
 const link = z.strictObject({title: z.string(), url: z.url()});
 const stored = new Set(Object.keys(import.meta.glob('/public/schematics/*.svg', {query: '?url'})).map((path) => path.split('/').at(-1)!));
 const schema = z.strictObject({
@@ -34,10 +34,12 @@ const schema = z.strictObject({
 });
 export type Sheets = z.infer<typeof schema>;
 
+const owners = [...projects.map(({id, title, color}) => ({id, title, color, path: `projects/${id}/`})), ...parts.map(({id, title}) => ({id, title, color: undefined as string | undefined, path: `parts/${id}/`}))];
+export type Owner = (typeof owners)[number];
 const files = Object.entries(import.meta.glob<string>('/data/sheets/*.yaml', {query: '?raw', import: 'default', eager: true}));
 const all = new Map(files.map(([file, text]) => {
     const id = file.split('/').at(-1)!.replace('.yaml', '');
-    if (!projects.some((project) => project.id === id)) throw new Error(`${file}: there is no project "${id}".`);
+    if (owners.filter((owner) => owner.id === id).length !== 1) throw new Error(`${file}: "${id}" has to be the id of one project or one part.`);
     const result = schema.safeParse(parse(text));
     if (!result.success) throw new Error(`${file}\n${z.prettifyError(result.error)}`);
     for (const {title, head, rows} of result.data.sheets)
@@ -47,6 +49,9 @@ const all = new Map(files.map(([file, text]) => {
     return [id, result.data] as const;
 }));
 
-export const sheetsOf = (projectId: string) => all.get(projectId);
-export const sheetsPath = (projectId: string) => `projects/${projectId}/schematics-and-pins/`;
-export const projectsWithSheets = projects.filter(({id}) => all.has(id));
+export const sheetsOf = (id: string) => all.get(id);
+/** Projects and parts with sheets, each with the path of its own page. */
+export const ownersWithSheets = owners.filter(({id}) => all.has(id));
+export const sheetsPath = (id: string) => `${owners.find((owner) => owner.id === id)!.path}schematics-and-pins/`;
+/** Boards in a project that have their own sheets, so each pinout exists once. */
+export const boardsOf = (project: Project) => parts.filter(({id}) => project.parts.includes(id) && all.has(id));
