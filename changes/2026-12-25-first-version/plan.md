@@ -1,6 +1,6 @@
 # Put a first version online
 
-Status: Active
+Status: Done
 
 Covers: VIS-01, DAT-01, EXP-01, PAG-01, PHO-01, DES-01
 
@@ -15,7 +15,7 @@ version shows how they feel in use.
 - [x] Pages made from data alone for Retro Light, Home Automation and Rovi
 - [x] Topic and part pages, and all public data in `database.json`
 - [x] Checks for links, headings, picture texts and size budgets
-- [ ] Deployment to GitHub Pages on every push to `main`
+- [x] Deployment to GitHub Pages on every push to `main`
 
 ## Choices made on the way
 
@@ -36,3 +36,4 @@ All of them are easy to change.
 - `npm run check` passes, and `node scripts/check-site.mjs --pictures` finds every picture public.
 - Checked in the browser at 1280 × 800 and 375 × 812, light and dark: no sideways scrolling, no console errors.
 - Filters, their address, the back button, the photo viewer and the sample tune were tried in the browser.
+- Live since 2026-12-26 at <https://homesmartmesh.github.io/smart-home-projects/>, where the pages were opened again.
