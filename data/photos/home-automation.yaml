@@ -250,3 +250,20 @@
     - 730
   color: "#686868"
   preview: data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoQABAAA4BaJZQAAp1HREgkAAD+qfJxns5Jx1ouUhitrtHnTb/h+LLVWJWAbe3ZaM09TonK41KK3V5xW/g7gMKwVtSz+yWFn0G+VAAA
+- id: home-automation/window-valve-contact-and-android-app
+  hash: 22814f1ef8fbba2a
+  status: published
+  alt: "Four pictures side by side: an open window, a radiator valve showing OFF, two window contacts, and an app with the day of a living room"
+  caption: "The whole rule in four pictures: an open window, the valve that goes off, the contacts that noticed it, and the app"
+  role: hero
+  focus:
+    - 0.46
+    - 0.33
+  width: 2560
+  height: 1200
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#e8f8f8"
+  preview: data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAgAA4BaJZwAAi1a5kU1oADMn4hrDwF5bc0qVpQ/+9t0WvuWv2IUhYSseCZEtJb+hLH/2FBJFz+9AAA=
