@@ -1,6 +1,6 @@
 # Home automation page for people who build similar things
 
-Status: Active
+Status: Done
 
 Covers: PAG-02, PAG-05, PAG-06, PAG-13, PAG-14, PAG-15, PHO-03, DES-02, DES-03
 
@@ -16,7 +16,7 @@ hobbyists who build similar things and want outcomes, tricks, decisions and less
 - [x] Design decisions with a simple drawing, and a timeline with one photo for each era
 - [x] Public demo of the 3D home, with a large button here and on the Home in 3D page
 - [x] Ten pictures published through the photo tool
-- [ ] Deployed and looked at on the live site
+- [x] Deployed and looked at on the live site
 
 ## Sources
 
