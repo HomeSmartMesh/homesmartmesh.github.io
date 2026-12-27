@@ -11,7 +11,7 @@ path of the values, and the power measurements in the open.
 
 - [x] Simple Mesh: a small network to send messages through, one wake-up as a curve, the power fault, the trace of a message
 - [x] Thread: the board with all its parts, the power capture, a battery slider, the path from tag to graph, both tags compared
-- [x] No BME280 on the Thread page. The breadboard photo is not shown any more, see OP-32
+- [x] No BME280 on the Thread page. The breadboard photo stays off the site, as the maintainer decided
 - [x] Shared blocks `Chart` and `Numbers`, and a second place for own blocks after the photos
 
 ## Sources
@@ -22,7 +22,8 @@ path of the values, and the power measurements in the open.
   it sends. The places and most numbers of the devices are made up, and the page calls it a model.
 - Battery slider: calculated from the measured averages, and the page says so.
 - Column 2026 and the 220 mAh: `docs/power-measurements.md` in nrf52_thread_sensortag.
-- Range of the light sensor, 0.036 to 120,000 lux: the first drawing on the old page. Not compared with the data sheet.
+- Range of the light sensor, 0 to 140,000 lux in steps down to 0.0042 lux: the data sheet of Vishay. The old page said 0.036 to
+  120,000 lux.
 
 ## Evidence
 

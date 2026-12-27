@@ -2,6 +2,7 @@
 import Chart from '../components/Chart.astro';
 import Moment from '../components/Moment.astro';
 import Numbers from '../components/Numbers.astro';
+import Out from '../components/Out.astro';
 import {threadCurrent} from '../lib/captures';
 import {battery, sleep} from '../lib/battery';
 const old = 'https://homesmartmesh.github.io/images/thread_sensortag/deep_sleep_current.png';
@@ -13,12 +14,8 @@ const first = battery(30);
         <p>A radio module with its processor, two sensors, a button, a colour LED and a coin cell on the back. Nothing else is needed to measure a room and send the values.</p>
     </Fragment>
     <div class="concept">
-        <svg viewBox="0 0 600 470" role="img" aria-label="The round board from the front: the radio module in the middle, the air sensor on the left, the light sensor on the right, a button on each side and seven contacts at the lower edge">
+        <svg viewBox="70 0 460 480" role="img" aria-label="The round board from the front: the radio module in the middle, the air sensor on the left, the light sensor on the right, a button on each side and seven contacts at the lower edge">
             <defs><clipPath id="tag-edge"><path d="M130 26H470V430H130z M0 60H600V400H0z" /></clipPath></defs>
-            <g class="lines">
-                <path d="M0 78H54L104 214" /><path d="M0 235H44L82 300" /><path d="M0 392H176L203 410" />
-                <path d="M600 78H470L398 90" /><path d="M600 235H512" /><path d="M600 392H474" stroke-dasharray="5 6" />
-            </g>
             <circle cx="300" cy="228" r="216" fill="#2c5a3f" clip-path="url(#tag-edge)" />
             <circle cx="300" cy="228" r="206" fill="none" stroke="#3f7a57" stroke-width="2" clip-path="url(#tag-edge)" />
             <g><path d="M188 38h224v282H188z" fill="#3f9a3a" />
@@ -31,22 +28,23 @@ const first = battery(30);
             {[[118, 326, 28], [482, 326, -28]].map(([x, y, turn]) => <g transform={`rotate(${turn} ${x} ${y})`}><path d={`M${x - 36} ${y - 20}h72M${x - 36} ${y + 20}h72`} stroke="#d9dcda" stroke-width="9" /><rect x={x - 27} y={y - 29} width="54" height="58" rx="3" fill="#4d5557" /><circle cx={x} cy={y} r="14" fill="#23292c" /></g>)}
             <g class="led"><rect x="172" y="344" width="24" height="24" rx="3" fill="#f4f4f1" /><circle cx="178" cy="356" r="4.5" fill="#e5484d" /><circle cx="184" cy="350" r="4.5" fill="#30a46c" /><circle cx="190" cy="359" r="4.5" fill="#3e8bf0" /></g>
             {pads.map((name, i) => <g><circle cx={206 + i * 32} cy="408" r="11" fill="#e9c46a" /><circle cx={206 + i * 32} cy="408" r="5" fill="#120f0d" /><text x={206 + i * 32 - (name === 'GND' ? 16 : 0)} y="388" class="pad">{name}</text></g>)}
+            {[[300, 78], [118, 180], [480, 180], [118, 326], [430, 404], [300, 455]].map(([x, y], i) => <g class="mark"><circle cx={x} cy={y} r="17" /><text x={x} y={y + 7}>{i + 1}</text></g>)}
         </svg>
         <div class="card air">
             <svg viewBox="0 0 150 48" aria-hidden="true"><path d="M17 8a6 6 0 0 1 12 0v19a11 11 0 1 1-12 0z" fill="#f3efe8" /><path d="M23 14v22" stroke="#e5484d" stroke-width="5" stroke-linecap="round" /><circle cx="23" cy="36" r="6.5" fill="#e5484d" /><path d="M72 3c9 13 15 20 15 28a15 15 0 0 1-30 0c0-8 6-15 15-28z" fill="#4aa3f0" /><g fill="none" stroke="#c9d2d6" stroke-width="4"><path d="M108 38a18 18 0 1 1 32 0" /><path d="M124 32l8-13" stroke-linecap="round" /></g></svg>
-            <h3>Air</h3><p>Temperature, humidity and pressure, from the MS8607</p>
+            <h3><i>2</i> Air</h3><p>Temperature, humidity and pressure, from the MS8607</p><p><Out href="https://cdn.sparkfun.com/assets/b/a/f/b/f/MS8607_Datasheet.pdf" title="MS8607 data sheet (PDF)" /></p>
         </div>
-        <div class="card press"><h3>Press and shine</h3><p>A button for the program, a reset button, and an LED with three colours</p></div>
-        <div class="card pins"><h3>Seven contacts</h3><p>Spring pins press on them to load a program</p></div>
+        <div class="card press"><h3><i>4</i> Press and shine</h3><p>A button for the program, a reset button, and an LED with three colours</p></div>
+        <div class="card pins"><h3><i>5</i> Seven contacts</h3><p>Spring pins press on them to load a program</p></div>
         <div class="card radio">
             <svg viewBox="0 0 150 48" aria-hidden="true"><g stroke="#8fb7dd" stroke-width="2.5" fill="none"><path d="M16 34L48 14L82 32L116 12M48 14L60 42M82 32L134 38M116 12L134 38" /></g><g fill="#4aa3f0"><circle cx="48" cy="14" r="7" /><circle cx="82" cy="32" r="7" /><circle cx="116" cy="12" r="7" /></g><g fill="#120f0d" stroke="#4aa3f0" stroke-width="3"><circle cx="16" cy="34" r="5" /><circle cx="60" cy="42" r="4.5" /><circle cx="134" cy="38" r="5" /></g></svg>
-            <h3>Radio and processor</h3><p>Speaks Thread, a network of low-power devices, with the nRF52840</p>
+            <h3><i>1</i> Radio and processor</h3><p>Speaks Thread, a network of low-power devices, with the nRF52840</p>
         </div>
         <div class="card light">
             <svg viewBox="0 0 190 48" aria-hidden="true"><defs><linearGradient id="lux"><stop offset="0" stop-color="#39435c" /><stop offset="1" stop-color="#ffc83d" /></linearGradient></defs><path d="M22 8a17 17 0 1 0 12 28A18 18 0 0 1 22 8z" fill="#c9d2d6" /><rect x="46" y="20" width="92" height="9" rx="4.5" fill="url(#lux)" /><circle cx="164" cy="24" r="10" fill="#ffc83d" /><path d="M164 4v6M164 38v6M144 24h6M178 24h6M150 10l4 4M174 34l4 4M178 10l-4 4M154 34l-4 4" stroke="#ffc83d" stroke-width="3" stroke-linecap="round" /></svg>
-            <h3>Light</h3><p>From 0.036 to 120,000 lux, moonlight to full sun, with the VEML6030</p>
+            <h3><i>3</i> Light</h3><p>From darkness to full sun, up to 140,000 lux, with the VEML6030</p><p><Out href="https://www.vishay.com/docs/84366/veml6030.pdf" title="VEML6030 data sheet (PDF)" /></p>
         </div>
-        <div class="card cell"><h3>Coin cell</h3><p>A CR2032 on the back. Asleep, the whole tag needs 3.19 µA</p></div>
+        <div class="card cell"><h3><i>6</i> Coin cell</h3><p>A CR2032 on the back. Asleep, the whole tag needs 3.19 µA</p></div>
     </div>
 </Moment>
 
@@ -90,9 +88,11 @@ const first = battery(30);
 </script>
 
 <style>
-    .concept { display: grid; grid-template: 'air board radio' 1fr 'press board light' 1fr 'pins board cell' 1fr / minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1fr); row-gap: 1rem; align-items: center; }
-    .concept > svg { grid-area: board; width: 100%; height: 100%; }
-    .lines path { fill: none; stroke: #f3efe8; stroke-opacity: .55; stroke-width: 2; }
+    .concept { display: grid; grid-template: 'air board radio' 1fr 'press board light' 1fr 'pins board cell' 1fr / minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1fr); gap: 1rem clamp(1rem, 3vw, 3rem); align-items: center; }
+    .concept > svg { grid-area: board; width: 100%; height: 100%; overflow: visible; }
+    .mark circle { fill: #ffc83d; stroke: #120f0d; stroke-width: 3; }
+    .mark text { font-size: 20px; fill: #120f0d; }
+    h3 i { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; margin-right: .25rem; border-radius: 50%; background: #ffc83d; color: #120f0d; font-size: 1rem; font-style: normal; font-weight: 600; letter-spacing: 0; }
     text { font-size: 24px; font-weight: 600; text-anchor: middle; fill: #f3efe8; }
     .dark { fill: #23292c; }
     .dark.small { font-size: 18px; font-weight: 500; }
@@ -100,6 +100,7 @@ const first = battery(30);
     .card { padding: 1rem 1.1rem; border: 1.5px solid #f3efe88c; border-radius: 8px; background: #1f1b18; }
     .card svg { height: 2.9rem; margin-bottom: .7rem; }
     .card p { margin: .3rem 0 0; line-height: 1.4; }
+    .card :global(a) { color: #8fc1ff; }
     .air { grid-area: air; } .press { grid-area: press; } .pins { grid-area: pins; }
     .radio { grid-area: radio; } .light { grid-area: light; } .cell { grid-area: cell; }
     .power { display: grid; gap: var(--l); }
@@ -112,7 +113,6 @@ const first = battery(30);
     .soft { color: var(--soft); font-size: var(--small); }
     @media (max-width: 900px) {
         .concept { grid-template: 'board board' auto 'radio light' auto 'air cell' auto 'press pins' auto / minmax(0, 1fr) minmax(0, 1fr); gap: .7rem; align-items: stretch; }
-        .lines { display: none; }
     }
     @media (max-width: 480px) { .card { padding: .8rem; } .card p { font-size: var(--small); } }
 </style>

@@ -53,7 +53,6 @@ Rules for the agent:
 | OP-21 | Under-desk Shelf | What stands on it? |
 | OP-22 | Cable Clips, Wire Spools, Charging Cable Holder | Can the models be shared for printing? |
 | OP-23 | Failed Prints | Which failure taught you the most? |
-| OP-32 | Thread SensorTag | The breadboard photo with the purple BME280 modules is off the page, because this tag has no BME280. Which project does it show? |
 | OP-29 | Time-lapse Camera | What did it watch, and is it still in use? |
 | OP-30 | Robot Vacuum | Why did it stop: the robot, or the software? |
 
@@ -79,6 +78,7 @@ Ideas for one project are in its data file, as `next`, and show on its page. Ide
 
 | ID | Point | Answer | Date |
 | --- | --- | --- | --- |
+| OP-33 | Thread SensorTag: where does the breadboard photo with the BME280 modules belong? | It stays off the site | 2026-12-27 |
 | OP-28 | Trick Tracker: was the board made? | No proof of it, it was an idea and the project of somebody else. It is off the site | 2026-12-27 |
 | OP-31 | Which pictures of the old website may the six new projects show? | All 14 that were prepared, with the floor map of the robot vacuum | 2026-12-26 |
 | OP-25 | Which of the 26 boards do you still have? | Not important now. The maintainer adds it over time | 2026-12-26 |

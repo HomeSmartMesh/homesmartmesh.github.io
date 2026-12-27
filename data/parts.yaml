@@ -3,7 +3,7 @@
 - { id: astra-stereo-s-u3, title: Orbbec Astra Stereo S U3, line: Depth camera. }
 - { id: bme280, title: BME280, line: "Sensor for temperature, humidity and pressure." }
 - { id: hue, title: Philips Hue, line: Lamps and dimmers for Zigbee. }
-- { id: ms8607, title: MS8607, line: "Sensor for temperature, humidity and pressure." }
+- { id: ms8607, title: MS8607, line: "Sensor for temperature, humidity and pressure.", links: [{ title: MS8607 data sheet (PDF), url: "https://cdn.sparkfun.com/assets/b/a/f/b/f/MS8607_Datasheet.pdf" }] }
 - { id: neopixel, title: NeoPixel, line: LEDs that take a colour each from a single wire. }
 - { id: ntag215, title: NTAG215, line: NFC sticker that holds an ID. }
 - { id: pn532, title: PN532, line: NFC reader module. }
@@ -11,4 +11,4 @@
 - { id: rplidar-a1, title: RPLidar A1, line: Rotating laser scanner. }
 - { id: spring-pins, title: P75-E2 spring pins, line: Pins that touch a contact without soldering. }
 - { id: stm32, title: STM32, line: Microcontroller for exact timing. }
-- { id: veml6030, title: VEML6030, line: Light sensor. }
+- { id: veml6030, title: VEML6030, line: "Light sensor, up to 140,000 lux.", links: [{ title: VEML6030 data sheet (PDF), url: "https://www.vishay.com/docs/84366/veml6030.pdf" }] }
