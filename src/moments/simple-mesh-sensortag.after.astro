@@ -1,0 +1,47 @@
+---
+import Chart from '../components/Chart.astro';
+import Moment from '../components/Moment.astro';
+import Numbers from '../components/Numbers.astro';
+import {meshCurrent} from '../lib/captures';
+const old = 'https://homesmartmesh.github.io/images/simplemesh_sensortag/wakeup_cycle.png';
+---
+<Moment title="Awake for less than a millisecond">
+    <Fragment slot="text">
+        <p>This is one wake-up, measured with the Power Profiler Kit II from Nordic. It takes a sample every 10 µs, so each dot is one of them. The processor reads a sensor first. Then the radio sends, and the current rises to its peak.</p>
+    </Fragment>
+    <div class="power">
+        <Chart label="Current of the tag during one wake-up. It rises from almost zero to about 9 mA for 0.6 milliseconds, then to a peak of 18.5 mA, and is back at almost zero after 0.8 milliseconds."
+            range={[170, 1260, 0, 20]} lines={[{points: meshCurrent, dots: true}]}
+            across={[[262, '0'], [512, '0.25 ms'], [762, '0.5 ms'], [1012, '0.75 ms']]} up={[[0, '0'], [5, '5 mA'], [10, '10 mA'], [15, '15 mA'], [20, '20 mA']]}
+            bands={[{from: 258, to: 1070, name: 'Awake', value: '0.81 ms', strong: true}]} source={{title: 'original capture', url: old}}>
+            Redrawn from the capture. A second kind of wake-up took 2.8 ms and 25 µC. See the
+        </Chart>
+        <Numbers list={[['7.3 µC', 'for one short wake-up'], ['17 µA', 'on average while it sleeps, over 20 seconds'], ['6 months', 'on a CR2032, with a message about every 30 seconds']]} />
+        <div class="fix">
+            <h3>The 450 µA that should not be there</h3>
+            <p>At first the sleeping tag needed 470 µA. The cause was a known fault of the nRF52832: its sensor bus keeps drawing current when it is combined with pin interrupts. With the workaround from Nordic the same tag slept at 22 µA. Text output over the serial port would have cost 500 µA all the time, so it is off.</p>
+        </div>
+    </div>
+</Moment>
+
+<Moment title="Each message tells how it travelled">
+    <Fragment slot="text">
+        <p>From time to time a tag sends a sign of life. Each repeater adds its own number and how well it heard the message. So one message shows the state of every link on its way, and a weak spot in the home is easy to find.</p>
+    </Fragment>
+    <ol class="trail">
+        <li><h3>Tag 73 sends</h3><p><span>from 73</span><span>message 198</span></p></li>
+        <li><h3>Repeater 75 adds a line</h3><p><span>from 73</span><span>message 198</span><span class="new">heard by 75 at −43 dBm</span></p></li>
+        <li><h3>Dongle 79 passes it on</h3><p><span>from 73</span><span>message 198</span><span>heard by 75 at −43 dBm</span><span class="new">heard by 79 at −40 dBm</span></p></li>
+    </ol>
+</Moment>
+
+<style>
+    .power { display: grid; gap: var(--l); }
+    .fix p { max-width: 44em; margin: .6rem 0 0; }
+    .trail { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--m); }
+    .trail li { border-top: 2px solid; padding-top: .7rem; }
+    .trail p { display: grid; gap: .4rem; margin: .8rem 0 0; }
+    .trail span { padding: .45rem .8rem; border-radius: 5px; background: var(--ground); border: 1px solid var(--line); }
+    .trail .new { background: #22559c; border-color: #22559c; color: #fff; }
+    @media (max-width: 800px) { .trail { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -13,7 +13,7 @@ parts: [simple-mesh-sensortag-board, bme280]
 cover: tag-in-its-case
 facts:
   - { label: Measures, value: "Light, temperature, humidity and pressure" }
-  - { label: Asleep, value: "22 µA with its sensors" }
+  - { label: Asleep, value: "17 to 22 µA with its sensors" }
   - { label: Battery, value: "CR2032 or CR2477 coin cell" }
 sections:
   - title: A board that carries modules
@@ -22,18 +22,23 @@ sections:
       - "The BME280 measures the air and the MAX44009 the light. Two holes in the case let both of them do their work."
     photos: [three-boards]
 details:
-  - title: Simple Mesh
+  - title: Why a protocol of its own
     text:
-      - "Simple Mesh is a radio network made for these projects, on nRF52 chips. A sensor wakes up, sends its values and sleeps again. There is no pairing. The network was tested with 300 packets per second and ran at home from 2018 for about seven years."
-  - title: How long the battery lasted
+      - "It sends at 2 Mbit/s, eight times as fast as Zigbee. A short message means a short time awake. The range is shorter, but a home needs repeaters anyway."
+      - "The network has no centre. Several dongles can listen in different rooms, and if one fails, the others still hear the tags. It was tested with 300 packets per second and ran at home from 2018 for about seven years."
+      - "It is so small that the whole program fits next to it on the same chip. But messages are not encrypted by the network, and no bought device speaks it."
+  - title: No pairing, but a list
     text:
-      - "About six months on a CR2032, with a message every 30 seconds."
-  - title: Where the power went
+      - "Every chip has a unique number from the factory. A list translates it into a short number, with the radio channel and the sleep time. A script reads the chip, finds it in the list and writes these values into it."
+  - title: What else spoke Simple Mesh
     table:
-      - [Clock and memory, "9.6 µA"]
-      - [With the sensors, "22 µA"]
-      - [Before a fix for the sensor bus, "470 µA"]
-      - [With text output, "500 µA"]
+      - [USB and serial dongles, "Repeater, and the door to the Raspberry Pi"]
+      - [Rotary encoder, "Sent its position with an exact time"]
+      - [Motor controller, "Turned a motor to an angle by radio"]
+      - [Motion tag and six buttons, "Tests, their batteries did not last"]
+  - title: From the dongle to the graph
+    text:
+      - "A dongle hands every message to a Raspberry Pi as a line of text. Programs there pass it on to MQTT and store it in a database, and Grafana draws the curves."
 links:
   - { title: Board and firmware, url: "https://github.com/nRFMesh/nRF52_Mesh" }
   - { title: Case to print, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/nrf/nrf52832_sensortag.stl" }

@@ -17,16 +17,12 @@ topics: [thread, zephyr, low-power, mqtt, 3d-printing]
 parts: [thread-sensortag-board, ms8607, veml6030, spring-pins]
 cover: tag-in-its-adapter
 facts:
-  - { label: Measures, value: "Light, temperature, humidity and pressure" }
+  - { label: Asleep, value: "3.19 µA" }
   - { label: Hardware, value: "Designed by Informaticore" }
   - { label: Radio, value: "nRF52840 on an MS88SF2 module" }
   - { label: Versions, value: "1.0 in February and 1.1 in April 2021" }
 sections:
-  - title: First on a breadboard
-    text:
-      - "The Simple Mesh SensorTag carries modules. This tag has everything on one board. Before that was designed, an nRF52840 dongle and ready-made sensor modules showed that the idea works."
-    photos: [breadboard-test]
-  - title: Then one round board
+  - title: The real board
     text:
       - "Informaticore designed the board and its files for production. The front holds the radio, the sensors and two buttons. The battery holder fills the back. Version 1.1 added a colour LED."
     photos: [board-top, board-bottom]
@@ -47,17 +43,13 @@ details:
       - [Sensor bus, "SCL on P1.13, SDA on P1.15"]
       - [Buttons, "Reset on P0.18, user button on P1.09"]
       - [Colour LED, "P0.04, P0.06 and P0.08, from version 1.1"]
-  - title: Where the power goes
-    table:
-      - [Deep sleep, "3.19 µA"]
-      - [While the sensors measure, "54 µA on average"]
-      - ["Awake for 1.7 s, with radio", "125 µA on average"]
   - title: From candle light to sunshine
     text:
       - "The light sensor has several ranges. The firmware tries one, sees that the value is at its limit, and takes the next. So the same tag measures below 10 lux and above 3000."
   - title: Software
     text:
-      - "The first firmware is based on Zephyr and OpenThread. The tag wakes up, sends its values to all listeners and sleeps again. A Raspberry Pi passes them on to MQTT."
+      - "The first firmware is based on Zephyr and OpenThread. Logging and the serial port are off, because they would cost more power than everything else."
+      - "The dongle and the border router must have matching versions. Otherwise the program on the Raspberry Pi does not start."
 links:
   - { title: "Informaticore, who designed the hardware", url: "https://github.com/Informaticore" }
   - { title: "Board, new firmware and Home Assistant", url: "https://github.com/HomeSmartMesh/nrf52_thread_sensortag" }

@@ -52,6 +52,7 @@ Rules for the agent:
 | OP-21 | Under-desk Shelf | What stands on it? |
 | OP-22 | Cable Clips, Wire Spools, Charging Cable Holder | Can the models be shared for printing? |
 | OP-23 | Failed Prints | Which failure taught you the most? |
+| OP-32 | Thread SensorTag | The breadboard photo with the purple BME280 modules is off the page, because this tag has no BME280. Which project does it show? |
 | OP-29 | Time-lapse Camera | What did it watch, and is it still in use? |
 | OP-30 | Robot Vacuum | Why did it stop: the robot, or the software? |
 

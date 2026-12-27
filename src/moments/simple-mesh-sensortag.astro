@@ -1,0 +1,159 @@
+---
+import Moment from '../components/Moment.astro';
+import {links, nodes} from '../lib/mesh';
+const place = (id: number) => nodes.find((node) => node.id === id)!;
+const names = {tag: 'Sensor tag', repeater: 'Repeater', dongle: 'Dongle'};
+---
+<Moment title="How a message finds its way">
+    <Fragment slot="text">
+        <div>
+            <p>Simple Mesh is the radio network that was made for this tag. A tag wakes up, calls out its values once and sleeps again. It does not know who listens, and nothing was ever paired.</p>
+            <p>Every repeater that hears a message sends it again. A counter in the message goes down by one each time, and at zero it stops. In this small model you can send one from any tag, and switch repeaters off.</p>
+        </div>
+    </Fragment>
+    <div id="mesh">
+        <svg viewBox="0 0 640 510" role="group" aria-label="Six sensor tags, three repeaters and two dongles at computers, with lines between those that hear each other">
+            <g class="links">{links.map(([a, b]) => <path data-link={`${a}-${b}`} d={`M${place(a).x} ${place(a).y}L${place(b).x} ${place(b).y}`} />)}</g>
+            <g class="waves"></g>
+            {nodes.map(({id, kind, x, y}) => (
+                <g class={`node ${kind}`} data-id={id} data-label={`${names[kind]} ${id}`} transform={`translate(${x} ${y})`}>
+                    <circle class="touch" r="42" />
+                    {kind === 'tag' ? <rect class="shape" x="-27" y="-27" width="54" height="54" rx="11" /> : <rect class="shape" x="-27" y="-27" width="54" height="54" rx="7" transform="rotate(45)" />}
+                    <text y="8">{id}</text>
+                    {kind === 'dongle' && <g class="computer" transform="translate(30 20)"><rect width="46" height="30" rx="4" /><path d="M23 30v9M10 40h26" /></g>}
+                </g>
+            ))}
+            <g class="packets"></g>
+        </svg>
+        <div class="side">
+            <ul>
+                <li class="tag"><i></i><span><b>Sensor tag</b>Sleeps, sends, never listens</span></li>
+                <li class="repeater"><i></i><span><b>Repeater</b>Always listens, about 13 mA, so it needs a plug</span></li>
+                <li class="dongle"><i></i><span><b>Dongle</b>A repeater that also tells a computer</span></li>
+            </ul>
+            <form hidden>
+                <label><span>Counter at the start: <output>2</output></span><input type="range" min="0" max="3" value="2" /></label>
+                <button type="button">Send again</button>
+            </form>
+            <p role="status">With the counter at 2, as in the real tags, a message from tag 73 is repeated by 74 and then by 75. Both dongles hear it.</p>
+            <p class="hint" hidden>Tap a tag to send from it. Tap a repeater or a dongle to switch it off.</p>
+        </div>
+    </div>
+</Moment>
+
+<script>
+    import {flood, kindOf, near, nodes} from '../lib/mesh';
+    const root = document.querySelector<HTMLElement>('#mesh')!;
+    const layer = (name: string) => root.querySelector<SVGGElement>(`.${name}`)!;
+    const node = (id: number) => root.querySelector<SVGGElement>(`[data-id="${id}"]`)!;
+    const [form, status, hint] = ['form', '[role=status]', '.hint'].map((name) => root.querySelector<HTMLElement>(name)!);
+    const slider = form.querySelector('input')!;
+    const place = (id: number) => nodes.find((one) => one.id === id)!;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const off = new Set<number>();
+    const wait = (time: number) => new Promise((done) => setTimeout(done, time));
+    let from = 73, run = 0;
+
+    function add(parent: Element, name: string, attributes: Record<string, string | number>, text = '') {
+        const made = document.createElementNS('http://www.w3.org/2000/svg', name);
+        for (const [key, value] of Object.entries(attributes)) made.setAttribute(key, String(value));
+        made.textContent = text;
+        return parent.appendChild(made);
+    }
+    function clear() {
+        layer('waves').replaceChildren();
+        layer('packets').replaceChildren();
+        root.querySelectorAll('.lit, .way').forEach((one) => one.classList.remove('lit', 'way'));
+    }
+    async function send() {
+        const mine = ++run;
+        const {rounds, heard, sent} = flood(from, Number(slider.value), off);
+        clear();
+        status.textContent = `Tag ${from} calls out its values.`;
+        for (const round of rounds) {
+            const now = [...new Map(round.map((one) => [one.id, one])).values()];
+            now.forEach(({id}) => node(id).classList.add('lit'));
+            if (calm.matches) continue;
+            for (const {id, counter} of now) {
+                const {x, y} = place(id);
+                const wave = add(layer('waves'), 'circle', {cx: x, cy: y, r: 190});
+                wave.animate([{transform: 'scale(.12)', opacity: .5}, {transform: 'scale(1)', opacity: 0}], {duration: 1150, easing: 'ease-out', fill: 'forwards'});
+                (wave as SVGElement).style.transformOrigin = `${x}px ${y}px`;
+                for (const other of near(id)) {
+                    if (kindOf(other) === 'tag' || off.has(other)) continue;
+                    const packet = add(layer('packets'), 'g', {});
+                    add(packet, 'circle', {r: 17});
+                    add(packet, 'text', {y: 7}, String(counter));
+                    const end = place(other);
+                    packet.animate([{transform: `translate(${x}px, ${y}px)`}, {transform: `translate(${end.x}px, ${end.y}px)`}], {duration: 1050, easing: 'cubic-bezier(.4, 0, .5, 1)', fill: 'forwards'});
+                }
+            }
+            await wait(1150);
+            if (mine !== run) return;
+            layer('waves').replaceChildren();
+            layer('packets').replaceChildren();
+        }
+        heard.forEach((_, id) => node(id).classList.add('lit'));
+        for (const way of heard.values()) for (let i = 1; i < way.length; i++) {
+            root.querySelectorAll(`[data-link="${way[i - 1]}-${way[i]}"], [data-link="${way[i]}-${way[i - 1]}"]`).forEach((one) => one.classList.add('way'));
+        }
+        const ways = [...heard].map(([dongle, way]) => way.length === 2 ? `Dongle ${dongle} heard it directly.` : `Dongle ${dongle} heard it by way of ${way.slice(1, -1).join(' and ')}.`);
+        status.textContent = `${ways.join(' ') || 'No dongle heard it, so this value is lost.'} The message was sent ${sent === 1 ? 'once' : `${sent} times`} in all.`;
+    }
+    root.querySelectorAll<SVGGElement>('.node').forEach((one) => {
+        const id = Number(one.dataset.id), tag = kindOf(id) === 'tag';
+        const say = () => one.setAttribute('aria-label', tag ? `Send from tag ${id}` : `${one.dataset.label}, ${off.has(id) ? 'off' : 'on'}. Switch it ${off.has(id) ? 'on' : 'off'}`);
+        const act = () => {
+            if (tag) from = id;
+            else one.classList.toggle('off', !off.delete(id) && !!off.add(id));
+            say();
+            send();
+        };
+        one.setAttribute('role', 'button');
+        one.setAttribute('tabindex', '0');
+        one.onclick = act;
+        one.onkeydown = (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); act(); } };
+        say();
+    });
+    slider.oninput = () => { form.querySelector('output')!.textContent = slider.value; send(); };
+    form.querySelector('button')!.onclick = send;
+    form.querySelector('output')!.textContent = slider.value;
+    form.hidden = hint.hidden = false;
+    new IntersectionObserver(([entry], watch) => { if (entry.isIntersecting) { watch.disconnect(); send(); } }, {threshold: .6}).observe(root.querySelector('svg')!);
+</script>
+
+<style is:global>
+    #mesh { --tag: light-dark(#2e7d32, #58b05c); --repeater: light-dark(#22559c, #6b9fe8); --packet: light-dark(#c2410c, #ff9d66); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--m) var(--l); align-items: center; }
+    #mesh > svg { width: 100%; max-height: 80vh; overflow: visible; touch-action: manipulation; }
+    #mesh .links path { stroke: var(--frame); stroke-width: 2; stroke-dasharray: 5 7; }
+    #mesh .links .way { stroke: var(--packet); stroke-width: 6; stroke-dasharray: none; }
+    #mesh .touch { fill: transparent; }
+    #mesh .shape { fill: var(--ground); stroke: var(--repeater); stroke-width: 4; transition: fill var(--quick); }
+    #mesh .tag .shape { stroke: var(--tag); }
+    #mesh .dongle .shape { fill: #22559c; }
+    #mesh .dongle > text { fill: #fff; }
+    #mesh .lit.dongle .shape { stroke: var(--packet); stroke-width: 7; }
+    #mesh .lit:not(.dongle) .shape { fill: color-mix(in oklab, var(--packet) 30%, var(--ground)); }
+    #mesh .off { opacity: .4; }
+    #mesh .off .shape { stroke-dasharray: 6 6; }
+    #mesh .node[role] { cursor: pointer; outline: none; }
+    #mesh .node:focus-visible .touch { stroke: var(--link); stroke-width: 4; }
+    #mesh text { font-size: 23px; font-weight: 600; text-anchor: middle; fill: var(--ink); pointer-events: none; }
+    #mesh .computer rect { fill: var(--ground); stroke: var(--ink); stroke-width: 3; }
+    #mesh .computer path { stroke: var(--ink); stroke-width: 3; }
+    #mesh .waves circle { fill: none; stroke: var(--packet); stroke-width: 5; }
+    #mesh .packets { pointer-events: none; }
+    #mesh .packets circle { fill: var(--packet); }
+    #mesh .packets text { fill: var(--ground); font-size: 21px; }
+    #mesh ul { list-style: none; margin: 0 0 var(--m); padding: 0; display: grid; gap: .8rem; }
+    #mesh li { display: grid; grid-template-columns: 2rem 1fr; gap: .8rem; align-items: center; line-height: 1.35; }
+    #mesh li b { display: block; font-weight: 600; }
+    #mesh li i { width: 1.4rem; height: 1.4rem; border: 3px solid var(--repeater); border-radius: 3px; transform: rotate(45deg); justify-self: center; }
+    #mesh li.tag i { border-color: var(--tag); border-radius: 5px; transform: none; }
+    #mesh li.dongle i { background: #22559c; }
+    #mesh form { display: grid; gap: .9rem; justify-items: start; margin-bottom: 1rem; }
+    #mesh label { width: 100%; }
+    #mesh [role=status] { min-height: 6.2em; margin: 0 0 .5rem; }
+    #mesh .hint { color: var(--soft); font-size: var(--small); margin: 0; }
+    @media (max-width: 800px) { #mesh { grid-template-columns: minmax(0, 1fr); } #mesh .hint { order: -1; } }
+</style>

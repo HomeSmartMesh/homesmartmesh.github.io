@@ -1,0 +1,118 @@
+---
+import Chart from '../components/Chart.astro';
+import Moment from '../components/Moment.astro';
+import Numbers from '../components/Numbers.astro';
+import {threadCurrent} from '../lib/captures';
+import {battery, sleep} from '../lib/battery';
+const old = 'https://homesmartmesh.github.io/images/thread_sensortag/deep_sleep_current.png';
+const pads = ['TX', 'RX', '', 'GND', '3V3', 'DIO', 'CLK'];
+const first = battery(30);
+---
+<Moment title="All on one round board" dark>
+    <Fragment slot="text">
+        <p>A radio module with its processor, two sensors, a button, a colour LED and a coin cell on the back. Nothing else is needed to measure a room and send the values.</p>
+    </Fragment>
+    <div class="concept">
+        <svg viewBox="0 0 600 470" role="img" aria-label="The round board from the front: the radio module in the middle, the air sensor on the left, the light sensor on the right, a button on each side and seven contacts at the lower edge">
+            <defs><clipPath id="tag-edge"><path d="M130 26H470V430H130z M0 60H600V400H0z" /></clipPath></defs>
+            <g class="lines">
+                <path d="M0 78H54L104 214" /><path d="M0 235H44L82 300" /><path d="M0 392H176L203 410" />
+                <path d="M600 78H470L398 90" /><path d="M600 235H512" /><path d="M600 392H474" stroke-dasharray="5 6" />
+            </g>
+            <circle cx="300" cy="228" r="216" fill="#2c5a3f" clip-path="url(#tag-edge)" />
+            <circle cx="300" cy="228" r="206" fill="none" stroke="#3f7a57" stroke-width="2" clip-path="url(#tag-edge)" />
+            <g><path d="M188 38h224v282H188z" fill="#3f9a3a" />
+                <path d="M206 98V56h26v32h26V56h26v32h26V56h26v32h26V56h28" fill="none" stroke="#e9c46a" stroke-width="7" />
+                {Array.from({length: 13}, (_, i) => <path d={`M180 ${122 + i * 14.6}h20M400 ${122 + i * 14.6}h20`} stroke="#e9c46a" stroke-width="9" />)}
+                <rect x="208" y="112" width="184" height="196" rx="4" fill="#d9dcda" /><path d="M208 112h184v26z" fill="#fff" fill-opacity=".45" />
+                <text x="300" y="206" class="dark">nRF52840</text><text x="300" y="234" class="dark small">MS88SF2</text></g>
+            <g transform="rotate(-14 118 226)"><rect x="86" y="204" width="64" height="44" rx="4" fill="#c9ccc8" stroke="#f4f4f1" stroke-width="2" /><circle cx="99" cy="236" r="4" fill="#33383a" /><circle cx="138" cy="215" r="4" fill="#33383a" /></g>
+            <g><rect x="462" y="210" width="36" height="34" rx="3" fill="#e9e4d2" /><rect x="470" y="217" width="20" height="20" fill="#5b4a7d" /></g>
+            {[[118, 326, 28], [482, 326, -28]].map(([x, y, turn]) => <g transform={`rotate(${turn} ${x} ${y})`}><path d={`M${x - 36} ${y - 20}h72M${x - 36} ${y + 20}h72`} stroke="#d9dcda" stroke-width="9" /><rect x={x - 27} y={y - 29} width="54" height="58" rx="3" fill="#4d5557" /><circle cx={x} cy={y} r="14" fill="#23292c" /></g>)}
+            <g class="led"><rect x="172" y="344" width="24" height="24" rx="3" fill="#f4f4f1" /><circle cx="178" cy="356" r="4.5" fill="#e5484d" /><circle cx="184" cy="350" r="4.5" fill="#30a46c" /><circle cx="190" cy="359" r="4.5" fill="#3e8bf0" /></g>
+            {pads.map((name, i) => <g><circle cx={206 + i * 32} cy="408" r="11" fill="#e9c46a" /><circle cx={206 + i * 32} cy="408" r="5" fill="#120f0d" /><text x={206 + i * 32 - (name === 'GND' ? 16 : 0)} y="388" class="pad">{name}</text></g>)}
+        </svg>
+        <div class="card air">
+            <svg viewBox="0 0 150 48" aria-hidden="true"><path d="M17 8a6 6 0 0 1 12 0v19a11 11 0 1 1-12 0z" fill="#f3efe8" /><path d="M23 14v22" stroke="#e5484d" stroke-width="5" stroke-linecap="round" /><circle cx="23" cy="36" r="6.5" fill="#e5484d" /><path d="M72 3c9 13 15 20 15 28a15 15 0 0 1-30 0c0-8 6-15 15-28z" fill="#4aa3f0" /><g fill="none" stroke="#c9d2d6" stroke-width="4"><path d="M108 38a18 18 0 1 1 32 0" /><path d="M124 32l8-13" stroke-linecap="round" /></g></svg>
+            <h3>Air</h3><p>Temperature, humidity and pressure, from the MS8607</p>
+        </div>
+        <div class="card press"><h3>Press and shine</h3><p>A button for the program, a reset button, and an LED with three colours</p></div>
+        <div class="card pins"><h3>Seven contacts</h3><p>Spring pins press on them to load a program</p></div>
+        <div class="card radio">
+            <svg viewBox="0 0 150 48" aria-hidden="true"><g stroke="#8fb7dd" stroke-width="2.5" fill="none"><path d="M16 34L48 14L82 32L116 12M48 14L60 42M82 32L134 38M116 12L134 38" /></g><g fill="#4aa3f0"><circle cx="48" cy="14" r="7" /><circle cx="82" cy="32" r="7" /><circle cx="116" cy="12" r="7" /></g><g fill="#120f0d" stroke="#4aa3f0" stroke-width="3"><circle cx="16" cy="34" r="5" /><circle cx="60" cy="42" r="4.5" /><circle cx="134" cy="38" r="5" /></g></svg>
+            <h3>Radio and processor</h3><p>Speaks Thread, a network of low-power devices, with the nRF52840</p>
+        </div>
+        <div class="card light">
+            <svg viewBox="0 0 190 48" aria-hidden="true"><defs><linearGradient id="lux"><stop offset="0" stop-color="#39435c" /><stop offset="1" stop-color="#ffc83d" /></linearGradient></defs><path d="M22 8a17 17 0 1 0 12 28A18 18 0 0 1 22 8z" fill="#c9d2d6" /><rect x="46" y="20" width="92" height="9" rx="4.5" fill="url(#lux)" /><circle cx="164" cy="24" r="10" fill="#ffc83d" /><path d="M164 4v6M164 38v6M144 24h6M178 24h6M150 10l4 4M174 34l4 4M178 10l-4 4M154 34l-4 4" stroke="#ffc83d" stroke-width="3" stroke-linecap="round" /></svg>
+            <h3>Light</h3><p>From 0.036 to 120,000 lux, moonlight to full sun, with the VEML6030</p>
+        </div>
+        <div class="card cell"><h3>Coin cell</h3><p>A CR2032 on the back. Asleep, the whole tag needs 3.19 µA</p></div>
+    </div>
+</Moment>
+
+<Moment title="Almost always asleep">
+    <Fragment slot="text">
+        <div>
+            <p>Low power is the point of this tag. A simple multimeter can't show it, because the current jumps from 3 µA to 18 mA and back within milliseconds. The Power Profiler Kit II from Nordic can: it feeds the tag and measures its current 100,000 times per second.</p>
+            <p>Here the tag starts, joins the network and then sends its values again and again. The high spikes after the start are the radio.</p>
+        </div>
+    </Fragment>
+    <div class="power">
+        <Chart label="Current of the tag over 14 seconds. After a start with many peaks up to 20 mA it wakes up every 5 seconds for 1.7 seconds, with small spikes of 4 mA and one of 18 mA at the end. In between the line is flat at 3.19 µA."
+            range={[0, 13.683, 0, 20]} lines={[{points: threadCurrent}]}
+            across={[[0, '0'], [5, '5 s'], [10, '10 s']]} up={[[0, '0'], [5, '5 mA'], [10, '10 mA'], [15, '15 mA'], [20, '20 mA']]}
+            bands={[{from: 5.92, to: 7.7, name: 'Awake', value: '125 µA'}, {from: 7.72, to: 10.6, name: 'Deep sleep', value: '3.19 µA', strong: true}]} source={{title: 'original capture', url: old}}>
+            Both values are averages. In this test the tag slept only 3 seconds between two messages. Redrawn from the capture of the Power Profiler, see the
+        </Chart>
+        <Numbers list={[['3.19 µA', 'in deep sleep, with all sensors connected'], ['54 µA', 'on average while the sensors measure'], ['125 µA', 'on average for a whole wake-up of 1.7 seconds, with radio']]} />
+        <div class="life">
+            <h3>How often should it send?</h3>
+            <form id="life" hidden><label>Time between two messages: <span><output name="every">30 seconds</output></span><input type="range" min="0" max="100" value="38" /></label></form>
+            <p class="answer" role="status"><span><b id="mean">{first.current} µA</b>on average</span><span><b id="years">{first.years} years</b>at most, from one CR2032</span></p>
+            <p class="soft">Calculated from the two measured averages, 125 µA for 1.7 seconds and {sleep} µA for the rest, and the 220 mAh that a CR2032 has on paper. A real cell gives less, mostly because of the short high peaks.</p>
+        </div>
+    </div>
+</Moment>
+
+<script>
+    import {battery, every, say} from '../lib/battery';
+    const form = document.querySelector<HTMLFormElement>('#life')!;
+    const slider = form.querySelector('input')!;
+    const show = () => {
+        const seconds = every(Number(slider.value)), {current, years} = battery(seconds);
+        form.querySelector('output')!.textContent = say(seconds);
+        document.querySelector('#mean')!.textContent = `${current} µA`;
+        document.querySelector('#years')!.textContent = `${years} years`;
+    };
+    slider.oninput = show;
+    form.hidden = false;
+    show();
+</script>
+
+<style>
+    .concept { display: grid; grid-template: 'air board radio' 1fr 'press board light' 1fr 'pins board cell' 1fr / minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1fr); row-gap: 1rem; align-items: center; }
+    .concept > svg { grid-area: board; width: 100%; height: 100%; }
+    .lines path { fill: none; stroke: #f3efe8; stroke-opacity: .55; stroke-width: 2; }
+    text { font-size: 24px; font-weight: 600; text-anchor: middle; fill: #f3efe8; }
+    .dark { fill: #23292c; }
+    .dark.small { font-size: 18px; font-weight: 500; }
+    .pad { font-size: 13px; }
+    .card { padding: 1rem 1.1rem; border: 1.5px solid #f3efe88c; border-radius: 8px; background: #1f1b18; }
+    .card svg { height: 2.9rem; margin-bottom: .7rem; }
+    .card p { margin: .3rem 0 0; line-height: 1.4; }
+    .air { grid-area: air; } .press { grid-area: press; } .pins { grid-area: pins; }
+    .radio { grid-area: radio; } .light { grid-area: light; } .cell { grid-area: cell; }
+    .power { display: grid; gap: var(--l); }
+    .life { display: grid; gap: 1rem; border-top: 1px solid var(--line); padding-top: var(--m); }
+    .life p { margin: 0; max-width: 46em; }
+    .life label { max-width: 46rem; }
+    .life output { font-weight: 600; }
+    .answer { display: flex; flex-wrap: wrap; gap: .5rem var(--l); }
+    .answer b { display: block; min-width: 5em; font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-weight: 550; line-height: 1.2; letter-spacing: -.02em; }
+    .soft { color: var(--soft); font-size: var(--small); }
+    @media (max-width: 900px) {
+        .concept { grid-template: 'board board' auto 'radio light' auto 'air cell' auto 'press pins' auto / minmax(0, 1fr) minmax(0, 1fr); gap: .7rem; align-items: stretch; }
+        .lines { display: none; }
+    }
+    @media (max-width: 480px) { .card { padding: .8rem; } .card p { font-size: var(--small); } }
+</style>

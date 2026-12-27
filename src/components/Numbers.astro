@@ -1,0 +1,12 @@
+---
+/** Results as large numbers, in the open. */
+const {list} = Astro.props as {list: [value: string, meaning: string][]};
+---
+<dl>{list.map(([value, meaning]) => <div><dt>{meaning}</dt><dd>{value}</dd></div>)}</dl>
+
+<style>
+    dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 45%), 1fr)); gap: 1.25rem var(--m); margin: 0; }
+    div { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-top: 2px solid currentColor; padding-top: .7rem; }
+    dt { color: var(--soft); line-height: 1.4; }
+    dd { margin: 0 0 .2rem; font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-weight: 550; line-height: 1.1; letter-spacing: -.02em; }
+</style>

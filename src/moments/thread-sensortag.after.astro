@@ -1,0 +1,78 @@
+---
+import Chart from '../components/Chart.astro';
+import Moment from '../components/Moment.astro';
+import {humidityMesh, humidityThread} from '../lib/captures';
+---
+<Moment title="From the tag to a graph">
+    <Fragment slot="text">
+        <p>Thread gives every device an internet address of its own, inside the home. So the tag needs no special gateway that understands it. It sends a short text, and any program in the network can read it.</p>
+    </Fragment>
+    <ol class="path">
+        <li>
+            <svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="46" r="38" fill="#2c5a3f" /><path d="M40 12h40v52H40z" fill="#3f9a3a" /><path d="M44 28h32v32H44z" fill="#d9dcda" /><path d="M45 23v-6h7v5h7v-5h7v5h8" fill="none" stroke="#e9c46a" stroke-width="2.5" /></svg>
+            <h3>Sensor tag</h3><p>Wakes up, measures, sends its values to everybody who listens, and sleeps again.</p>
+        </li>
+        <li>
+            <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="12" y="28" width="78" height="36" rx="3" fill="#1c5c8f" /><rect x="90" y="33" width="22" height="26" fill="#1c5c8f" /><path d="M94 37h16M94 43h16M94 49h16M94 55h16" stroke="#e9c46a" stroke-width="3" /><rect x="42" y="36" width="20" height="20" rx="2" fill="#15191b" /><path d="M18 57V35h6v16h6V35" fill="none" stroke="#e9c46a" stroke-width="2.5" /></svg>
+            <h3>Dongle as a radio</h3><p>An nRF52840 USB dongle that only sends and receives. This is a radio co-processor, RCP. The thinking happens in the computer.</p>
+        </li>
+        <li>
+            <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="16" y="14" width="88" height="62" rx="5" fill="#2f7d4f" /><rect x="44" y="32" width="24" height="24" rx="2" fill="#15191b" /><path d="M24 20h48" stroke="#e9c46a" stroke-width="5" stroke-dasharray="3 2" /><rect x="86" y="24" width="22" height="16" fill="#c9ccc8" /><rect x="86" y="48" width="22" height="16" fill="#c9ccc8" /></svg>
+            <h3>Border router</h3><p>OpenThread on a Raspberry Pi. It runs the Thread network and connects it with the network of the home.</p>
+        </li>
+        <li>
+            <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="12" y="12" width="96" height="66" rx="5" fill="#1f2326" stroke="#8d979b" /><path d="M20 60c10-24 18-28 28-18s16 14 24-6 18-14 28-4" fill="none" stroke="#f0b03c" stroke-width="4" /><path d="M20 68h80" stroke="#8d979b" /></svg>
+            <h3>Programs</h3><p>A small one passes the text on to MQTT, and gives each tag the name of its room. Another stores the values, and Grafana draws them.</p>
+        </li>
+    </ol>
+    <p class="sample"><b>One real message</b> <span>3.029 V</span><span>9.9 lux</span><span>25.15 °C</span><span>42.8 % humidity</span><span>951.0 hPa</span></p>
+</Moment>
+
+<Moment title="Next to the first tag">
+    <Fragment slot="text">
+        <p>For three days in June 2021 this tag and the Simple Mesh SensorTag measured the same air. They have different sensors, one was in a printed case and one was open, and still they tell the same story. The Thread tag sent every 3 seconds, the first tag every 40.</p>
+    </Fragment>
+    <div class="both">
+        <Chart label="Relative humidity over three days from both tags. The two lines rise and fall together between 38 and 55 percent and are rarely more than 2 percent apart."
+            range={[0, 78.05, 36, 56]} lines={[{points: humidityThread, name: 'Thread SensorTag, MS8607'}, {points: humidityMesh, name: 'Simple Mesh SensorTag, BME280'}]}
+            across={[[13.56, '8 June'], [37.56, '9 June'], [61.56, '10 June']]} up={[[36, '36%'], [40, '40%'], [44, '44%'], [48, '48%'], [52, '52%'], [56, '56%']]}
+            source={{title: 'original graph', url: 'https://homesmartmesh.github.io/images/nrf52832_sensortag/humidity.png'}}>
+            Relative humidity, each mark is midnight. Redrawn from Grafana, see the
+        </Chart>
+        <div class="table">
+            <table>
+                <thead><tr><td></td><th scope="col">Simple Mesh</th><th scope="col">Thread, 2021</th><th scope="col">Thread, 2026</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Asleep</th><td>17 µA</td><td>3.2 µA</td><td>2.8 µA</td></tr>
+                    <tr><th scope="row">Charge for one message</th><td>7 to 25 µC</td><td>about 210 µC</td><td>74 µC, typical</td></tr>
+                    <tr><th scope="row">A message every 30 s</th><td>6 months, in use</td><td>10 µA, calculated</td><td>5.5 µA, measured</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>So a message costs far more with Thread, but at this pace the deeper sleep saves more than that. The last column is the new firmware by Informaticore. It packs everything into one short radio message, and its author expects 3 to 4 years indoors from one coin cell.</p>
+    </div>
+</Moment>
+
+<style>
+    .path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--m) clamp(1.5rem, 3vw, 3rem); }
+    li { position: relative; }
+    li svg { height: 6rem; margin-bottom: .8rem; }
+    li p { margin: .4rem 0 0; }
+    li + li::before { content: ''; position: absolute; top: 3rem; right: calc(100% + .1rem); width: clamp(1.3rem, 2.8vw, 2.8rem); border-top: 3px dotted var(--link); }
+    .sample { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: var(--m) 0 0; }
+    .sample b { font-weight: 600; margin-right: .5rem; }
+    .sample span { padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 5px; background: var(--ground); }
+    .both { display: grid; gap: var(--m); }
+    .both > p { max-width: 46em; margin: 0; }
+    .table { overflow-x: auto; }
+    table { width: 100%; max-width: 60rem; border-collapse: collapse; }
+    th, td { padding: .7rem 1rem .7rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { font-weight: 600; }
+    @media (max-width: 900px) {
+        .path { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+        li { display: grid; grid-template-columns: 6rem 1fr; gap: 0 1rem; }
+        li svg { grid-row: 1 / 3; width: 6rem; height: auto; margin: 0; }
+        li + li::before { top: -1.6rem; left: 3rem; right: auto; width: 0; height: 1.5rem; border-top: 0; border-left: 3px dotted var(--link); }
+    }
+    @media (max-width: 600px) { th, td { font-size: .875rem; padding-right: .5rem; } }
+</style>
