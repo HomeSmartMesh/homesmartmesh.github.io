@@ -31,7 +31,7 @@ Since 2026-12-26 the maintainer uses the page on the home server silent. **It is
 
 | What | Where on silent |
 | --- | --- |
-| Checkout, on `main` | `~/apps/smart-home-projects` |
+| Checkout, on `main` | `~/dev/HomeSmartMesh/homesmartmesh.github.io` |
 | The page | user service `photo-page`, with Node 22 from `~/.local/opt/media-library-node` |
 | Original photos | user service `photo-page-drive`, which mounts the Drive folder `website-photos` with rclone at `~/mnt/website-photos` |
 | Only on the machine, not in git | `.env`, `photos.local.json`, `work/` with the drafts and the Google sign-in |
