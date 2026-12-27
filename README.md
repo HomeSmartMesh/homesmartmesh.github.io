@@ -2,8 +2,8 @@
 
 Showcase website for projects in smart home, robotics and electronics.
 
-Live at <https://homesmartmesh.github.io/>. The website before this one is at <https://homesmartmesh.github.io/classic/>, from the
-repository [classic](https://github.com/HomeSmartMesh/classic). Every push to `main` is checked and
+Live at <https://homesmartmesh.github.io/>. The website before this one is at <https://homesmartmesh.github.io/classic-website/>, from the
+repository [classic-website](https://github.com/HomeSmartMesh/classic-website). Every push to `main` is checked and
 deployed there. The site is a first version: its [specs](specs/README.md) are still drafts and change with it.
 
 ## Work on it

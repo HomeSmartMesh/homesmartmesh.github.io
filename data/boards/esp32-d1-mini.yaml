@@ -10,5 +10,5 @@ usb: null
 memory: 4 MB flash
 source:
   name: the previous website
-  url: https://homesmartmesh.github.io/classic/microcontrollers/esp32/d1-mini/
+  url: https://homesmartmesh.github.io/classic-website/microcontrollers/esp32/d1-mini/
   read: 2026-12-26

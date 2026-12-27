@@ -12,7 +12,7 @@ import {projects} from '../lib/db';
         const {origin, pathname, search, hash} = location;
         const before = '/smart-home-projects/';
         if (pathname.startsWith(before)) location.replace(`${origin}/${pathname.slice(before.length)}${search}${hash}`);
-        else fetch(`/classic${pathname}`, {method: 'HEAD'}).then(({ok}) => { if (ok) location.replace(`${origin}/classic${pathname}${search}${hash}`); }).catch(() => {});
+        else fetch(`/classic-website${pathname}`, {method: 'HEAD'}).then(({ok}) => { if (ok) location.replace(`${origin}/classic-website${pathname}${search}${hash}`); }).catch(() => {});
     </script>
 </Page>
 

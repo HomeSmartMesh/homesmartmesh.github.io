@@ -17,7 +17,7 @@
 | D-11 | Videos are part of the page flow and play there on click. Every link that leaves the site opens in a new window with an arrow, and GitHub links have an icon | 2026-12-26 |
 | D-12 | The site does not publish the database as JSON. A link to the GitHub repository is enough | 2026-12-26 |
 | D-13 | Chips, controller boards and projects are three linked levels, with extension boards as a simple list beside them. They are part of this site, under "Chips and boards" in the top bar, and named "Chips I use", because it is not a finder for everybody | 2026-12-26 |
-| D-14 | The site has the main address <https://homesmartmesh.github.io/>. The old site stays for some time at `/classic/`, and both link to each other | 2026-12-27 |
+| D-14 | The site has the main address <https://homesmartmesh.github.io/>. The old site stays for some time at `/classic-website/`, and both link to each other | 2026-12-27 |
 
 ## Open
 

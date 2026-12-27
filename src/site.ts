@@ -6,7 +6,7 @@ export const site = {
     photos: 'https://cdn.projects-media.workers.dev/public',
     code: 'https://github.com/HomeSmartMesh/homesmartmesh.github.io',
     /** The website before this one. It links back here. */
-    classic: 'https://homesmartmesh.github.io/classic/',
+    classic: 'https://homesmartmesh.github.io/classic-website/',
 };
 
 /** A link inside the site, wherever it is deployed. Paths have no slash at the start. */

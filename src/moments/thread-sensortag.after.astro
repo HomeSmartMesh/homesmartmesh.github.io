@@ -36,7 +36,7 @@ import {humidityMesh, humidityThread} from '../lib/captures';
         <Chart label="Relative humidity over three days from both tags. The two lines rise and fall together between 38 and 55 percent and are rarely more than 2 percent apart."
             range={[0, 78.05, 36, 56]} lines={[{points: humidityThread, name: 'Thread SensorTag, MS8607'}, {points: humidityMesh, name: 'Simple Mesh SensorTag, BME280'}]}
             across={[[13.56, '8 June'], [37.56, '9 June'], [61.56, '10 June']]} up={[[36, '36%'], [40, '40%'], [44, '44%'], [48, '48%'], [52, '52%'], [56, '56%']]}
-            source={{title: 'original graph', url: 'https://homesmartmesh.github.io/classic/images/nrf52832_sensortag/humidity.png'}}>
+            source={{title: 'original graph', url: 'https://homesmartmesh.github.io/classic-website/images/nrf52832_sensortag/humidity.png'}}>
             Relative humidity, each mark is midnight. Redrawn from Grafana, see the
         </Chart>
         <div class="table">
