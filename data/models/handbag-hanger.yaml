@@ -5,4 +5,4 @@
   view: [1, 0.4, 1.3]
   parts:
     - { file: Hang bag v2.stl, name: Hanger, color: "#ece6da" }
-  download: { title: Download the STL file, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/Hang%20bag%20v2.stl" }
+  download: { title: Download STL, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/Hang%20bag%20v2.stl" }

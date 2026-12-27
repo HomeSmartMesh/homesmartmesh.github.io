@@ -16,6 +16,9 @@ The old website had a viewer where people could look at a printed thing and then
       Shelf, Handbag Hanger and Voronoi Shapes
 - [x] Their download links moved from the list of links to the model
 
+- [x] After the maintainer's first look: a click on the picture starts 3D, with its own cursor, and the download is a button
+      with an icon beside the controls
+
 ## Choices
 
 - `three` instead of the ready-made `model-viewer` of the old site, because that one can't take a model apart.

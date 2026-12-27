@@ -1,7 +1,6 @@
 ---
 import type {Model} from '../lib/models';
 import {href} from '../site';
-import Out from './Out.astro';
 
 /**
  * Printed things to turn and take apart. The page only has a picture of each. The 3D view and its file load after a click,
@@ -19,11 +18,13 @@ const views = {Angle: null, Front: [0, 0.12, 1], Side: [1, 0.12, 0], Top: [0, 1,
                     <div class="stage">
                         <img src={href(poster)} alt={`${title}, a 3D model`} width="1200" height="900" loading="lazy" decoding="async" />
                         <button type="button" class="open" hidden aria-label={`Turn it in 3D: ${title}`}>
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7zM3.5 7l8.5 4.5L20.5 7M12 11.5v10" /></svg><span>Turn it in 3D</span>
+                            <span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7zM3.5 7l8.5 4.5L20.5 7M12 11.5v10" /></svg><span class="word">3D</span></span>
                         </button>
                     </div>
                     <p class="note" role="status"></p>
-                    <div class="bar" hidden>
+                    <div class="bar">
+                        <a class="download" href={download.url} data-download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16" /></svg>{download.title}</a>
+                        <div class="controls" hidden>
                         <div role="group" aria-label="Views">{Object.entries(views).map(([name, to]) => <button type="button" data-view={JSON.stringify(to ?? view)}>{name}</button>)}</div>
                         <div role="group" aria-label="Zoom">
                             <button type="button" data-zoom="1.25" aria-label="Zoom out">−</button>
@@ -36,6 +37,7 @@ const views = {Angle: null, Front: [0, 0.12, 1], Side: [1, 0.12, 0], Top: [0, 1,
                             </div>
                         )}
                         <button type="button" data-do="full">Full screen</button>
+                        </div>
                     </div>
                 </div></div>
                 <dialog class="full" aria-label={title}></dialog>
@@ -43,7 +45,6 @@ const views = {Angle: null, Front: [0, 0.12, 1], Side: [1, 0.12, 0], Top: [0, 1,
                     <h3>{title}</h3>
                     {text && <p>{text}</p>}
                     <p class="facts">{size.join(' × ')} mm</p>
-                    <p class="get"><Out href={download.url} title={download.title} /></p>
                 </div>
             </article>
         ))}
@@ -56,8 +57,8 @@ const views = {Angle: null, Front: [0, 0.12, 1], Side: [1, 0.12, 0], Top: [0, 1,
 
     function start(article: HTMLElement) {
         const find = <T extends HTMLElement>(selector: string) => article.querySelector<T>(selector)!;
-        const place = find('.place'), box = find('.viewer'), stage = find('.stage'), image = find('img'), bar = find('.bar'), note = find('.note');
-        const open = find<HTMLButtonElement>('.open'), says = open.querySelector('span')!, dialog = find<HTMLDialogElement>('dialog');
+        const place = find('.place'), box = find('.viewer'), stage = find('.stage'), image = find('img'), bar = find('.controls'), note = find('.note');
+        const open = find<HTMLButtonElement>('.open'), says = open.querySelector('.word')!, dialog = find<HTMLDialogElement>('dialog');
         const apart = bar.querySelector<HTMLButtonElement>('[data-do=apart]'), full = bar.querySelector<HTMLButtonElement>('[data-do=full]')!;
         const colors = [...bar.querySelectorAll<HTMLButtonElement>('[data-color]')];
         const name = `#in-3d-${article.dataset.model}`;
@@ -146,15 +147,23 @@ const views = {Angle: null, Front: [0, 0.12, 1], Side: [1, 0.12, 0], Top: [0, 1,
     .stage :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
     .stage :global(canvas:active) { cursor: grabbing; }
     .stage :global(canvas:focus-visible) { outline-offset: -4px; }
-    .open { position: absolute; left: var(--s); bottom: var(--s); display: flex; align-items: center; gap: .6rem; padding: .7rem 1.1rem .7rem .8rem; border: 0;
-        border-radius: 4px; background: #fff; color: #131516; font-weight: 600; box-shadow: 0 0 0 1px #0003, 0 2px 12px #0006; }
-    .open:hover { background: #e4e8e6; }
-    .open svg { width: 1.75rem; height: 1.75rem; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linejoin: round; }
+    /* The whole picture starts the 3D view. The cursor says so, and the mark in the corner says it on a touch screen. */
+    .open { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none;
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23131516' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M32 18l11 6v13l-11 6-11-6V24zM21 24l11 6 11-6M32 30v13' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M15 40c3 6 9 10 17 10s14-4 17-10M49 46v-6h-6' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") 32 32, pointer; }
+    .open:disabled { cursor: progress; }
+    .open:focus-visible { outline-offset: -4px; }
+    .mark { position: absolute; left: var(--s); bottom: var(--s); display: flex; align-items: center; gap: .4rem; padding: .35rem .65rem .35rem .45rem;
+        border-radius: 4px; background: #131516d9; color: #fff; font-size: var(--small); font-weight: 600; }
+    .mark svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
 
     .bar { display: flex; flex-wrap: wrap; gap: .5rem .75rem; padding: .6rem 0 0; }
-    .bar > div { display: flex; gap: .25rem; }
-    .bar button { min-width: 2.75rem; min-height: 2.75rem; padding: .4rem .8rem; border: 1.5px solid var(--frame); border-radius: 4px; background: var(--ground); font-size: var(--small); font-weight: 550; }
+    .controls { display: contents; }
+    .controls > div { display: flex; gap: .25rem; }
+    .bar button, .download { min-width: 2.75rem; min-height: 2.75rem; padding: .4rem .8rem; border: 1.5px solid var(--frame); border-radius: 4px; background: var(--ground); font-size: var(--small); font-weight: 550; }
     .bar button:hover { border-color: currentColor; }
+    .download { display: inline-flex; align-items: center; gap: .5rem; border-color: var(--link); background: var(--link); color: var(--ground); font-weight: 600; text-decoration: none; }
+    .download:hover { background: color-mix(in oklab, var(--link) 82%, var(--ink)); }
+    .download svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .bar [data-do][aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
     .bar [data-do='full'] { margin-left: auto; }
     .colors button { padding: 0; background: var(--paint); }
@@ -166,7 +175,6 @@ const views = {Angle: null, Front: [0, 0.12, 1], Side: [1, 0.12, 0], Top: [0, 1,
     .one .about { padding-top: 0; }
     .about p { margin: .5rem 0 0; max-width: 34em; }
     .facts { color: var(--soft); font-size: var(--small); font-variant-numeric: tabular-nums; }
-    .get { font-weight: 550; }
 
     .full { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--sheet); color: var(--ink); }
     .full .viewer { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; }

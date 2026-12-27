@@ -4,4 +4,4 @@
   view: [0.6, 0.7, 1.4]
   parts:
     - { file: thread4_lower.stl, name: Programming adapter, color: "#2f8fd4" }
-  download: { title: Download the STL file, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/thread4_lower.stl" }
+  download: { title: Download STL, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/thread4_lower.stl" }

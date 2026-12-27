@@ -10,7 +10,7 @@
     - { title: Grey, value: "#85898b" }
     - { title: White, value: "#fbfbf9" }
     - { title: Black, value: "#2b2d2f" }
-  download: { title: Download the STL file, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/switch_cover_switch.stl" }
+  download: { title: Download STL, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/switch_cover_switch.stl" }
 - id: switch-and-socket
   title: Frame for switch and socket
   text: "The round opening leaves the socket free."
@@ -23,4 +23,4 @@
     - { title: Grey, value: "#85898b" }
     - { title: White, value: "#fbfbf9" }
     - { title: Black, value: "#2b2d2f" }
-  download: { title: Download the STL file, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/wall_switch_double.stl" }
+  download: { title: Download STL, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/wall_switch_double.stl" }
