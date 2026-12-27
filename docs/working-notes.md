@@ -69,3 +69,7 @@ The site needs no keys. Only the photo tool does, and it runs on the home server
 - `public/home-3d-demo` holds an unchanged copy of the 3D app and a stand-in for the server, see its README. The app's own
   address works only at home, and the address in its old README answers 404.
 - A page's own block can show any photo that is named in `more` of the project file. Then the full-screen view has it too.
+- `src/lib/uwb.ts` holds the arithmetic of the Indoor Positioning page. Its ranging formula and waits are those of `mesh_twr.cpp` in
+  `nRFMesh/sdk-uwb-zephyr`, and its test values come from the old site. The two rooms in it are invented.
+- `src/lib/play.ts` plays a short scene with Stop, Continue and Start again. The scene starts by itself once when it comes into
+  view, unless the visitor asked for less motion.

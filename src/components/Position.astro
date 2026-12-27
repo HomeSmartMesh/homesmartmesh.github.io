@@ -1,0 +1,203 @@
+---
+import {between, hall, type Spot} from '../lib/uwb';
+/** From distances to a position: rings around the anchors, and one dot for each calculated position. */
+const anchors: Spot[] = [[.3, .3], [5.7, .3], [5.7, 4.1], [.3, 4.1]];
+const spot: Spot = [4.2, 1.6];
+---
+<div id="position" class="uwb">
+    <div class="stage">
+        <svg class="hall" viewBox={`-.12 -.12 ${hall.width + .24} ${hall.height + .24}`} role="group" aria-label="Room from above. Each anchor has a ring with the measured distance as its radius. They cross near the tag.">
+            <defs><clipPath id="position-walls"><rect width={hall.width} height={hall.height} /></clipPath></defs>
+            <rect class="floor" width={hall.width} height={hall.height} />
+            <g class="rings" clip-path="url(#position-walls)">{anchors.map(([x, y]) => <circle cx={x} cy={y} r={between([x, y], spot)} />)}</g>
+            <g class="cloud" clip-path="url(#position-walls)"></g>
+            <g class="anchors">{anchors.map(([x, y]) => <path d="M0 -.17L.17 .13H-.17z" transform={`translate(${x} ${y})`} />)}</g>
+            <g class="tag" tabindex="0" role="button" aria-label="Tag. Move it with the arrow keys." transform={`translate(${spot})`}><circle class="grip" r=".45" /><circle r=".1" /></g>
+        </svg>
+        <div class="side">
+            <dl class="results">
+                <div><dt>Typical error of the position</dt><dd data-value="typical">5 cm</dd></div>
+                <div><dt>Largest error so far</dt><dd data-value="largest">12 cm</dd></div>
+            </dl>
+            <p class="status" role="status">Four anchors around the tag. The rings cross at good angles, so small errors stay small.</p>
+        </div>
+    </div>
+    <form hidden>
+        <button type="button" class="stop">Stop</button>
+        <button type="button" class="again">Start again</button>
+        <fieldset><legend>Where the anchors stand</legend>
+            <label><input type="radio" name="place" value="corners" checked /> Four corners</label>
+            <label><input type="radio" name="place" value="two" /> Only two</label>
+            <label><input type="radio" name="place" value="wall" /> All on one wall</label>
+            <label><input type="radio" name="place" value="cluster" /> Close together</label>
+        </fieldset>
+        <label><span>Each distance varies by: <output data-value="noise">± 5 cm</output></span><input type="range" name="noise" min="0" max="15" step="1" value="5" /></label>
+        <label><span>All distances are too long by: <output data-value="bias">0 cm</output></span><input type="range" name="bias" min="0" max="30" step="1" value="0" /></label>
+        <label class="check"><input type="checkbox" name="walk" /> The tag walks</label>
+    </form>
+</div>
+
+<script>
+    import {between, hall, locate, type Spot} from '../lib/uwb';
+    const root = document.querySelector<HTMLElement>('#position')!;
+    const find = <T extends Element>(name: string) => root.querySelector<T>(name)!;
+    const [form, room, tag, status, stop] = [find<HTMLFormElement>('form'), find<SVGSVGElement>('.hall'), find<SVGGElement>('.tag'), find('.status'), find<HTMLButtonElement>('.stop')];
+    const say = (name: string, text: string) => (find(`[data-value=${name}]`).textContent = text);
+    const make = (name: string, group: string) => {
+        const one = document.createElementNS('http://www.w3.org/2000/svg', name);
+        find(group).append(one);
+        return one;
+    };
+    const places: Record<string, {anchors: Spot[]; text: string}> = {
+        corners: {anchors: [[.3, .3], [5.7, .3], [5.7, 4.1], [.3, 4.1]], text: 'Four anchors around the tag. The rings cross at good angles, so small errors stay small. In the middle, even an error that all distances share nearly cancels out.'},
+        two: {anchors: [[.3, .3], [5.7, 4.1]], text: 'Two rings cross in two places. Both fit equally well, so the calculated position can be either one. A third anchor, away from the line between them, decides.'},
+        wall: {anchors: [[.6, .15], [2.2, .15], [3.8, .15], [5.4, .15]], text: 'Anchors on one line can not tell front from back: half of the results lie behind the wall, outside the picture. If you know that the tag is in the room, you can leave them out.'},
+        cluster: {anchors: [[.3, .3], [.9, .3], [.9, .9], [.3, .9]], text: 'The rings are almost parallel where they cross. The distance from the corner is right, but the direction is not: the dots spread along an arc.'},
+    };
+    // One round with four anchors takes 40 ms in the real system. Here it is slowed down so that you can follow it.
+    const pace = 110;
+    const kept = 90;
+    let [place, spot, noise, bias, walk, running, last, loop, walked] = [places.corners, [4.2, 1.6] as Spot, 5, 0, false, false, 0, 0, 0];
+    let resume = false;
+    let results: {error: number; dot: Element}[] = [];
+    let rings: Element[] = [];
+    const chance = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+
+    function measure() {
+        const distances = place.anchors.map((anchor) => Math.max(.02, between(anchor, spot) + (bias + noise * chance()) / 100));
+        distances.forEach((far, i) => rings[i].setAttribute('r', String(far)));
+        // The search starts anywhere. If two places fit, it finds one or the other, just as without any knowledge of the room.
+        const starts: Spot[] = Array.from({length: 5}, () => [Math.random() * hall.width, (Math.random() * 3 - 1) * hall.height]);
+        const misfit = (at: Spot) => place.anchors.reduce((sum, anchor, i) => sum + (between(anchor, at) - distances[i]) ** 2, 0);
+        const found = starts.map((start) => locate(place.anchors, distances, start));
+        const least = Math.min(...found.map(misfit));
+        const at = found.find((one) => misfit(one) < least + 1e-6)!;
+        const dot = make('circle', '.cloud');
+        dot.setAttribute('cx', String(at[0]));
+        dot.setAttribute('cy', String(at[1]));
+        dot.setAttribute('r', '.045');
+        results.push({error: between(at, spot), dot});
+        if (results.length > kept) results.shift()!.dot.remove();
+    }
+    function show() {
+        const errors = results.map(({error}) => error).sort((a, b) => a - b);
+        const text = (metres: number) => (metres < .995 ? `${Math.round(metres * 100)} cm` : `${metres.toFixed(1)} m`);
+        say('typical', errors.length ? text(errors[Math.floor(errors.length / 2)]) : '–');
+        say('largest', errors.length ? text(errors.at(-1)!) : '–');
+        tag.setAttribute('transform', `translate(${spot})`);
+        stop.textContent = running ? 'Stop' : 'Continue';
+    }
+    function clear() {
+        results.forEach(({dot}) => dot.remove());
+        results = [];
+    }
+    function fill() {
+        clear();
+        for (let i = 0; i < 40; i++) measure();
+        show();
+    }
+    function build() {
+        find('.anchors').replaceChildren();
+        find('.rings').replaceChildren();
+        rings = place.anchors.map(([x, y]) => {
+            make('path', '.anchors').setAttribute('d', `M${x} ${y - .17}l.17 .3h-.34z`);
+            const ring = make('circle', '.rings');
+            ring.setAttribute('cx', String(x));
+            ring.setAttribute('cy', String(y));
+            return ring;
+        });
+    }
+    function read() {
+        const data = new FormData(form);
+        const next = places[String(data.get('place'))];
+        [noise, bias, walk] = [Number(data.get('noise')), Number(data.get('bias')), data.has('walk')];
+        say('noise', `± ${noise} cm`);
+        say('bias', `${bias} cm`);
+        if (next !== place) {
+            place = next;
+            build();
+        }
+        status.textContent = place.text;
+        if (running) clear(); else fill();
+    }
+    function frame(time: number) {
+        if (!running) return;
+        if (time - last >= pace) {
+            last = time;
+            if (walk) {
+                walked += .035;
+                spot = [hall.width / 2 + 1.9 * Math.cos(walked), hall.height / 2 + 1.25 * Math.sin(walked * 2)];
+            }
+            measure();
+            show();
+        }
+        loop = requestAnimationFrame(frame);
+    }
+    function run(on: boolean) {
+        running = on;
+        cancelAnimationFrame(loop);
+        if (on) loop = requestAnimationFrame(frame);
+        show();
+    }
+    stop.onclick = () => { resume = false; run(!running); };
+    find<HTMLButtonElement>('.again').onclick = () => { clear(); run(true); };
+
+    function move([x, y]: Spot) {
+        spot = [Math.min(hall.width - .15, Math.max(.15, x)), Math.min(hall.height - .15, Math.max(.15, y))];
+        // A tag moved by hand stays there.
+        if (walk) form.querySelector<HTMLInputElement>('[name=walk]')!.checked = walk = false;
+        if (running) { clear(); show(); } else fill();
+    }
+    tag.addEventListener('pointerdown', (event) => { tag.setPointerCapture(event.pointerId); event.preventDefault(); tag.focus({preventScroll: true}); });
+    tag.addEventListener('pointermove', (event) => {
+        if (!tag.hasPointerCapture(event.pointerId)) return;
+        const {x, y} = new DOMPoint(event.clientX, event.clientY).matrixTransform(room.getScreenCTM()!.inverse());
+        move([x, y]);
+    });
+    tag.addEventListener('keydown', (event) => {
+        const way = ({ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]} as Record<string, Spot>)[event.key];
+        if (!way) return;
+        event.preventDefault();
+        move([spot[0] + way[0] * .1, spot[1] + way[1] * .1]);
+    });
+    form.oninput = read;
+    form.onsubmit = (event) => event.preventDefault();
+    form.hidden = false;
+    build();
+    read();
+    // It starts when it comes into view, if motion is welcome, and rests while it is out of view.
+    resume = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (resume) {
+        form.querySelector<HTMLInputElement>('[name=walk]')!.checked = walk = true;
+        clear();
+        show();
+    }
+    new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting && resume) {
+            resume = false;
+            run(true);
+        } else if (!entry.isIntersecting && running) {
+            resume = true;
+            run(false);
+        }
+    }, {threshold: .3}).observe(find('.stage'));
+</script>
+
+<style is:global>
+    #position .stage { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--m) var(--l); align-items: center; }
+    #position .side { display: grid; gap: var(--m); }
+    #position .side .results { grid-template-columns: 1fr 1fr; }
+    #position .hall { width: 100%; }
+    #position .floor { fill: var(--ground); stroke: var(--frame); stroke-width: .1; }
+    #position .rings circle { fill: none; stroke: var(--a); stroke-width: .025; opacity: .75; }
+    #position .anchors path { fill: var(--a); }
+    #position .cloud circle { fill: var(--b); fill-opacity: .6; }
+    #position .tag { cursor: grab; touch-action: none; }
+    #position .tag:active { cursor: grabbing; }
+    #position .tag circle { fill: none; stroke: var(--ink); stroke-width: .035; }
+    #position .tag .grip { fill: var(--ink); fill-opacity: .07; stroke: none; }
+    #position .tag:focus-visible { outline: none; }
+    #position .tag:focus-visible .grip { stroke: var(--link); stroke-width: .05; }
+    #position .status { min-height: 9.5em; }
+    @media (max-width: 800px) { #position .stage { grid-template-columns: minmax(0, 1fr); } #position .status { min-height: 8em; } }
+</style>

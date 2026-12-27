@@ -1,0 +1,194 @@
+---
+import Moment from '../components/Moment.astro';
+import Numbers from '../components/Numbers.astro';
+import Position from '../components/Position.astro';
+import Shot from '../components/Shot.astro';
+import {photo} from '../lib/db';
+import {between, locate, median, test} from '../lib/uwb';
+
+const tape = locate(test.anchors, test.tape, [.7, .7]);
+const radio = locate(test.anchors, test.radio.map(median), [.7, .7]);
+const off = Math.round(between(tape, radio) * 100);
+const names = [1, 2, 3, 4];
+/** The picture has its origin at the top, the coordinates of the test at the bottom. */
+const up = (y: number) => 1.5 - y;
+
+/** 100 measurements in each direction, read from the histograms in ranging_square.ipynb: least, median, most. */
+const pairs = [
+    ['Pair 1', [[1.027, 1.062, 1.112], [1.022, 1.058, 1.121]]],
+    ['Pair 2', [[.952, .99, 1.046], [.947, .985, 1.046]]],
+    ['Pair 3', [[.947, .992, 1.037], [.924, .996, 1.041]]],
+    ['Pair 4', [[1.027, 1.079, 1.107], [1.032, 1.079, 1.112]]],
+] as const;
+const x = (metres: number) => `${((metres - .9) / .25 * 100).toFixed(1)}%`;
+const total = 11.296;
+const steps = [['Wait for the answer', 6.195, 'long'], ['Wait for the final message', 3.644, 'long'], ['Rest', 1.325, ''], ['Calculate', .132, 'little']] as const;
+const decisions = [
+    ['The modules only measure', 'They send plain distances. The position is calculated on a computer, where a new method is a change in Python and not a new firmware for every module.'],
+    ['Two radios, two jobs', 'Commands and results travel over Simple Mesh at 2.4 GHz. If a distance fails, the server can still ask both modules what they heard.'],
+    ['One program for all', 'A module learns with each command whether it asks or answers. So every pair can measure, and anchors can measure each other.'],
+    ['Commands you can read', 'One line of JSON sets the channel, starts a measurement or fetches the raw signal. It can be typed by hand.'],
+    ['Results say where they belong', 'In one test, 11 of 800 distances never arrived. Each result carries its pair and its number, so a gap is noticed.'],
+    ['The middle one counts', 'The Python tools measure a pair ten times and take the median. A single wild value does no harm.'],
+];
+const half = '(max-width: 900px) 100vw, 50vw';
+---
+<Moment title="From distances to a place">
+    <Fragment slot="text">
+        <div><p>One distance puts the tag somewhere on a ring around an anchor. Several rings should meet in one point, but they never quite do. So the computer looks for the place that fits all of them best.</p>
+        <p>How good that gets depends less on the radio than on where the anchors stand. Try it: each orange dot is one calculated position.</p></div>
+    </Fragment>
+    <Position />
+    <p class="note">Simulated: a room of 6 by 4.4 m, least squares, and random errors. The errors are larger than real, so that you can see them: the modules varied by about ± 2 cm, see below. The search knows nothing about the walls.</p>
+</Moment>
+
+<section class="lessons">
+    <header>
+        <h2>What the measurements taught</h2>
+        <p>The kit comes with a closed firmware. When a position was wrong, there was no way to see why. With its own firmware, this project could look at every step.</p>
+    </header>
+
+    <article>
+        <div class="words">
+            <h3>17 cm wrong, but only {off} cm off</h3>
+            <p>Four anchors on a square of 1.5 m, and the tag in the middle with free sight. The distances were measured with a tape and three times by radio. Compared with the tape, one was right, one was 6 cm too long and two were 14 and 16 cm too long. The worst single value was 17 cm off.</p>
+            <p>The position calculated from them is only {off} cm away from the one the tape gives. Anchors on opposite sides pull against each other, so a part of the error cancels out.</p>
+            <table>
+                <thead><tr><th>Anchor</th><th>Tape</th><th>Radio, middle of three</th></tr></thead>
+                <tbody>{names.map((name, i) => <tr><td>{name}</td><td>{test.tape[i].toFixed(2)} m</td><td>{median(test.radio[i]).toFixed(2)} m</td></tr>)}</tbody>
+            </table>
+        </div>
+        <figure>
+            <svg class="square" viewBox="-.3 -.3 2.1 2.1" role="img" aria-label={`Four anchors on a square. The rings of the measured distances miss each other near the middle. The calculated position is ${off} centimetres from the one by tape.`}>
+                {test.anchors.map(([ax, ay], i) => <circle class="ring" cx={ax} cy={up(ay)} r={median(test.radio[i])} />)}
+                {test.anchors.map(([ax, ay], i) => <g transform={`translate(${ax} ${up(ay)})`}><path class="anchor" d="M0 -.07L.07 .05H-.07z" /><text x={ax ? .1 : -.1} y={ay ? -.1 : .17} text-anchor="middle">{names[i]}</text></g>)}
+                <circle class="tape" cx={tape[0]} cy={up(tape[1])} r=".028" /><circle class="radio" cx={radio[0]} cy={up(radio[1])} r=".028" />
+                <text class="tape" x={tape[0] + .07} y={up(tape[1]) + .05}>Tape</text><text class="radio" x={radio[0] + .07} y={up(radio[1])}>Radio</text>
+            </svg>
+            <figcaption>To scale, from the measured distances. The two positions are calculated for this page.</figcaption>
+        </figure>
+    </article>
+
+    <article>
+        <div class="words">
+            <h3>Always the same is not yet correct</h3>
+            <p>A second test measured four pairs 100 times in each direction. The values of a pair spread over about 10 cm. But their median hardly moves: it changes by at most 5 mm when the other module asks.</p>
+            <p>So an error of 15 cm is not bad luck, and measuring more often does not remove it. A likely reason is the time that a signal spends in the chip and the antenna. The firmware subtracts 257 ns for sending and again for receiving. That is worth 77 m, and it is the same standard value in all modules.</p>
+            <p><b>What would help:</b> put each module at a known distance once, and give it its own value. One nanosecond more or less is 30 cm.</p>
+        </div>
+        <figure>
+            <div class="spread" role="img" aria-label="Range and median of 100 measured distances for four pairs, in both directions. The two medians of each pair are nearly the same.">
+                {pairs.map(([name, both]) => <><span>{name}</span><p>{both.map(([least, middle, most]) => <i style={`left:${x(least)};right:calc(100% - ${x(most)})`}><b style={`left:${((middle - least) / (most - least) * 100).toFixed(1)}%`}></b></i>)}</p></>)}
+                <span></span><p class="scale">{[.9, 1, 1.1].map((metres) => <em style={`left:${x(metres)}`}>{metres.toFixed(1)} m</em>)}</p>
+            </div>
+            <figcaption>Modules on a square of about one metre. Bars: all of about 100 values. Lines: the median. The exact length by tape was not noted.</figcaption>
+        </figure>
+    </article>
+
+    <article>
+        <div class="words">
+            <h3>The flight takes nothing, the waiting everything</h3>
+            <p>The first firmware needed 11.3 ms for one distance, and the signal was in the air for a few nanoseconds of it. A pin that switches at each step made the waiting visible on the logic analyser.</p>
+            <p><b>What helped:</b> let the chip send at a planned time. The later firmware answers exactly 1 ms after a message arrives. That also solves a riddle: the final message has to contain the time at which it is sent. With a planned time, the module knows it in advance.</p>
+            <div class="bar" role="img" aria-label="One distance with the first firmware, 11.3 milliseconds: 6.2 waiting for the answer, 3.6 waiting for the final message, 0.13 calculating.">
+                <p>{steps.map(([, ms, kind]) => <i class={kind} style={`flex:${ms / total}`}></i>)}</p>
+                <ul>{steps.filter(([name]) => name !== 'Rest').map(([name, ms, kind]) => <li class={kind}>{name}<b>{ms < 1 ? ms.toFixed(2) : ms.toFixed(1)} ms</b></li>)}</ul>
+            </div>
+        </div>
+        <Shot photo={photo('indoor-positioning/measuring-the-timing')} sizes={half} />
+    </article>
+
+    <article>
+        <div class="words">
+            <h3>The command is also the starting shot</h3>
+            <p>Many pairs must not talk at the same time. A fixed timetable for the network would solve that, but it is a lot of work to build.</p>
+            <p><b>The trick here:</b> one short message lists all the pairs. All modules hear it at the same moment, count 100 ms from there, and then take turns every 10 ms. So the timetable is made anew for each request, and the modules need no common clock in between.</p>
+            <p><code>sm&#123;"uwb_cmd":"twr", "initiator":0, "responders":[1,2,3,4], "at_ms":100, "step_ms":10&#125;</code></p>
+        </div>
+        <svg class="turns" viewBox="0 0 560 330" role="img" aria-label="Time line of a tag and four anchors. One message reaches all of them. After 100 milliseconds the tag measures with anchor 1, then every 10 milliseconds with the next one.">
+            {['Tag', '1', '2', '3', '4'].map((name, i) => <g><text x="0" y={46 + i * 56}>{name}</text><path class="lane" d={`M60 ${40 + i * 56}H560`} /></g>)}
+            <path class="shot" d="M96 20V284" /><text x="96" y="318" text-anchor="middle">0</text>
+            <path class="gap" d="M108 312H224" />
+            {[0, 1, 2, 3].map((i) => <g><path class="link" d={`M${262 + i * 82} 40V${96 + i * 56}`} /><rect class="tag" x={240 + i * 82} y="26" width="44" height="28" rx="4" /><rect class="one" x={240 + i * 82} y={82 + i * 56} width="44" height="28" rx="4" /><text x={262 + i * 82} y="318" text-anchor="middle">{100 + i * 10}{i === 3 ? ' ms' : ''}</text></g>)}
+        </svg>
+    </article>
+</section>
+
+<section class="design">
+    <header>
+        <h2>Design decisions</h2>
+        <p>There is no such thing as an ultra-wideband position. The radio gives a time and with it a distance. Everything after that is a choice.</p>
+    </header>
+    <Numbers list={[['3 messages', 'for one distance'], ['10 ms', 'until the next pair has its turn'], ['40 ms', 'for a tag and four anchors'], ['1016 steps', 'of one nanosecond in the memory for the raw signal']]} />
+    <dl>{decisions.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+</section>
+
+<style>
+    .note { margin: var(--m) 0 0; color: var(--soft); font-size: var(--small); max-width: 50em; }
+    .lessons, .design { padding: var(--l) var(--edge); --a: light-dark(#0a7ea4, #35bfe6); --b: light-dark(#c2501f, #ff9a62); }
+    .design { background: var(--sheet); }
+    header { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem var(--l); margin-bottom: var(--l); }
+    header p { max-width: 34em; margin: 0; }
+    article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--m) var(--l); align-items: center; padding: var(--l) 0; border-top: 1px solid var(--line); }
+    article:last-child { padding-bottom: 0; }
+    article:nth-of-type(even) .words { order: 1; }
+    h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); margin-bottom: .9rem; }
+    .words p { max-width: 36em; }
+    .words > :last-child { margin-bottom: 0; }
+    figure { margin: 0; }
+    figcaption { color: var(--soft); font-size: var(--small); margin-top: .8rem; max-width: 40em; }
+    table { border-collapse: collapse; width: 100%; max-width: 30rem; font-variant-numeric: tabular-nums; }
+    :is(th, td) { text-align: left; padding: .45rem 1rem .45rem 0; border-bottom: 1px solid var(--line); }
+    th { font-weight: 550; color: var(--soft); }
+    code { font-size: .9rem; overflow-wrap: anywhere; }
+
+    .square { width: 100%; max-width: 34rem; margin-inline: auto; font-size: .1px; }
+    .square text { fill: var(--ink); }
+    .ring { fill: none; stroke: var(--a); stroke-width: .009; opacity: .8; }
+    .anchor { fill: var(--a); }
+    .tape { fill: var(--ink); }
+    .square .radio { fill: var(--b); }
+    .square text:is(.tape, .radio) { paint-order: stroke; stroke: var(--ground); stroke-width: .03; font-weight: 600; }
+
+    .spread { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.1rem 1.2rem; align-items: center; }
+    .spread span { white-space: nowrap; }
+    .spread p { position: relative; height: 2.5rem; margin: 0; background: linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 / 40% 100%; }
+    .spread i { position: absolute; height: 1rem; border-radius: 3px; background: color-mix(in srgb, var(--a) 40%, transparent); }
+    .spread i:first-child { top: .1rem; }
+    .spread i:last-child { bottom: .1rem; background: color-mix(in srgb, var(--b) 40%, transparent); }
+    .spread i b { position: absolute; top: -.1rem; bottom: -.1rem; width: 3px; margin-left: -1.5px; background: var(--ink); }
+    .spread .scale { height: 1.2rem; background: none; }
+    .spread em { position: absolute; transform: translateX(-50%); font-style: normal; font-size: var(--small); color: var(--soft); white-space: nowrap; }
+    .spread em:first-child { transform: none; }
+
+    .bar { margin-top: 1.5rem; }
+    .bar p { display: flex; gap: 2px; height: 2.2rem; margin: 0 0 .8rem; max-width: none; }
+    .bar i { background: var(--line); }
+    .bar .long { --c: var(--a); }
+    .bar .long + .long { --c: color-mix(in srgb, var(--a) 60%, var(--ground)); }
+    .bar .little { --c: var(--b); }
+    .bar i:not([class='']) { background: var(--c, var(--line)); }
+    .bar ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; font-size: var(--small); }
+    .bar li { border-left: 4px solid var(--c); padding-left: .6rem; line-height: 1.3; }
+    .bar li b { display: block; font-size: 1.1rem; font-weight: 600; }
+
+    .turns { width: 100%; font-size: 18px; }
+    .turns text { fill: var(--ink); }
+    .turns path { fill: none; }
+    .lane { stroke: var(--line); stroke-width: 2; }
+    .shot { stroke: var(--ink); stroke-width: 5; }
+    .gap { stroke: var(--soft); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
+    .link { stroke: var(--a); stroke-width: 2; stroke-dasharray: 5 5; }
+    .turns .tag { fill: var(--b); }
+    .turns .one { fill: var(--a); }
+
+    .design dl:last-child { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: var(--m) var(--l); margin: var(--l) 0 0; }
+    dt { font-weight: 600; font-size: 1.15rem; line-height: 1.3; }
+    dd { margin: .3rem 0 0; max-width: 32em; }
+
+    @media (max-width: 900px) {
+        header, article { grid-template-columns: minmax(0, 1fr); }
+        article:nth-of-type(even) .words { order: 0; }
+    }
+    @media (max-width: 600px) { .turns { font-size: 24px; } }
+</style>

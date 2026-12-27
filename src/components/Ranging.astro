@@ -1,0 +1,159 @@
+---
+import {ranging} from '../lib/uwb';
+/** Two-way ranging: three messages, two clocks that do not agree, and the distance from two or from all three messages. */
+const start = {metres: 5, ppm: 10};
+const now = ranging(start.metres, start.ppm);
+const ns = (value: number) => value.toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1}).replaceAll(',', ' ');
+/** Where the messages leave and arrive, in percent of the time line. The slope is drawn much too long. */
+const slope = 9;
+const marks = {poll: 3, answer: 45, final: 87};
+const spans = [
+    ['a', 'roundA', marks.poll, marks.answer + slope, 'Question to answer'],
+    ['b', 'waitB', marks.poll + slope, marks.answer, 'Wait'],
+    ['a', 'waitA', marks.answer + slope, marks.final, 'Wait'],
+    ['b', 'roundB', marks.answer, marks.final + slope, 'Answer to final'],
+] as const;
+---
+<div id="ranging" class="uwb">
+    <div class="stage" role="img" aria-label="Time line of two modules. A asks, B waits and answers, A waits and sends a final message. Each module measures two stretches of time with its own clock.">
+        {['A', 'B'].map((name) => <p class={`name ${name.toLowerCase()}`}><b>Module {name}</b><span>{name === 'A' ? 'asks' : 'answers'}</span></p>)}
+        {[false, true].map((bright) => (
+            <div class:list={['time', {bright}]}>
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="lane" d="M0 28H100M0 72H100" />
+                    {Object.values(marks).map((x, i) => <path class="message" d={i === 1 ? `M${x} 72L${x + slope} 28` : `M${x} 28L${x + slope} 72`} />)}
+                </svg>
+                {spans.map(([who, key, from, to, text]) => <p class={`span ${who} ${key}`} style={`left:${from}%;width:${to - from}%`}><span>{text}</span>{bright && <b data-value={key}>{ns(now[key])} ns</b>}</p>)}
+            </div>
+        ))}
+        <i class="pulse" hidden></i>
+    </div>
+    <form hidden>
+        <button type="button" class="stop">Stop</button>
+        <button type="button" class="again">Start again</button>
+        <label><span>Real distance: <output data-value="metres">{start.metres} m</output></span><input name="metres" type="range" min="1" max="30" step="1" value={start.metres} /></label>
+        <label><span>Clock B runs: <output data-value="ppm">{start.ppm} millionths too fast</output></span><input name="ppm" type="range" min="-20" max="20" step="1" value={start.ppm} /></label>
+        <fieldset><legend>Wait before each answer</legend>
+            <label><input type="radio" name="wait" value="planned" checked /> 1 ms, later firmware</label>
+            <label><input type="radio" name="wait" value="first" /> 6.2 and 3.6 ms, first firmware</label>
+        </fieldset>
+    </form>
+    <dl class="results">
+        <div><dt>Real distance</dt><dd data-value="real">{start.metres.toFixed(2)} m</dd></div>
+        <div class="two"><dt>Calculated from two messages</dt><dd data-value="two">{now.two.toFixed(2)} m</dd></div>
+        <div class="three"><dt>Calculated from all three</dt><dd data-value="three">{now.three.toFixed(2)} m</dd></div>
+    </dl>
+    <p class="status" role="status">The clocks differ by 10 millionths, about one second per day. With two messages that already gives an error of 1.54 m. With three it cancels out.</p>
+</div>
+
+<script>
+    import {play} from '../lib/play';
+    import {first, planned, ranging} from '../lib/uwb';
+    const root = document.querySelector<HTMLElement>('#ranging')!;
+    const form = root.querySelector('form')!;
+    const pulse = root.querySelector<HTMLElement>('.pulse')!;
+    const results = root.querySelector<HTMLElement>('.results')!;
+    const say = (name: string, text: string) => root.querySelectorAll(`[data-value=${name}]`).forEach((one) => (one.textContent = text));
+    const ns = (value: number) => `${value.toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1}).replaceAll(',', ' ')} ns`;
+    const signed = (value: number) => `${value.toFixed(2).replace('-', '−')} m`;
+    const [slope, sent] = [9, [3, 45, 87]];
+    const status = root.querySelector('.status')!;
+    let text = '';
+    const tell = (next: string) => { if (next !== text) status.textContent = text = next; };
+    let values = ranging(5, 10);
+    let ppm = 10;
+
+    function read() {
+        const data = new FormData(form);
+        const metres = Number(data.get('metres'));
+        ppm = Number(data.get('ppm'));
+        values = ranging(metres, ppm, data.get('wait') === 'first' ? first : {answer: planned, final: planned});
+        say('metres', `${metres} m`);
+        say('real', signed(metres));
+        say('ppm', ppm ? `${Math.abs(ppm)} ${Math.abs(ppm) === 1 ? 'millionth' : 'millionths'} too ${ppm > 0 ? 'fast' : 'slow'}` : 'just like clock A');
+        for (const key of ['roundA', 'waitA', 'waitB', 'roundB'] as const) say(key, ns(values[key]));
+        say('two', signed(values.two));
+        say('three', signed(values.three));
+        scene.show();
+    }
+    const scene = play(root, 9, (at) => {
+        const x = at * 100;
+        root.style.setProperty('--now', `${x}%`);
+        const flying = sent.findIndex((from) => x >= from && x <= from + slope);
+        pulse.hidden = flying < 0 || at >= 1;
+        if (flying >= 0) {
+            const way = (x - sent[flying]) / slope;
+            pulse.style.left = `${x}%`;
+            pulse.style.top = `${flying === 1 ? 72 - 44 * way : 28 + 44 * way}%`;
+        }
+        results.classList.toggle('no-two', x < sent[1] + slope);
+        results.classList.toggle('no-three', x < sent[2] + slope);
+        const off = Math.abs(values.two - Number(form.metres.value));
+        tell(x < 3 + slope ? 'A sends a question and notes the time on its own clock.'
+            : x < 45 ? 'B notes when the question arrived. It has already planned the moment of its answer.'
+            : x < 45 + slope ? 'B answers. Both waits and flights are now inside the time that A measures.'
+            : x < 87 ? 'A could calculate now: its own time minus the wait of B, halved. But that mixes two clocks.'
+            : x < 87 + slope ? 'The final message carries the three times of A. So B gets everything it needs.'
+            : !ppm ? 'With two perfect clocks, two messages would be enough. Real clocks are never that equal.'
+            : `The clocks differ by ${Math.abs(ppm)} ${Math.abs(ppm) === 1 ? 'millionth' : 'millionths'}. With two messages the result is ${off.toFixed(2)} m wrong${values.two < 0 ? ', and even below zero' : ''}. With three, the error of the clock cancels out.`);
+    });
+    form.oninput = read;
+    form.onsubmit = (event) => event.preventDefault();
+    form.hidden = false;
+    read();
+</script>
+
+<style is:global>
+    /* Shared by the three animations of the Indoor Positioning page. */
+    .uwb { --a: light-dark(#0a7ea4, #35bfe6); --b: light-dark(#c2501f, #ff9a62); --good: light-dark(#0f7a54, #3cc995); --range: var(--a); display: grid; gap: var(--m); }
+    .uwb form { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: end; }
+    .uwb form > .stop { margin-right: -.75rem; }
+    .uwb .stop { min-width: 6.6rem; background: var(--ink); color: var(--ground); border-color: var(--ink); }
+    .uwb .stop:hover { background: color-mix(in srgb, var(--ink) 82%, var(--ground)); }
+    .uwb button:disabled { opacity: .4; cursor: default; }
+    .uwb form > label { flex: 1 1 13rem; max-width: 22rem; }
+    .uwb fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; }
+    .uwb legend { padding: 0; margin-bottom: .35rem; }
+    .uwb fieldset label, .uwb .check { display: flex; align-items: center; gap: .5rem; min-height: 1.75rem; cursor: pointer; }
+    .uwb :is([type=radio], [type=checkbox]) { flex: none; width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--ink); }
+    .uwb .results { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--m); }
+    .uwb .results div { border-top: 3px solid var(--ink); padding-top: .6rem; display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+    .uwb .results dt { color: var(--soft); font-size: var(--small); line-height: 1.35; }
+    .uwb .results dd { margin: 0; font-size: clamp(1.35rem, 2.8vw, 2.2rem); font-weight: 550; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .uwb .status { margin: 0; max-width: 46em; min-height: 3.1em; }
+    @media (max-width: 700px) {
+        .uwb form > label { flex-basis: 100%; max-width: none; }
+        .uwb .results { gap: .8rem; }
+        .uwb .status { min-height: 6.2em; }
+    }
+
+    #ranging { --now: 100%; }
+    #ranging .stage { position: relative; height: clamp(15rem, 26vw, 19rem); }
+    #ranging .stage p { margin: 0; line-height: 1.25; }
+    #ranging .name { position: absolute; left: 0; display: flex; gap: .5rem; }
+    #ranging .name span { color: var(--soft); }
+    #ranging .name.a { top: 0; color: var(--a); }
+    #ranging .name.b { bottom: 0; color: var(--b); }
+    #ranging .time, #ranging .time svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #ranging .time:not(.bright) { opacity: .28; }
+    #ranging .bright { clip-path: inset(0 calc(100% - var(--now)) 0 0); }
+    #ranging .time path { vector-effect: non-scaling-stroke; fill: none; }
+    #ranging .lane { stroke: var(--frame); stroke-width: 1.5; }
+    #ranging .message { stroke: var(--ink); stroke-width: 3; }
+    #ranging .span { position: absolute; padding: .3rem .4rem; text-align: center; font-size: var(--small); color: var(--soft); display: grid; align-content: center; border: solid var(--a); border-width: 0 2px; background: color-mix(in srgb, var(--a) 13%, transparent); }
+    #ranging .span.b { border-color: var(--b); background: color-mix(in srgb, var(--b) 13%, transparent); }
+    #ranging .span b { color: var(--ink); font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #ranging .time:not(.bright) .span { align-content: start; }
+    #ranging .span.a { top: 11%; height: 17%; min-height: 0; }
+    #ranging .span.b { bottom: 11%; height: 17%; }
+    #ranging .time:not(.bright) .span span { visibility: hidden; }
+    #ranging .pulse { position: absolute; width: 18px; height: 18px; margin: -9px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 5px color-mix(in srgb, var(--ink) 25%, transparent); }
+    #ranging .two { --ink: var(--b); }
+    #ranging .three { --ink: var(--good); }
+    #ranging .no-two .two dd, #ranging .no-three .three dd { visibility: hidden; }
+    @media (max-width: 700px) {
+        #ranging .stage { height: 19rem; }
+        #ranging .span { padding: .2rem 0; font-size: .8125rem; }
+        #ranging .span b { font-size: .8125rem; }
+    }
+</style>

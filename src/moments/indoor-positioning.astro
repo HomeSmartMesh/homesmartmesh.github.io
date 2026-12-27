@@ -1,0 +1,48 @@
+---
+import Chart from '../components/Chart.astro';
+import Echo from '../components/Echo.astro';
+import Moment from '../components/Moment.astro';
+import Ranging from '../components/Ranging.astro';
+/**
+ * Strength of the signal in memory cells 740 to 769 of the DW1000, read from the plot in uwb_cir.ipynb of mesh_position.
+ * One cell is 1.0016 ns. The chip itself put the first arrival at cell 747.5.
+ */
+const cells = [109, 227, 227, 132, 132, 61, 322, 937, 2308, 2971, 4414, 6164, 6661, 7087, 5265, 3633, 3113, 2025, 795, 629, 558, 322, 511, 653, 984, 676, 582, 227, 156, 132];
+const measured = cells.map((value, i): [number, number] => [(740 + i - 747.5) * 1.0016, value]);
+---
+<Moment title="A stopwatch for something as fast as light">
+    <Fragment slot="text">
+        <div><p>The signal needs 3.3 ns for one metre. To know the distance, you measure that time. But two modules have two clocks, and nobody can set them to the same nanosecond.</p>
+        <p>So they talk. Each one only measures stretches of time on its own clock. The trick is in the third message.</p></div>
+    </Fragment>
+    <Ranging />
+    <p class="note">Calculated with the formula and the waits of the module firmware. Not to scale: the flight over 5 m takes 17 ns and the wait 1 ms. If the flight were 1 cm long here, the wait would be 600 m. The clocks of the chip may be up to 20 millionths off.</p>
+</Moment>
+
+<Moment title="Why the band has to be so wide">
+    <Fragment slot="text">
+        <div><p>A room is full of mirrors for radio. The receiver hears the direct signal and then the echoes from the walls. Only the first arrival tells the distance.</p>
+        <p>A narrow radio can not make a short pulse, so everything melts into one long hump. A wide one can. Drag the receiver, or put something in the way.</p></div>
+    </Fragment>
+    <Echo />
+    <p class="note">Simulated: an empty room of 6 by 4.4 m whose walls throw back 60% of the signal, with echoes over up to two walls and no noise. The pulse is slowed down 170 million times.</p>
+</Moment>
+
+<Moment title="The same thing, really measured">
+    <Fragment slot="text">
+        <div><p>The DW1000 keeps what it heard, in steps of one nanosecond. The firmware can read that memory and send it to the computer. This is one message between two of the modules.</p>
+        <p>The strongest point comes 5.5 ns after the first rise. Whoever takes the peak for the arrival adds 1.6 m. That is why the chip looks for the first rise, and the small hump at 16 ns is ignored.</p></div>
+    </Fragment>
+    <Chart label="Measured strength of one received pulse. It rises from the noise at 0 nanoseconds to its peak at 5.5 nanoseconds, falls until 11 nanoseconds, and a small second hump follows at 16.5 nanoseconds."
+        range={[-7.6, 21.7, 0, 10000]} lines={[{points: measured, dots: true}]}
+        across={[[-5, '−5 ns'], [0, '0'], [5, '5 ns'], [10, '10 ns'], [15, '15 ns'], [20, '20 ns']]} up={[[0, '0'], [2000, '2000'], [4000, '4000'], [6000, '6000'], [8000, '8000']]}
+        bands={[{from: 0, to: 5.51, name: 'Rise to peak', value: '1.6 m', strong: true}]}
+        source={{title: 'notebook with the measurement', url: 'https://github.com/HomeSmartMesh/mesh_position/blob/main/py_serial/uwb_cir.ipynb'}}>
+        Redrawn from the plot of July 2021. The strength has no unit. Zero is where the chip itself found the first arrival. See the
+    </Chart>
+</Moment>
+
+<style>
+    .note { margin: var(--m) 0 0; color: var(--soft); font-size: var(--small); max-width: 50em; }
+    :global(.moment + .moment) { border-top: 1px solid var(--line); }
+</style>

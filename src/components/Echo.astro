@@ -1,0 +1,171 @@
+---
+import {arrival, between, hall, light, strength, ways, type Spot} from '../lib/uwb';
+/** One pulse in a room with walls. The receiver looks for the first arrival, with a narrow and with a wide radio. */
+const [sender, receiver]: Spot[] = [[.9, 1.1], [4.4, 3]];
+const [bandwidth, end] = [500, 60];
+const all = ways(sender, receiver);
+const real = between(sender, receiver);
+const found = arrival(all, bandwidth);
+const line = Array.from({length: end * 5 + 1}, (_, i) => strength(all, bandwidth, i / 5));
+const top = Math.max(...line);
+const d = 'M' + line.map((value, i) => `${(i / 5 / end * 1000).toFixed(1)} ${(1000 - value / top * 900).toFixed(0)}`).join('L');
+---
+<div id="echo" class="uwb">
+    <div class="both stage">
+        <svg class="hall" viewBox={`-.12 -.12 ${hall.width + .24} ${hall.height + .24}`} role="group" aria-label="Room from above with a sender and a receiver">
+            <defs><clipPath id="hall-walls"><rect width={hall.width} height={hall.height} /></clipPath></defs>
+            <rect class="floor" width={hall.width} height={hall.height} />
+            <g class="waves" clip-path="url(#hall-walls)"></g>
+            <path class="direct" d={`M${sender}L${receiver}`} />
+            <g class="wall-of-metal" hidden><rect x="-.09" y="-.55" width=".18" height="1.1" rx=".04" /></g>
+            <g class="sender" transform={`translate(${sender})`}><circle r=".17" /><text y="-.3">Sender</text></g>
+            <g class="receiver" tabindex="0" role="button" aria-label="Receiver. Move it with the arrow keys." transform={`translate(${receiver})`}><circle class="grip" r=".45" /><circle r=".17" /><text y="-.3">Receiver</text></g>
+        </svg>
+        <div class="heard">
+            <p class="label">What the receiver hears</p>
+            <div class="plot" role="img" aria-label="Strength of the signal at the receiver over 60 nanoseconds. A first peak for the direct way, then smaller ones for the echoes.">
+                <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="heard-line" d={d} /></svg>
+                <span class="mark" style={`left:${found.rise / end * 100}%`}><b>First rise</b></span>
+                {[0, 20, 40, 60].map((value) => <i style={`left:${value / end * 100}%`}>{value} ns</i>)}
+            </div>
+        </div>
+    </div>
+    <form hidden>
+        <button type="button" class="stop">Stop</button>
+        <button type="button" class="again">Start again</button>
+        <fieldset><legend>Width of the radio band</legend>
+            <label><input type="radio" name="band" value="20" /> 20 MHz, like a Wi-Fi channel</label>
+            <label><input type="radio" name="band" value="80" /> 80 MHz</label>
+            <label><input type="radio" name="band" value="500" checked /> 500 MHz, this module</label>
+        </fieldset>
+        <label class="check"><input type="checkbox" name="blocked" /> Something in the direct way</label>
+    </form>
+    <dl class="results">
+        <div><dt>Real distance</dt><dd data-value="real">{real.toFixed(2)} m</dd></div>
+        <div class="measured"><dt>From the first rise</dt><dd data-value="measured">{found.metres.toFixed(2)} m</dd></div>
+        <div><dt>Error</dt><dd data-value="error">{Math.round(Math.abs(found.metres - real) * 100)} cm</dd></div>
+    </dl>
+    <p class="status" role="status">The direct way is short, so it arrives first. With a wide band its pulse is only 2 ns long and stands alone, before the echoes from the walls.</p>
+</div>
+
+<script>
+    import {play} from '../lib/play';
+    import {arrival, between, hall, light, strength, ways, width, type Spot} from '../lib/uwb';
+    const root = document.querySelector<HTMLElement>('#echo')!;
+    const find = <T extends Element>(name: string) => root.querySelector<T>(name)!;
+    const [form, room, waves, tag, direct, metal, line, mark, status] = [
+        find<HTMLFormElement>('form'), find<SVGSVGElement>('.hall'), find('.waves'), find<SVGGElement>('.receiver'), find('.direct'), find<SVGGElement>('.wall-of-metal'), find('.heard-line'), find<HTMLElement>('.mark'), find('.status'),
+    ];
+    const say = (name: string, text: string) => (find(`[data-value=${name}]`).textContent = text);
+    const sender: Spot = [.9, 1.1];
+    let receiver: Spot = [4.4, 3];
+    const end = 60;
+    let [bandwidth, blocked, all, rings, points, text] = [500, false, ways(sender, receiver), [] as {ring: SVGCircleElement; strength: number}[], [] as [number, number][], ''];
+    let found = arrival(all, bandwidth);
+
+    function read() {
+        const data = new FormData(form);
+        bandwidth = Number(data.get('band'));
+        blocked = data.has('blocked');
+        all = ways(sender, receiver, blocked);
+        found = arrival(all, bandwidth);
+        const real = between(sender, receiver);
+        const heights = Array.from({length: end * 5 + 1}, (_, i) => strength(all, bandwidth, i / 5));
+        const top = Math.max(...heights);
+        points = heights.map((height, i) => [i / 5 / end * 1000, 1000 - height / top * 900]);
+        const off = Math.abs(found.metres - real);
+        say('real', `${real.toFixed(2)} m`);
+        say('measured', `${Math.max(0, found.metres).toFixed(2)} m`);
+        say('error', off < .995 ? `${Math.round(off * 100)} cm` : `${off.toFixed(2)} m`);
+        mark.style.left = `${Math.max(0, Math.min(100, found.rise / end * 100))}%`;
+        text = blocked && bandwidth === 500 ? 'The direct pulse is now too weak to stand out, so the receiver takes an echo for it. The distance is that of the detour, and nothing in the number tells you.'
+            : bandwidth === 500 ? 'The direct way is short, so it arrives first. With a wide band its pulse is only 2 ns long and stands alone, before the echoes from the walls.'
+            : `At ${bandwidth} MHz a pulse is ${width(bandwidth)} ns long, so the direct signal and all echoes melt together. Move the receiver a few centimetres: they add up differently, and the result jumps.`;
+        tag.setAttribute('transform', `translate(${receiver})`);
+        direct.setAttribute('d', `M${sender}L${receiver}`);
+        metal.toggleAttribute('hidden', !blocked);
+        metal.setAttribute('transform', `translate(${(sender[0] + receiver[0]) / 2} ${(sender[1] + receiver[1]) / 2}) rotate(${Math.atan2(receiver[1] - sender[1], receiver[0] - sender[0]) * 180 / Math.PI})`);
+        scene.show();
+    }
+    // Each ring grows around the sender or one of its mirror images. Clipped to the room, that is the reflected wave.
+    rings = all.map(({from}) => {
+        const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        ring.setAttribute('cx', String(from[0]));
+        ring.setAttribute('cy', String(from[1]));
+        waves.append(ring);
+        const walls = Number(from[0] < 0 || from[0] > hall.width) + Number(from[1] < 0 || from[1] > hall.height);
+        return {ring, strength: .55 ** walls};
+    });
+    const scene = play(root, 10, (at, running) => {
+        const time = at * end;
+        const far = time * light;
+        rings.forEach(({ring, strength}) => {
+            ring.setAttribute('r', String(far));
+            ring.style.opacity = String(at >= 1 ? 0 : strength * Math.max(.12, 1 - far / 16));
+        });
+        // The ring is as thick as the pulse is long in the room.
+        root.style.setProperty('--thick', String(Math.min(1.2, Math.max(.07, width(bandwidth) * light * .25))));
+        const shown = points.filter(([x]) => x <= at * 1000);
+        line.setAttribute('d', shown.length > 1 ? `M${shown.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(0)}`).join('L')}` : '');
+        const reached = time >= found.rise;
+        mark.hidden = !reached;
+        root.classList.toggle('listening', !reached);
+        const next = reached ? text : 'The pulse leaves the sender in all directions and is thrown back by the walls.';
+        if (status.textContent !== next) status.textContent = next;
+        tag.classList.toggle('hit', running && Math.abs(time - all[0].metres / light) < 1.5);
+    });
+
+    function move(to: Spot) {
+        const next: Spot = [Math.min(hall.width - .2, Math.max(.2, to[0])), Math.min(hall.height - .2, Math.max(.2, to[1]))];
+        if (between(next, sender) < .8) return;
+        receiver = next;
+        read();
+    }
+    tag.addEventListener('pointerdown', (event) => { tag.setPointerCapture(event.pointerId); event.preventDefault(); tag.focus({preventScroll: true}); });
+    tag.addEventListener('pointermove', (event) => {
+        if (!tag.hasPointerCapture(event.pointerId)) return;
+        const {x, y} = new DOMPoint(event.clientX, event.clientY).matrixTransform(room.getScreenCTM()!.inverse());
+        move([x, y]);
+    });
+    tag.addEventListener('keydown', (event) => {
+        const way = ({ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]} as Record<string, Spot>)[event.key];
+        if (!way) return;
+        event.preventDefault();
+        move([receiver[0] + way[0] * .05, receiver[1] + way[1] * .05]);
+    });
+    form.oninput = read;
+    form.onsubmit = (event) => event.preventDefault();
+    form.hidden = false;
+    read();
+</script>
+
+<style is:global>
+    #echo .both { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--m) var(--l); align-items: stretch; }
+    #echo .hall { width: 100%; touch-action: pan-y; }
+    #echo .floor { fill: var(--ground); stroke: var(--frame); stroke-width: .1; }
+    #echo .waves circle { fill: none; stroke: var(--a); stroke-width: var(--thick); }
+    #echo .direct { stroke: var(--ink); stroke-width: .025; stroke-dasharray: .08 .09; }
+    #echo .hall text { font-size: .23px; text-anchor: middle; fill: var(--ink); paint-order: stroke; stroke: var(--ground); stroke-width: .08; stroke-linejoin: round; }
+    #echo .sender circle { fill: var(--a); }
+    #echo .receiver { cursor: grab; touch-action: none; }
+    #echo .receiver:active { cursor: grabbing; }
+    #echo .receiver circle { fill: var(--b); }
+    #echo .receiver .grip { fill: var(--b); fill-opacity: .16; }
+    #echo .receiver.hit .grip { fill-opacity: .5; }
+    #echo .receiver:focus-visible { outline: none; }
+    #echo .receiver:focus-visible .grip { stroke: var(--link); stroke-width: .05; }
+    #echo .wall-of-metal rect { fill: var(--soft); }
+    #echo .heard { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+    #echo .label { margin: 0 0 .6rem; }
+    #echo .plot { position: relative; min-height: 14rem; margin-bottom: 1.9rem; border-bottom: 1px solid var(--frame); }
+    #echo .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #echo .plot path { fill: none; stroke: var(--b); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+    #echo .plot i { position: absolute; top: calc(100% + .35rem); transform: translateX(-50%); font-style: normal; font-size: var(--small); color: var(--soft); white-space: nowrap; }
+    #echo .plot i:first-of-type { transform: none; }
+    #echo .plot i:last-of-type { transform: translateX(-100%); }
+    #echo .mark { position: absolute; top: 0; bottom: 0; border-left: 2px dashed var(--ink); }
+    #echo .mark b { position: absolute; right: .4rem; top: 0; white-space: nowrap; font-size: var(--small); font-weight: 600; line-height: 1.2; }
+    #echo .mark[style*='left: 0'] b, #echo .mark[style*='left:0'] b { right: auto; left: .4rem; }
+    #echo.listening .results div:not(:first-child) dd { visibility: hidden; }
+    @media (max-width: 800px) { #echo .both { grid-template-columns: minmax(0, 1fr); } #echo .hall text { font-size: .28px; } #echo .plot { min-height: 11rem; } }
+</style>
