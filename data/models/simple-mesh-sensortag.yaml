@@ -1,0 +1,7 @@
+- id: case
+  title: Case
+  text: "The two holes are for the light sensor and the air sensor."
+  view: [0.5, 1, 1.3]
+  parts:
+    - { file: nrf/nrf52832_sensortag.stl, name: Case, color: "#2f7fc4" }
+  download: { title: Download the STL file, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/nrf/nrf52832_sensortag.stl" }

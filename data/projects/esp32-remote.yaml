@@ -32,4 +32,3 @@ details:
       - "Target temperature, current temperature, the temperature of the radiator metal, the hot water flow, and a request that is still on its way."
 links:
   - { title: Firmware, url: "https://github.com/ESP32Home/t-display_controller" }
-  - { title: Case to print, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/esp32_remote.zip" }

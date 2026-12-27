@@ -11,7 +11,7 @@ and every project that uses it can be listed. Rules: [data model](../specs/data-
 data/
   projects/nfc-whale.yaml     one file per project
   photos/nfc-whale.yaml       the photo records of that project
-  models/house.yaml           one file per 3D model
+  models/house-model.yaml     the 3D models of that project
   parts.yaml                  boards, sensors, motors
   topics.yaml                 technologies and protocols
 src/
@@ -32,5 +32,4 @@ the repository, and a script can read them all if they ever have to move.
 
 ## New compared with the specs
 
-The **3D model** is not an entity in the specs yet. It is open question Q-08 in the
-[decisions](../specs/decisions.md).
+The **3D model** is an entity with its own spec, [3D models](../specs/models.md).

@@ -55,4 +55,3 @@ links:
   - { title: "Board, new firmware and Home Assistant", url: "https://github.com/HomeSmartMesh/nrf52_thread_sensortag" }
   - { title: First firmware, url: "https://github.com/HomeSmartMesh/sdk-hsm-sensortag" }
   - { title: Plan for the next test, url: "https://github.com/VectorMind/electro-context/blob/main/plans/2026-12/26/thread-sensortag-revival/plan.md" }
-  - { title: Adapter to print, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/thread4_lower.stl" }

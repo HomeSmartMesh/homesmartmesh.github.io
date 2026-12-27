@@ -1,0 +1,7 @@
+- id: clip
+  title: Clip for the dongle
+  text: "The clip holds the spring pins. The small part locks it."
+  parts:
+    - { file: nrf/nRF52840_usb_pogo_top.zip/nRF52840_usb_pogo_top.stl, name: Clip, color: "#4f8fc8" }
+    - { file: nrf/nRF52840_usb_pogo_top.zip/lock_2.8.stl, name: Lock, color: "#d9a441", apart: [0, 0, 16] }
+  download: { title: Download both STL files, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/nrf/nRF52840_usb_pogo_top.zip" }

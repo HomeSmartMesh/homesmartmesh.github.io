@@ -8,6 +8,7 @@
 | [Project pages](project-pages.md) | PAG | Draft | How one project is told |
 | [Chips and boards](chips.md) | CHB | Draft | The microcontrollers and boards behind the projects |
 | [Photos and media](photos.md) | PHO | Draft | From camera to screen |
+| [3D models](models.md) | MOD | Draft | Printed things to turn, take apart and download |
 | [Design and quality](design.md) | DES | Draft | Visual direction, speed and accessibility |
 
 Settled and open choices are in [decisions](decisions.md).

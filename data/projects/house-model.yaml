@@ -26,5 +26,4 @@ sections:
       - "The rooms are furnished, with desks, chairs and a spiral staircase. The balcony under the roof has its own flower boxes and a deck chair."
     photos: [roof-balcony, rooms-from-above]
 links:
-  - { title: Models to print, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/house.zip" }
   - { title: Fusion 360 file, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/house%20model%20print.f3d" }

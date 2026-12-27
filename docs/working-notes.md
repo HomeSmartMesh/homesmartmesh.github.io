@@ -60,4 +60,7 @@ The site needs no keys. Only the photo tool does, and it runs on the home server
   The RAM slider and the bars share its scale, so change both or none.
 - Board facts partly come from shops and the old site, chip facts from datasheets read as whole PDFs. Summaries of long
   datasheets left out values.
+- 3D files and their pictures in `public/models` are made by `npm run models` and kept in git, because the deployment has no
+  browser to take the pictures. A change of the light or the first view in `src/lib/viewer.ts` needs new pictures.
+- `three` is only loaded after a click. The build warns that this file is large, which is expected.
 - The diagrams in `docs/` are made by `scripts/draw-diagrams.mjs`.

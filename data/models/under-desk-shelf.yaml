@@ -1,0 +1,6 @@
+- id: joint
+  title: Joint
+  text: "The steel leg goes into the square opening."
+  parts:
+    - { file: pc_platform.stl, name: Joint, color: "#4a4e52" }
+  download: { title: Download the STL file, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/pc_platform.stl" }

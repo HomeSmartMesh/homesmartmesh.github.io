@@ -1,0 +1,183 @@
+---
+import type {Model} from '../lib/models';
+import {href} from '../site';
+import Out from './Out.astro';
+
+/**
+ * Printed things to turn and take apart. The page only has a picture of each. The 3D view and its file load after a click,
+ * and one is open at a time. Without JavaScript the picture and the files to print are still there.
+ */
+const {models} = Astro.props as {models: Model[]};
+const views = {Angle: null, Front: [0, 0.12, 1], Side: [1, 0.12, 0], Top: [0, 1, 0.001]};
+---
+<section class:list={['models', {one: models.length === 1}]} id="in-3d">
+    <h2>In 3D</h2>
+    <div class="list">
+        {models.map(({id, title, text, glb, poster, size, view, parts, colors, download}) => (
+            <article data-model={id} data-title={title} data-plan={JSON.stringify({url: href(glb), view, parts: parts.map(({color, apart}) => ({color, apart}))})}>
+                <div class="place"><div class="viewer">
+                    <div class="stage">
+                        <img src={href(poster)} alt={`${title}, a 3D model`} width="1200" height="900" loading="lazy" decoding="async" />
+                        <button type="button" class="open" hidden aria-label={`Turn it in 3D: ${title}`}>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7zM3.5 7l8.5 4.5L20.5 7M12 11.5v10" /></svg><span>Turn it in 3D</span>
+                        </button>
+                    </div>
+                    <p class="note" role="status"></p>
+                    <div class="bar" hidden>
+                        <div role="group" aria-label="Views">{Object.entries(views).map(([name, to]) => <button type="button" data-view={JSON.stringify(to ?? view)}>{name}</button>)}</div>
+                        <div role="group" aria-label="Zoom">
+                            <button type="button" data-zoom="1.25" aria-label="Zoom out">−</button>
+                            <button type="button" data-zoom="0.8" aria-label="Zoom in">+</button>
+                        </div>
+                        {parts.length > 1 && <button type="button" data-do="apart" aria-pressed="false">Take apart</button>}
+                        {colors.length > 1 && (
+                            <div role="group" aria-label="Colour" class="colors">
+                                {colors.map(({title, value}, i) => <button type="button" data-color={value} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={title} title={title} style={`--paint:${value}`}></button>)}
+                            </div>
+                        )}
+                        <button type="button" data-do="full">Full screen</button>
+                    </div>
+                </div></div>
+                <dialog class="full" aria-label={title}></dialog>
+                <div class="about">
+                    <h3>{title}</h3>
+                    {text && <p>{text}</p>}
+                    <p class="facts">{size.join(' × ')} mm</p>
+                    <p class="get"><Out href={download.url} title={download.title} /></p>
+                </div>
+            </article>
+        ))}
+    </div>
+</section>
+
+<script>
+    import type {Viewer} from '../lib/viewer';
+    let current: {viewer: Viewer; close: () => void} | undefined;
+
+    function start(article: HTMLElement) {
+        const find = <T extends HTMLElement>(selector: string) => article.querySelector<T>(selector)!;
+        const place = find('.place'), box = find('.viewer'), stage = find('.stage'), image = find('img'), bar = find('.bar'), note = find('.note');
+        const open = find<HTMLButtonElement>('.open'), says = open.querySelector('span')!, dialog = find<HTMLDialogElement>('dialog');
+        const apart = bar.querySelector<HTMLButtonElement>('[data-do=apart]'), full = bar.querySelector<HTMLButtonElement>('[data-do=full]')!;
+        const colors = [...bar.querySelectorAll<HTMLButtonElement>('[data-color]')];
+        const name = `#in-3d-${article.dataset.model}`;
+        let viewer: Viewer | undefined;
+
+        const press = (button: HTMLButtonElement, on: boolean) => button.setAttribute('aria-pressed', String(on));
+        function close() {
+            viewer?.stop();
+            viewer = current = undefined;
+            image.hidden = open.hidden = false;
+            bar.hidden = true;
+            if (apart) press(apart, false);
+            colors.forEach((button, i) => press(button, i === 0));
+        }
+        open.hidden = false;
+        open.onclick = async () => {
+            const words = says.textContent;
+            says.textContent = 'Loading …';
+            open.disabled = true;
+            note.textContent = '';
+            try {
+                const {show} = await import('../lib/viewer');
+                current?.close();
+                viewer = await show(stage, JSON.parse(article.dataset.plan!), article.dataset.title!);
+                current?.close();
+                viewer.touch(false);
+                current = {viewer, close};
+                image.hidden = open.hidden = true;
+                bar.hidden = false;
+                viewer.canvas.focus({preventScroll: true});
+            } catch (error) {
+                console.error(error);
+                note.textContent = 'The 3D view did not start in this browser. The files to print are still here.';
+            }
+            says.textContent = words;
+            open.disabled = false;
+        };
+
+        for (const button of bar.querySelectorAll<HTMLButtonElement>('[data-view]')) button.onclick = () => viewer?.look(JSON.parse(button.dataset.view!));
+        for (const button of bar.querySelectorAll<HTMLButtonElement>('[data-zoom]')) button.onclick = () => viewer?.zoom(Number(button.dataset.zoom));
+        for (const button of colors) button.onclick = () => {
+            viewer?.paint(button.dataset.color!);
+            colors.forEach((other) => press(other, other === button));
+        };
+        if (apart) apart.onclick = () => {
+            const yes = apart.getAttribute('aria-pressed') !== 'true';
+            viewer?.takeApart(yes);
+            press(apart, yes);
+        };
+
+        // Full screen: the same view moves into a dialog. Escape, Close and the back button lead back.
+        full.onclick = () => {
+            if (dialog.open) return dialog.close();
+            place.style.minHeight = `${place.offsetHeight}px`;
+            history.pushState({model: true}, '', name);
+            dialog.append(box);
+            dialog.showModal();
+            document.documentElement.style.overflow = 'hidden';
+            full.textContent = 'Close';
+            viewer?.touch(true);
+            viewer?.canvas.focus();
+        };
+        dialog.onclose = () => {
+            place.append(box);
+            place.style.minHeight = document.documentElement.style.overflow = '';
+            full.textContent = 'Full screen';
+            viewer?.touch(false);
+            full.focus({preventScroll: true});
+            if (history.state?.model) history.back();
+        };
+        addEventListener('popstate', () => { if (dialog.open && location.hash !== name) dialog.close(); });
+    }
+    document.querySelectorAll<HTMLElement>('[data-model]').forEach(start);
+</script>
+
+<style>
+    .models { padding: var(--l) var(--edge); background: var(--sheet); }
+    h2 { margin-bottom: var(--m); }
+    .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--l) var(--m); }
+    .one .list { grid-template-columns: minmax(0, 1fr); }
+    .one article { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--m) var(--l); align-items: start; }
+    .one h3 { font-size: 1.5rem; }
+
+    .stage { position: relative; aspect-ratio: 4 / 3; background: light-dark(#dfe3e0, #4b5257); overflow: hidden; }
+    .stage img { width: 100%; height: 100%; }
+    .stage :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
+    .stage :global(canvas:active) { cursor: grabbing; }
+    .stage :global(canvas:focus-visible) { outline-offset: -4px; }
+    .open { position: absolute; left: var(--s); bottom: var(--s); display: flex; align-items: center; gap: .6rem; padding: .7rem 1.1rem .7rem .8rem; border: 0;
+        border-radius: 4px; background: #fff; color: #131516; font-weight: 600; box-shadow: 0 0 0 1px #0003, 0 2px 12px #0006; }
+    .open:hover { background: #e4e8e6; }
+    .open svg { width: 1.75rem; height: 1.75rem; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linejoin: round; }
+
+    .bar { display: flex; flex-wrap: wrap; gap: .5rem .75rem; padding: .6rem 0 0; }
+    .bar > div { display: flex; gap: .25rem; }
+    .bar button { min-width: 2.75rem; min-height: 2.75rem; padding: .4rem .8rem; border: 1.5px solid var(--frame); border-radius: 4px; background: var(--ground); font-size: var(--small); font-weight: 550; }
+    .bar button:hover { border-color: currentColor; }
+    .bar [data-do][aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+    .bar [data-do='full'] { margin-left: auto; }
+    .colors button { padding: 0; background: var(--paint); }
+    .colors [aria-pressed='true'] { outline: 3px solid var(--link); outline-offset: 1px; }
+    .note:not(:empty) { margin: .6rem 0 0; }
+    .note:empty { margin: 0; }
+
+    .about { padding-top: .9rem; }
+    .one .about { padding-top: 0; }
+    .about p { margin: .5rem 0 0; max-width: 34em; }
+    .facts { color: var(--soft); font-size: var(--small); font-variant-numeric: tabular-nums; }
+    .get { font-weight: 550; }
+
+    .full { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--sheet); color: var(--ink); }
+    .full .viewer { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; }
+    .full .stage { aspect-ratio: auto; }
+    .full .bar { padding: .6rem var(--edge) 1rem; }
+
+    @media (max-width: 900px) {
+        .list { grid-template-columns: minmax(0, 1fr); }
+        .one article { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+    }
+    @media (max-width: 700px) {
+        .place .stage { margin: 0 calc(var(--edge) * -1); }
+    }
+</style>

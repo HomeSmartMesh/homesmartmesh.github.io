@@ -1,9 +1,11 @@
 ---
 import {coverOf, photosOf, type Photo, type Project} from '../lib/db';
+import {modelsOf} from '../lib/models';
 import Details from './Details.astro';
 import Facts from './Facts.astro';
 import Lightbox from './Lightbox.astro';
 import Links from './Links.astro';
+import Models from './Models.astro';
 import Picture from './Picture.astro';
 import SheetsLink from './SheetsLink.astro';
 import Shot from './Shot.astro';
@@ -18,6 +20,7 @@ const moments = import.meta.glob<{default: any}>('/src/moments/*.astro', {eager:
 const Moment = moments[`/src/moments/${project.id}.astro`]?.default;
 const After = moments[`/src/moments/${project.id}.after.astro`]?.default;
 const cover = coverOf(project);
+const models = modelsOf(project);
 const all = photosOf(project);
 const shape = ({width, height}: Photo) => width / height;
 const sum = (photos: Photo[]) => photos.reduce((total, photo) => total + shape(photo), 0);
@@ -82,6 +85,8 @@ const calm = project.level === 'small' || !cover || shape(cover) < 1.3;
     ))}
 
     {After && <After project={project} />}
+
+    {models.length > 0 && <Models models={models} />}
 
     <Stories project={project} />
 

@@ -16,5 +16,3 @@ sections:
     text:
       - "Each printed joint sits on the end of a steel leg and carries an edge of the shelf. An M10 screw ties them together."
     photos: [joint-in-place, joint-and-screws]
-links:
-  - { title: Joint to print, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/pc_platform.stl" }

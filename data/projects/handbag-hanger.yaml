@@ -10,5 +10,3 @@ topics: [3d-printing]
 cover: bag-in-the-wardrobe
 intro:
   - "A printed hook for the wardrobe rail. The bag hangs by its handles, next to the clothes."
-links:
-  - { title: Hanger to print, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/Hang%20bag%20v2.stl" }

@@ -1,0 +1,8 @@
+- id: hanger
+  title: Hanger
+  text: "The ring goes over the rail, and the handles hang on the two arms."
+  turn: [90, 0, 0]
+  view: [1, 0.4, 1.3]
+  parts:
+    - { file: Hang bag v2.stl, name: Hanger, color: "#ece6da" }
+  download: { title: Download the STL file, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/Hang%20bag%20v2.stl" }

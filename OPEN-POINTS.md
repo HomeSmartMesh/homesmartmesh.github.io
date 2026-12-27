@@ -34,6 +34,7 @@ Rules for the agent:
 | OP-03 | Are these start years right? They come from repository dates: LED Panel 2018, Simple Mesh SensorTag 2018, Motor Test Bench 2019, ESP32 Remote 2020, Voronoi Shapes 2020 | Correct facts |
 | OP-04 | Which projects should be large on the start page, and in which order? | The first impression |
 | OP-07 | Should some ideas stay private? | What goes on the pages |
+| OP-32 | Are there STL files of the NFC Whale, the Kayak Trailer, the Icon Buttons, the Cable Clips, the Wire Spools and the battery box of Indoor Positioning? The models repository has none, or only a Fusion 360 file | More things to turn in 3D |
 | OP-05 | Which project is missing completely? The old website is covered since 2026-12-26 | The collection |
 
 ## By project

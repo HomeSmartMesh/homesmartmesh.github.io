@@ -1,0 +1,9 @@
+- id: case
+  title: Case of the remote
+  text: "Two parts. The display looks through the window, and the cover closes the back."
+  turn: [180, 0, 0]
+  view: [0.5, 1, 1.3]
+  parts:
+    - { file: esp32_remote.zip/disp_cut_right.stl, name: Case, color: "#f0eee8" }
+    - { file: esp32_remote.zip/disp_cover_tighter.stl, name: Cover, color: "#8fb0bb", apart: [0, -32, 0] }
+  download: { title: Download both STL files, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/esp32_remote.zip" }

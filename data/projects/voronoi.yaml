@@ -51,7 +51,3 @@ details:
 links:
   - { title: Open the full editor, url: "https://voronoi-editor.web.app/" }
   - { title: Source code, url: "https://github.com/WebSVG/voronoi" }
-  - { title: Disc to print, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/cells_circle.stl" }
-  - { title: Pen holder, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/fantasy_pen_holder.stl" }
-  - { title: Giraffe, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/girafe_round.stl" }
-  - { title: Turtle, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/trtl_flower.stl" }

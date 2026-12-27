@@ -29,7 +29,7 @@
 | Q-05 | Which projects come first? | NFC Whale, Rovi, Retro Light and Home Automation: four very different stories |
 | Q-06 | One language or several? | English first |
 | Q-07 | Which visual direction? | Compare the [UI mocks](../docs/ui-mocks.md), then accept [design](design.md). The first version uses explorer A and project page A |
-| Q-08 | Are 3D models part of the database, with their own viewer? | Yes, see [3D viewer](../docs/3d-viewer.md) |
+| Q-08 | Are 3D models part of the database, with their own viewer? | Yes, see [3D models](models.md) and [3D viewer](../docs/3d-viewer.md). The maintainer asked for it on 2026-12-27, and the first version is built |
 | Q-09 | Where do videos live? | Longer ones on YouTube, uploaded by hand. Short silent clips follow the photo flow |
 | Q-10 | What is the site called, and at which final address? | Decide after the first deployment. The maintainer considers leaving the "mesh" name behind and going beyond the home network |
 | Q-11 | What belongs on the site, in electro-context and in the project repositories? | See [site and repositories](../docs/site-and-repositories.md) |

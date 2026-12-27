@@ -41,4 +41,3 @@ details:
       - "A dongle hands every message to a Raspberry Pi as a line of text. Programs there pass it on to MQTT and store it in a database, and Grafana draws the curves."
 links:
   - { title: Board and firmware, url: "https://github.com/nRFMesh/nRF52_Mesh" }
-  - { title: Case to print, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/nrf/nrf52832_sensortag.stl" }

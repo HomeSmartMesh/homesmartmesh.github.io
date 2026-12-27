@@ -21,6 +21,3 @@ sections:
     text:
       - "The same frame, printed in cream, grey, white and black."
     photos: [frames-in-four-colours]
-links:
-  - { title: Frame for one switch, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/switch_cover_switch.stl" }
-  - { title: Frame for switch and socket, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/wall_switch_double.stl" }

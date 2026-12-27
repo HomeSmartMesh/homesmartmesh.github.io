@@ -24,5 +24,3 @@ sections:
     text:
       - "The clip went through three versions."
     photos: [three-versions]
-links:
-  - { title: Clip to print, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/nrf/nRF52840_usb_pogo_top.zip" }
