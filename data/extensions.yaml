@@ -29,7 +29,7 @@
   connected: null
   project: solar-firebeetle
 - title: BME280 module
-  does: Temperature, humidity and pressure, for the test on the breadboard
-  connected: null
+  does: Measures temperature, humidity and pressure
+  connected: I²C
   part: bme280
-  project: thread-sensortag
+  project: simple-mesh-sensortag

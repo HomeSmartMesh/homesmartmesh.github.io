@@ -1,9 +1,9 @@
 id: simple-mesh-sensortag
 title: Simple Mesh SensorTag
-line: A small sensor in a printed case that speaks its own radio protocol.
+line: The first sensor tag, a home-made board that carries ready-made modules.
 domain: [electronics, smart-home]
 status: deprecated
-today: "Zigbee sensors do this job now."
+today: "The Thread SensorTag came after it, as one complete board. Zigbee sensors do this job at home now."
 level: standard
 order: 15
 color: "#22559c"
@@ -16,8 +16,9 @@ facts:
   - { label: Asleep, value: "22 µA with its sensors" }
   - { label: Battery, value: "CR2032 or CR2477 coin cell" }
 sections:
-  - title: The same board, front and back
+  - title: A board that carries modules
     text:
+      - "The green board was designed for this project. It joins three modules that can be bought: the radio with its nRF52832, a BME280 and a MAX44009. The holder for the coin cell is on the back."
       - "The BME280 measures the air and the MAX44009 the light. Two holes in the case let both of them do their work."
     photos: [three-boards]
 details:

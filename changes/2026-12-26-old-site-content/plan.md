@@ -34,7 +34,7 @@ structure, without a copy of each page and without what does not make sense.
 | ESP-NOW, ESP-MESH | New topic with field notes |
 | Zephyr | New topic with field notes |
 | Timer Camera | Board, and new project Time-lapse Camera |
-| Trick Tracker | New project with schematic and pins |
+| Trick Tracker | New project, [taken off again](../2026-12-27-sensor-tags/plan.md) on 2026-12-27 |
 | Both sensor tags, DWM1001, DWM3001, USB dongle | Projects and boards, now with power and battery life |
 | Round display, wall display, UART dongle, ESP32-S2-Saola, ESP32-C3-DevKitM | Boards, now with pins |
 | All other ESP32, nRF5x, STM32 and RISC-V pages, datasheets | Chips and boards |

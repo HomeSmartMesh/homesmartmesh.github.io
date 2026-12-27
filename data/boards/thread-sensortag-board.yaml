@@ -2,9 +2,13 @@ id: thread-sensortag-board
 title: Thread SensorTag board
 chip: nrf52840
 order: 200
-own: true
+maker: Informaticore
 buttons: 1
 light: Colour light, from version 1.1
 air: Light, temperature, humidity, pressure
 power: coin
 pins: thread-sensortag
+source:
+  name: Hardware files of the tag
+  url: https://github.com/HomeSmartMesh/nrf52_thread_sensortag/tree/HEAD/hardware
+  read: 2026-12-27

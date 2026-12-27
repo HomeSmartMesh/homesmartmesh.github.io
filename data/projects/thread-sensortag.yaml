@@ -1,11 +1,11 @@
 id: thread-sensortag
 title: Thread SensorTag
-line: A battery sensor on its own circuit board, for light, temperature, humidity and pressure.
+line: The second sensor tag, with sensors and radio on one complete circuit board.
 domain: [electronics, smart-home]
 status: sleeping
 today: "Zigbee sensors do this job now. The tags are on hold."
 next:
-  - "Test the new firmware from December 2026. Its author, Informaticore, estimates 3 to 4 years on one coin cell"
+  - "Test the new firmware by Informaticore, from December 2026. The estimate is 3 to 4 years on one coin cell"
   - "Use the tags as light sensors, because a cheap one is still missing at home"
   - "Find out why the USB dongle crashes after a few months"
   - "Better printed cases"
@@ -17,22 +17,28 @@ topics: [thread, zephyr, low-power, mqtt, 3d-printing]
 parts: [thread-sensortag-board, ms8607, veml6030, spring-pins]
 cover: tag-in-its-adapter
 facts:
+  - { label: Measures, value: "Light, temperature, humidity and pressure" }
+  - { label: Hardware, value: "Designed by Informaticore" }
   - { label: Radio, value: "nRF52840 on an MS88SF2 module" }
   - { label: Versions, value: "1.0 in February and 1.1 in April 2021" }
 sections:
   - title: First on a breadboard
     text:
-      - "Before the board was designed, an nRF52840 dongle and ready-made sensor modules showed that the idea works."
+      - "The Simple Mesh SensorTag carries modules. This tag has everything on one board. Before that was designed, an nRF52840 dongle and ready-made sensor modules showed that the idea works."
     photos: [breadboard-test]
   - title: Then one round board
     text:
-      - "The front holds the radio, the sensors and two buttons. The battery holder fills the back. Version 1.1 added a colour LED."
+      - "Informaticore designed the board and its files for production. The front holds the radio, the sensors and two buttons. The battery holder fills the back. Version 1.1 added a colour LED."
     photos: [board-top, board-bottom]
   - title: Programmed without solder
     text:
       - "A printed adapter presses spring pins onto the contacts of the board. A J-Link programmer does the rest."
     photos: [programming-the-tag]
 details:
+  - title: Who made what
+    text:
+      - "Informaticore, the partner in this project, designed the hardware. The first firmware, and the program that passes the values on to MQTT, were made for this home."
+      - "Since December 2026 there is also a new firmware by Informaticore, and an integration for Home Assistant that receives the values without MQTT. This home does not need that part."
   - title: On the board
     table:
       - [Radio module, "MS88SF2 with nRF52840"]
@@ -51,9 +57,10 @@ details:
       - "The light sensor has several ranges. The firmware tries one, sees that the value is at its limit, and takes the next. So the same tag measures below 10 lux and above 3000."
   - title: Software
     text:
-      - "The firmware is based on Zephyr and OpenThread. The tag wakes up, sends its values to all listeners and sleeps again. A Raspberry Pi passes them on to MQTT."
+      - "The first firmware is based on Zephyr and OpenThread. The tag wakes up, sends its values to all listeners and sleeps again. A Raspberry Pi passes them on to MQTT."
 links:
-  - { title: Board and new firmware, url: "https://github.com/HomeSmartMesh/nrf52_thread_sensortag" }
-  - { title: Older firmware, url: "https://github.com/HomeSmartMesh/sdk-hsm-sensortag" }
+  - { title: "Informaticore, who designed the hardware", url: "https://github.com/Informaticore" }
+  - { title: "Board, new firmware and Home Assistant", url: "https://github.com/HomeSmartMesh/nrf52_thread_sensortag" }
+  - { title: First firmware, url: "https://github.com/HomeSmartMesh/sdk-hsm-sensortag" }
   - { title: Plan for the next test, url: "https://github.com/VectorMind/electro-context/blob/main/plans/2026-12/26/thread-sensortag-revival/plan.md" }
   - { title: Adapter to print, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/thread4_lower.stl" }
