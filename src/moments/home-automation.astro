@@ -62,16 +62,6 @@ const decisions = [
         <Sleepy />
     </article>
 
-    <article class="photo">
-        <div class="words">
-            <h3>A dead sensor can look alive</h3>
-            <p>Zigbee2MQTT sends all known values again with each new one. A temperature can be hours old and arrive together with a battery level of this second.</p>
-            <p><b>What helped:</b> each single value has its own time, and its own promise how often it should come. If it is three times later than promised, the device needs attention.</p>
-            <p>And silence is an error too. A device that breaks does not send a message about it, so something else has to notice.</p>
-        </div>
-        <Shot photo={own('app-health')} sizes={half} />
-    </article>
-
     <article>
         <div class="words">
             <h3>Devices choose their own way</h3>

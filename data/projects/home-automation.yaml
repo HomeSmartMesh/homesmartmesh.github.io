@@ -10,7 +10,7 @@ from: 2018
 topics: [zigbee, mqtt, wifi, android, 3d-printing, web-app]
 parts: [aqara-switch, hue]
 cover: window-valve-contact-and-app
-more: [window-contacts, valve-off, app-health, buttons-and-sensors, app-batteries]
+more: [window-contacts, valve-off, buttons-and-sensors, app-batteries]
 facts:
   - { label: Heating, value: "Pauses while a window is open" }
   - { label: Bathroom fan, value: "Follows the light and the humidity" }
@@ -23,16 +23,19 @@ sections:
       - "You can try it here with made-up values. The real one works only at home."
     photos: [home-in-3d]
     open: { title: Open the 3D home, path: home-3d-demo/ }
-  - title: One line for every room
+  - title: One day in a room, seen in the Android app
     text:
-      - "Most of it works without anyone touching a screen. For the rest there is an Android app with rooms, heating, lights and sockets."
-      - "Opening a room shows its last 24 hours. The room cools down in the night, the valve opens in the morning, and the temperature follows."
-    photos: [app-home-screen, app-room-history]
+      - "The first picture is one day in the living room. From top to bottom: humidity, temperature, when the radiator was asked to heat (red), and when the door or a window was open. In the morning the red bars start, and the temperature climbs right after."
+      - "The second one is for changing it: the target, three presets, and the temperature of the radiator itself."
+    photos: [app-room-history, app-heating]
   - title: Buttons that look like they belong
     text:
       - "Lamps, the fan and the PC still have buttons to press. Printed frames and holders make bought buttons fit the wall and the furniture."
     photos: [hue-dimmer-cover, fan-button]
 details:
+  - title: An old value can look new
+    text:
+      - "Zigbee2MQTT sends all known values again with each new one, so a temperature can be hours old. That is why the server keeps a time for each single value."
   - title: The link quality is not what you think
     text:
       - "The number next to a device in Zigbee2MQTT is the quality of the last hop to the server. For a device behind a socket, that is the link of the socket."

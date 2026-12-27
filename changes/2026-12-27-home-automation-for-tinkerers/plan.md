@@ -17,6 +17,8 @@ hobbyists who build similar things and want outcomes, tricks, decisions and less
 - [x] Public demo of the 3D home, with a large button here and on the Home in 3D page
 - [x] Ten pictures published through the photo tool
 - [x] Deployed and looked at on the live site
+- [x] After the review: the section about old sensor values is now one closed note without a picture, and the app section has a
+  title and text that explain its two pictures
 
 ## Sources
 
