@@ -1,6 +1,6 @@
 # Two sensor tags, and no Trick Tracker
 
-Status: Active
+Status: Done
 
 Covers: DAT-01, DAT-07, CHB-01
 
@@ -14,7 +14,7 @@ The maintainer corrected three things on 2026-12-27.
 - [x] Boards page: the Thread board has Informaticore as its maker, and the BME280 module leads to the tag that carries it
 - [x] Trick Tracker removed: it was the project of somebody else, an idea without proof that it was built. An id is permanent
       (DAT-07), so this is an exception that the maintainer decided. The id is not used again
-- [ ] Delete the two public pictures of Trick Tracker from the photo storage, with the photo tool
+- [x] Two public pictures of Trick Tracker deleted from the photo storage. The originals are kept in Drive and in the photo tool
 
 ## Sources
 
