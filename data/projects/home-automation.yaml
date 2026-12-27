@@ -9,7 +9,7 @@ color: "#4a3a8c"
 from: 2018
 topics: [zigbee, mqtt, wifi, android, 3d-printing, web-app]
 parts: [aqara-switch, hue]
-cover: window-valve-contact-and-app
+cover: window-valve-contact-and-android-app
 more: [window-contacts, valve-off, buttons-and-sensors, app-batteries]
 facts:
   - { label: Heating, value: "Pauses while a window is open" }

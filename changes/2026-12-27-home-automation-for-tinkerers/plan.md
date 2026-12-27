@@ -10,7 +10,7 @@ hobbyists who build similar things and want outcomes, tricks, decisions and less
 
 ## Tasks
 
-- [x] New cover, composed of an open window, a valve that is off, a window contact and the web page
+- [x] New cover, composed of an open window, a valve that is off, window contacts and the Android app
 - [x] Simulation of one room twice, with and without a window contact, with a running curve
 - [x] Faults and what helped in the open, with a leaking valve and a sleeping valve to try
 - [x] Design decisions with a simple drawing, and a timeline with one photo for each era
