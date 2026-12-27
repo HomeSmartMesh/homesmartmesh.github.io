@@ -7,6 +7,13 @@ import {projects} from '../lib/db';
     <h1>There is no page here</h1>
     <p>These projects do exist:</p>
     <Wall projects={projects} />
+    <script is:inline>
+        // Pages of older addresses have a forwarding page, see scripts/write-forwards.mjs. This finds the rest, such as pictures.
+        const {origin, pathname, search, hash} = location;
+        const before = '/smart-home-projects/';
+        if (pathname.startsWith(before)) location.replace(`${origin}/${pathname.slice(before.length)}${search}${hash}`);
+        else fetch(`/classic${pathname}`, {method: 'HEAD'}).then(({ok}) => { if (ok) location.replace(`${origin}/classic${pathname}${search}${hash}`); }).catch(() => {});
+    </script>
 </Page>
 
 <style>

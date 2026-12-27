@@ -4,7 +4,9 @@ export const site = {
     description: 'Things that were really built: smart home, robotics, electronics and toys.',
     /** Where the pictures are stored. Moving them means changing this line. */
     photos: 'https://cdn.projects-media.workers.dev/public',
-    code: 'https://github.com/HomeSmartMesh/smart-home-projects',
+    code: 'https://github.com/HomeSmartMesh/homesmartmesh.github.io',
+    /** The website before this one. It links back here. */
+    classic: 'https://homesmartmesh.github.io/classic/',
 };
 
 /** A link inside the site, wherever it is deployed. Paths have no slash at the start. */

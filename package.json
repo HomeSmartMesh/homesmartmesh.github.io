@@ -9,7 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "node scripts/check-specs.mjs && astro build && node scripts/check-site.mjs",
+    "check": "node scripts/check-specs.mjs && astro build && node scripts/check-site.mjs && node scripts/write-forwards.mjs",
     "models": "node scripts/make-models.mjs && astro build && node scripts/make-posters.mjs"
   },
   "dependencies": {

@@ -2,7 +2,7 @@ import {defineConfig} from 'astro/config';
 
 // The address of the site. Everything else derives its links from these two lines.
 const site = 'https://homesmartmesh.github.io';
-const base = '/smart-home-projects/';
+const base = '/';
 
 export default defineConfig({
     site,

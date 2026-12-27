@@ -2,7 +2,8 @@
 
 Showcase website for projects in smart home, robotics and electronics.
 
-Live at <https://homesmartmesh.github.io/smart-home-projects/>. Every push to `main` is checked and
+Live at <https://homesmartmesh.github.io/>. The website before this one is at <https://homesmartmesh.github.io/classic/>, from the
+repository [classic](https://github.com/HomeSmartMesh/classic). Every push to `main` is checked and
 deployed there. The site is a first version: its [specs](specs/README.md) are still drafts and change with it.
 
 ## Work on it
@@ -21,6 +22,7 @@ npm run check    specs, build, links and size budgets, as before each deployment
 | `data/topics.yaml`, `data/parts.yaml` | What the filters and the topic and part pages offer |
 | `data/chips/`, `data/boards/` | One file per microcontroller and per controller board. `data/families.yaml` and `data/extensions.yaml` go with them |
 | `data/photos/` | Photo records, written only by the photo tool |
+| `data/old-addresses.json` | Where the addresses of the classic website lead now |
 | `src/moments/` | Something to try on a project page, one file per project |
 | `src/components/`, `src/styles/` | The building blocks and the design values |
 

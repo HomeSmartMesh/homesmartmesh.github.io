@@ -16,7 +16,7 @@ const defaults = {
   bucket: "projects-media",
   publicUrl: "https://cdn.projects-media.workers.dev",
   // The website and its repository, to see whether a page still shows a photo.
-  site: "https://homesmartmesh.github.io/smart-home-projects",
+  site: "https://homesmartmesh.github.io",
   repository: "../..",
   port: 4010,
 };

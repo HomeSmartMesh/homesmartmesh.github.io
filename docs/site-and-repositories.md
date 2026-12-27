@@ -35,7 +35,7 @@ copy. It changes rarely, and it names its source and version.
 
 ## Example: Rovi at the desk
 
-Built on 2026-12-26 as the first example, see [Schematics and pins of Rovi](https://homesmartmesh.github.io/smart-home-projects/projects/rovi/schematics-and-pins/).
+Built on 2026-12-26 as the first example, see [Schematics and pins of Rovi](https://homesmartmesh.github.io/projects/rovi/schematics-and-pins/).
 The facts come from drawings and notes that were spread over the old site and the repositories:
 
 | Sheet | Exists today |

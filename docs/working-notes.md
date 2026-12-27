@@ -15,7 +15,7 @@ The site needs no keys. Only the photo tool does, and it runs on the home server
 ## From a change to the live site
 
 - Work happens on the branch `site`, which is then fast-forwarded into `main`. A push to `main` deploys to
-  <https://homesmartmesh.github.io/smart-home-projects/> in about a minute.
+  <https://homesmartmesh.github.io/> in about a minute.
 - Pull `main` first. The photo page on the home server pushes there too, with new records in `data/photos`.
 - Never force a push. If both sides have new commits, merge `main` into `site`.
 - After the push, look at the live page. The public GitHub API also shows the state of the deployment.
@@ -34,13 +34,25 @@ The site needs no keys. Only the photo tool does, and it runs on the home server
 ## Where facts come from
 
 - The repositories linked on each project page, and `VectorMind/electro-context` for plans and design notes.
-- The old site, repository `HomeSmartMesh/homesmartmesh.github.io`: boards in `content/microcontrollers`, Rovi in
+- The old site, repository `HomeSmartMesh/classic`: boards in `content/microcontrollers`, Rovi in
   `content/robotics/rovi`, pictures in `public/images`. Its pin lists have mistakes, so compare them with the
   firmware, the schematic or the maker.
 - All pages of the old site were compared on 2026-12-26. What was taken over, and what was left out and why, is in the
   [change](../changes/2026-12-26-old-site-content/plan.md).
 - Start years of LED Panel, Motor Test Bench, ESP32 Remote, Voronoi and Simple Mesh SensorTag come from the dates of
   their repositories and are not confirmed.
+
+## Addresses
+
+- The site moved on 2026-12-27 from `/smart-home-projects/` to the root of the domain. GitHub Pages takes the address from the
+  repository name, so this repository was renamed from `smart-home-projects` to `homesmartmesh.github.io`, and the
+  repository of the old site from that name to `classic`. Git still accepts the name `smart-home-projects`. Never create
+  a repository with that name again, or it takes over these forwards.
+- `scripts/write-forwards.mjs` runs at the end of `npm run check`. It writes small pages that lead from `/smart-home-projects/`
+  to the same page here, and from the addresses in `data/old-addresses.json` to the classic site. A real page always wins.
+- `404.astro` does the same for files, such as pictures.
+- No page may start with `classic/`, `web_three_interface/`, `home_webapps/`, `website_html/` or `website_containers/`. Other repositories
+  of the organization publish there.
 
 ## Technical notes
 
