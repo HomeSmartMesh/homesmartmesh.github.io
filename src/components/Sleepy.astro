@@ -1,0 +1,65 @@
+---
+/** A valve that listens every 20 seconds, and a message that waits for it for 3. */
+const wakes = [14, 34, 54];
+---
+<div id="sleepy">
+    <svg viewBox="0 0 600 170" role="img" aria-label="One minute as a line. The valve listens at three short moments. A message sent once falls between two of them and is lost.">
+        <text x="0" y="16">The valve listens</text>
+        <path class="base" d="M0 46h600" />
+        <g class="wakes">{wakes.map((at) => <path d={`M${at * 10} 28v36`} />)}</g>
+        <text x="0" y="98">The message waits</text>
+        <path class="base" d="M0 128h600" />
+        <g class="sent"><rect x="200" y="112" width="30" height="32" rx="4" /></g>
+        <text class="time" x="0" y="164">0 s</text><text class="time" x="300" y="164" text-anchor="middle">30 s</text><text class="time" x="600" y="164" text-anchor="end">60 s</text>
+    </svg>
+    <form hidden><button type="button" data-way="once">Send once</button><button type="button" data-way="again">Repeat every 3 seconds</button></form>
+    <p role="status">Sent once, the message meets a sleeping valve and is lost.</p>
+    <p class="count" hidden></p>
+</div>
+
+<script>
+    const root = document.querySelector<HTMLElement>('#sleepy')!;
+    const [wakes, sent] = ['.wakes', '.sent'].map((name) => root.querySelector<SVGGElement>(name)!);
+    const [status, count] = ['[role=status]', '.count'].map((name) => root.querySelector<HTMLElement>(name)!);
+    let tries = 0, arrived = 0;
+    const draw = (parent: Element, name: string, attributes: Record<string, string | number>) => {
+        const made = document.createElementNS('http://www.w3.org/2000/svg', name);
+        for (const [key, value] of Object.entries(attributes)) made.setAttribute(key, String(value));
+        parent.append(made);
+    };
+    root.querySelectorAll<HTMLButtonElement>('button').forEach((button) => (button.onclick = () => {
+        // Nobody knows when the valve wakes up next, so the first moment is a new one each time.
+        const first = Math.random() * 20, start = 4, again = button.dataset.way === 'again';
+        const next = [0, 20, 40].map((more) => first + more).find((at) => at >= start)!;
+        const met = again || next < start + 3;
+        wakes.replaceChildren();
+        sent.replaceChildren();
+        for (const at of [first, first + 20, first + 40]) draw(wakes, 'path', {d: `M${at * 10} 28v36`, class: met && at === next ? 'met' : ''});
+        for (let at = start; at <= (again ? next : start); at += 3) draw(sent, 'rect', {x: at * 10 + 1, y: 112, width: 28, height: 32, rx: 4, class: next >= at && next < at + 3 ? 'met' : ''});
+        status.textContent = met ? `The valve woke up after ${Math.max(1, Math.round(next - start))} seconds, heard the message and confirmed it.` : 'The valve woke up too late. The message is lost, and nobody says so.';
+        if (!again) {
+            tries++;
+            arrived += Number(met);
+            count.hidden = false;
+            count.textContent = `Sent once: ${arrived} of ${tries} arrived.`;
+        }
+    }));
+    root.querySelector('form')!.hidden = false;
+</script>
+
+<style is:global>
+    #sleepy svg { width: 100%; overflow: visible; }
+    #sleepy text { font-size: 17px; fill: var(--ink); }
+    #sleepy .time { fill: var(--soft); font-size: 15px; }
+    #sleepy .base { stroke: var(--frame); stroke-width: 2; }
+    #sleepy .wakes path { stroke: var(--link); stroke-width: 6; stroke-linecap: round; }
+    #sleepy rect { fill: light-dark(#c2501f, #ff9a62); }
+    #sleepy .met { stroke: light-dark(#0f8a5f, #35c088) !important; fill: light-dark(#0f8a5f, #35c088); }
+    #sleepy form { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.2rem 0 .8rem; }
+    #sleepy button { background: none; border: 1.5px solid currentColor; border-radius: 4px; padding: .65rem 1rem; font-weight: 550; }
+    #sleepy button:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+    #sleepy p { margin: 0; }
+    #sleepy [role=status] { min-height: 3.1em; }
+    #sleepy .count { font-weight: 600; }
+    @media (max-width: 700px) { #sleepy text { font-size: 24px; } #sleepy .time { font-size: 21px; } }
+</style>

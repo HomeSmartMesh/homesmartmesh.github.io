@@ -42,3 +42,9 @@ Hero, facts strip, photo story, gallery, before and after, how it works, build s
   neither. A download is a button with a download icon instead, and the page stays. The site check stops the build otherwise.
 - **PAG-12** Links to GitHub carry its icon. The repositories of a project are listed with the facts below the cover, and
   again with the other links at the end of the page.
+- **PAG-13** A project that can be opened and used on this site, such as a demo, has a large button to it where the page shows
+  it. If the real one works only at home, the button leads to a demo with made-up values that says so, and no private address
+  is published.
+- **PAG-14** On the page of a system that is in use, the faults and what helped are part of the open story, with a picture, a
+  drawing or something to try. Only small extras stay closed at the end.
+- **PAG-15** A simulated curve is called simulated next to it, with its assumptions. Rules in it are those of the real system.

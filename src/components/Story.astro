@@ -3,6 +3,7 @@ import {coverOf, photosOf, type Photo, type Project} from '../lib/db';
 import {modelsOf} from '../lib/models';
 import Details from './Details.astro';
 import Facts from './Facts.astro';
+import Go from './Go.astro';
 import Lightbox from './Lightbox.astro';
 import Links from './Links.astro';
 import Models from './Models.astro';
@@ -51,6 +52,7 @@ const calm = project.level === 'small' || !cover || shape(cover) < 1.3;
                 <h1>{project.title}</h1>
                 <p class="line">{project.line}</p>
                 {project.intro.map((text) => <p>{text}</p>)}
+                {project.open && <Go {...project.open} />}
                 <SheetsLink of={project} />
                 <Facts project={project} />
                 <Links project={project} />
@@ -63,6 +65,7 @@ const calm = project.level === 'small' || !cover || shape(cover) < 1.3;
                 <div>
                     <h1>{project.title}</h1>
                     <p>{project.line}</p>
+                    {project.open && <Go {...project.open} />}
                     <SheetsLink of={project} />
                 </div>
             </div>
@@ -74,11 +77,11 @@ const calm = project.level === 'small' || !cover || shape(cover) < 1.3;
 
     {Moment && <Moment project={project} />}
 
-    {sections.map(({title, text, photos, video, beside, turned}) => (
+    {sections.map(({title, text, photos, video, open, beside, turned}) => (
         <section class:list={[beside ? 'beside' : 'band', {turned, bare: !text.length}]}>
             <div class="text">
                 <h2>{title}</h2>
-                <div>{text.map((line) => <p>{line}</p>)}</div>
+                <div>{text.map((line) => <p>{line}</p>)}{open && <Go {...open} />}</div>
             </div>
             <div class="photos">{video && <Video {...video} />}{rows(photos).map((row) => <Shots photos={row} share={beside ? 0.64 : 1} />)}</div>
         </section>

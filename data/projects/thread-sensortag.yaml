@@ -26,6 +26,10 @@ sections:
     text:
       - "Informaticore designed the board and its files for production. The front holds the radio, the sensors and two buttons. The battery holder fills the back. Version 1.1 added a colour LED."
     photos: [board-top, board-bottom]
+  - title: In its case
+    text:
+      - "A printed ring holds the board, with a lid on each side."
+    photos: [battery-side-in-case]
   - title: Programmed without solder
     text:
       - "A printed adapter presses spring pins onto the contacts of the board. A J-Link programmer does the rest."

@@ -1,0 +1,58 @@
+---
+import {curve, leaking} from '../lib/heat';
+/** A valve that reports closed and is not. The two real rules look at a sensor on the metal. */
+const span = 180;
+const first = leaking(0.1, span);
+const line = (key: 'air' | 'metal') => curve(first.points.map((one) => [one.t, one[key]]), [0, span, 15, 50]);
+---
+<div id="leak">
+    <div class="plot" role="img" aria-label="Simulated: the valve says closed all the time, the radiator gets warm from minute 30 on, and a mark shows when the server notices">
+        {[20, 30, 40, 50].map((value) => <i style={`bottom:${(value - 15) / 35 * 100}%`}><span>{value} °C</span></i>)}
+        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="metal" d={line('metal')} /><path d={line('air')} /></svg>
+        <div class="start" style={`left:${30 / span * 100}%`}><span>Starts to leak</span></div>
+        <div class="alarm" style={`left:${first.alarm!.t / span * 100}%`}><span>Noticed</span></div>
+        {[0, 60, 120, 180].map((value) => <b style={`left:${value / span * 100}%`}>{value / 60} h</b>)}
+    </div>
+    <p class="says"><span>The valve says</span> 0%, closed, all the time</p>
+    <label hidden><span>How far it really is open: <output>10%</output></span><input type="range" min="1" max="40" value="10" /></label>
+    <p role="status">Noticed {first.alarm!.t - 30} minutes after it began, by the fast rule. Simulated, with the real rules.</p>
+</div>
+
+<script>
+    import {curve, leaking} from '../lib/heat';
+    const root = document.querySelector<HTMLElement>('#leak')!;
+    const slider = root.querySelector('input')!;
+    const [metal, air] = root.querySelectorAll('path');
+    const mark = root.querySelector<HTMLElement>('.alarm')!;
+    slider.oninput = () => {
+        const {points, alarm} = leaking(Number(slider.value) / 100);
+        for (const [path, key] of [[metal, 'metal'], [air, 'air']] as const) path.setAttribute('d', curve(points.map((one): [number, number] => [one.t, one[key]]), [0, 180, 15, 50]));
+        root.querySelector('output')!.textContent = `${slider.value}%`;
+        mark.hidden = !alarm;
+        if (alarm) mark.style.left = `${alarm.t / 180 * 100}%`;
+        root.querySelector('[role=status]')!.textContent = !alarm ? 'Not noticed: the radiator stays less than 5 °C above the room.'
+            : `Noticed ${alarm.t - 30} minutes after it began, by the ${alarm.rule} rule. Simulated, with the real rules.`;
+    };
+    root.querySelector('label')!.hidden = false;
+</script>
+
+<style>
+    #leak { --metal: light-dark(#c2501f, #ff9a62); --range: var(--metal); }
+    .plot { position: relative; height: clamp(14rem, 22vw, 18rem); margin: 1.6rem 0 2.2rem 3.4rem; border-bottom: 1px solid var(--frame); }
+    svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    path { fill: none; stroke: var(--soft); stroke-width: 2; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
+    .metal { stroke: var(--metal); stroke-width: 3; stroke-dasharray: none; }
+    i { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); font-style: normal; }
+    i span { position: absolute; right: calc(100% + .5rem); top: -.75em; }
+    b { position: absolute; top: calc(100% + .4rem); transform: translateX(-50%); font-weight: 400; }
+    i span, b { color: var(--soft); font-size: var(--small); white-space: nowrap; }
+    .start, .alarm { position: absolute; top: 0; bottom: 0; border-left: 2px dotted var(--soft); }
+    .alarm { border-left: 3px solid var(--link); }
+    .start span, .alarm span { position: absolute; bottom: calc(100% + .1rem); font-size: var(--small); white-space: nowrap; }
+    .start span { right: .35rem; }
+    .alarm span { left: -.1rem; color: var(--link); font-weight: 600; }
+    .says { margin: 0 0 .8rem; font-weight: 600; }
+    .says span { font-weight: 400; color: var(--soft); }
+    label { display: grid; }
+    [role=status] { margin: .6rem 0 0; min-height: 3.1em; }
+</style>

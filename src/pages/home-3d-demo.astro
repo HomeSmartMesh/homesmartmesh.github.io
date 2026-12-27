@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+import {href, site} from '../site';
+/** The 3D app of the home on its own, with a made-up state instead of the server. See public/home-3d-demo/README.md. */
+const file = (path: string) => href(`home-3d-demo/${path}`);
+---
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{`Home in 3D, demo | ${site.name}`}</title>
+        <meta name="description" content="Switch the lamps of a home in a 3D model. The demo shows made-up values and switches nothing real." />
+        <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+        <link rel="icon" href={href('icon.svg')} type="image/svg+xml" />
+        <script is:inline src={file('libs/stats.min.js')}></script>
+        <script is:inline src={file('demo-home.js')}></script>
+    </head>
+    <body>
+        <div id="viewer"></div>
+        <div class="over">
+            <h1>Home in 3D <small>Demo</small></h1>
+            <p>Click a lamp to switch it. Hold it and move up or down to dim. Drag to turn the home.</p>
+            <p class="small">The values are made up, and no real lamp is switched.</p>
+            <noscript><p>This demo needs JavaScript.</p></noscript>
+        </div>
+        <a class="back" href={href('projects/home-3d/')}>About this project</a>
+        <script is:inline type="module" src={file('src/main.js')}></script>
+    </body>
+</html>
+
+<style is:global>
+    html, body { height: 100%; overflow: hidden; background: #4f6f8f; color: #fff; }
+    #viewer { position: fixed; inset: 0; touch-action: none; }
+    #viewer canvas { width: 100%; height: 100%; }
+    .over { position: fixed; top: 0; left: 0; right: 0; padding: .9rem var(--edge); pointer-events: none; background: #16202cd9; }
+    .over h1 { font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -.02em; }
+    .over small { font-size: .55em; letter-spacing: 0; vertical-align: .3em; margin-left: .4em; padding: .15em .5em; border: 1.5px solid; border-radius: 4px; }
+    .over p { margin: .5rem 0 0; max-width: none; }
+    .over .small { font-size: var(--small); margin-top: .1rem; }
+    .back { position: fixed; bottom: 1.25rem; left: var(--edge); padding: .65rem 1rem; border-radius: 4px; background: #16202c; color: #fff; font-weight: 550; text-decoration: none; }
+    .back:focus-visible { outline-color: #fff; }
+</style>

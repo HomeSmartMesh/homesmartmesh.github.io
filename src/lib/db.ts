@@ -30,6 +30,8 @@ const details = z.array(z.strictObject({
     title: z.string(), text: z.array(z.string()).default([]), table: z.array(z.array(z.coerce.string()).min(2)).default([]),
 })).default([]);
 const links = z.array(z.strictObject({title: z.string(), url: z.url()})).default([]);
+/** A page of this site to open and use, such as a demo, shown as a large button. */
+const open = z.strictObject({title: z.string(), path: z.string().regex(/^[a-z0-9/-]+\/$/)}).optional();
 
 const projectSchema = z.strictObject({
     id,
@@ -52,10 +54,13 @@ const projectSchema = z.strictObject({
     parts: z.array(id).default([]),
     /** Photos are named without the project: `cover: parts` is `<project>/parts` in data/photos. */
     cover: z.string().optional(),
+    /** Photos that only the page's own blocks show, so that the full-screen view has them too. */
+    more: z.array(z.string()).default([]),
+    open,
     intro: z.array(z.string()).default([]),
     /** The story: a heading, a few sentences and the photos or the video that show it. */
     sections: z.array(z.strictObject({
-        title: z.string(), text: z.array(z.string()), photos: z.array(z.string()).default([]),
+        title: z.string(), text: z.array(z.string()), photos: z.array(z.string()).default([]), open,
         /** A video on YouTube. Its still picture is public/videos/<id>.webp, with its size here. */
         video: z.strictObject({
             id: z.string().regex(/^[\w-]{11}$/), alt: z.string(), caption: z.string(), seconds: z.number().int().optional(), size: z.tuple([z.number(), z.number()]),
@@ -136,7 +141,7 @@ export function photo(photoId: string): Photo {
 
 /** All photos of a project's page in the order they appear, the cover first. */
 export const photosOf = (project: Project): Photo[] =>
-    [...new Set([project.cover, ...project.sections.flatMap(({photos}) => photos), ...(project.stories?.list ?? []).map(({photo}) => photo)].filter((name) => name !== undefined))]
+    [...new Set([project.cover, ...project.more, ...project.sections.flatMap(({photos}) => photos), ...(project.stories?.list ?? []).map(({photo}) => photo)].filter((name) => name !== undefined))]
         .map((name) => photo(`${project.id}/${name}`));
 export const coverOf = (project: Project) => project.cover === undefined ? undefined : photo(`${project.id}/${project.cover}`);
 

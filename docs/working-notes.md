@@ -64,3 +64,8 @@ The site needs no keys. Only the photo tool does, and it runs on the home server
   browser to take the pictures. A change of the light or the first view in `src/lib/viewer.ts` needs new pictures.
 - `three` is only loaded after a click. The build warns that this file is large, which is expected.
 - The diagrams in `docs/` are made by `scripts/draw-diagrams.mjs`.
+- `src/lib/heat.ts` is the model of a heated room behind the two simulations on the Home Automation page. Its room is invented,
+  its rules are those of `heat.py` and `radiator_health.py` in `HomeSmartMesh/home-automation`. If those change, change it too.
+- `public/home-3d-demo` holds an unchanged copy of the 3D app and a stand-in for the server, see its README. The app's own
+  address works only at home, and the address in its old README answers 404.
+- A page's own block can show any photo that is named in `more` of the project file. Then the full-screen view has it too.

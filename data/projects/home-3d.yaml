@@ -10,6 +10,7 @@ from: 2019
 topics: [web-app, mqtt, zigbee]
 parts: [hue]
 cover: rooms-in-the-browser
+open: { title: Try the 3D home, path: home-3d-demo/ }
 facts:
   - { label: Click or touch, value: "Switches a lamp or a group of lamps" }
   - { label: Hold, value: "Opens a slider in the room to dim it" }
@@ -43,7 +44,7 @@ details:
       - "A second repository has twelve small demos. They start with a click on a cube and end with the interface of the home."
       - "The model also showed the moving tag of the Indoor Positioning project."
 links:
-  - { title: Try a demo, url: "https://homesmartmesh.github.io/web_three_interface/12_multiple_parameters/" }
+  - { title: Small demo, url: "https://homesmartmesh.github.io/web_three_interface/12_multiple_parameters/" }
   - { title: Source code, url: "https://github.com/HomeSmartMesh/smart_home_3d_webapp" }
   - { title: Twelve demos, url: "https://github.com/HomeSmartMesh/web_three_interface" }
   - { title: Project log, url: "https://hackaday.io/project/169046-smart-home-3d-webapp" }

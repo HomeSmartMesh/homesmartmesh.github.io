@@ -1,0 +1,38 @@
+---
+import Picture from '../components/Picture.astro';
+import {photo} from '../lib/db';
+import {href} from '../site';
+/** One small photo for each era. Those of other projects lead there. */
+const eras = [
+    [2018, 'simple-mesh-sensortag/three-boards', 'A radio network of its own', 'Scripts in Python and Node.js on a Raspberry Pi, and home-made sensor tags with Simple Mesh.', 'simple-mesh-sensortag'],
+    [2019, 'home-automation/valve-at-18', 'Bought valves and contacts', 'Zigbee valves and window contacts join, and with them the rule for open windows. In the same year the rooms appear as a 3D model.', 'home-3d'],
+    [2021, 'thread-sensortag/battery-side-in-case', 'Battery sensors with Thread', 'A second home-made tag, now with an internet address of its own.', 'thread-sensortag'],
+    [2022, 'home-automation/web-page', 'The web page', 'One slider for each room, in any browser. It still runs today.', undefined],
+    [2026, 'home-automation/app-room-history', 'One API for everything', 'The Android app and access for AI agents, all with the same state. Zigbee took over from Thread.', undefined],
+] as const;
+const titles = {'simple-mesh-sensortag': 'Simple Mesh SensorTag', 'home-3d': 'Home in 3D', 'thread-sensortag': 'Thread SensorTag'};
+---
+<section>
+    <h2>How it got here</h2>
+    <ol>
+        {eras.map(([year, picture, title, text, project]) => (
+            <li>
+                <Picture photo={photo(picture)} sizes="(max-width: 900px) 40vw, 20vw" ratio={1.25} />
+                <div><b>{year}</b><h3>{title}</h3><p>{text}</p>{project && <a href={href(`projects/${project}/`)}>{titles[project]}</a>}</div>
+            </li>
+        ))}
+    </ol>
+</section>
+
+<style>
+    section { padding: var(--l) var(--edge); background: var(--sheet); }
+    ol { list-style: none; margin: var(--m) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
+    li :global(img) { border-radius: 4px; }
+    b { display: block; margin: .8rem 0 .5rem; padding-top: .5rem; border-top: 3px solid var(--link); font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
+    p { margin: .4rem 0 .5rem; }
+    @media (max-width: 900px) {
+        ol { grid-template-columns: minmax(0, 1fr); }
+        li { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 1rem; align-items: start; }
+        b { margin-top: 0; }
+    }
+</style>

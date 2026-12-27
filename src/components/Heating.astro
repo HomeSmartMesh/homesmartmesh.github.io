@@ -1,0 +1,212 @@
+---
+import {airing, curve, type Point} from '../lib/heat';
+/** Two equal rooms with the same open window. One has a window contact, the other relies on its valve. */
+const span = 240;
+const [low, high] = [0, 60];
+const runs = airing(2, 20, 60, span);
+const names = ['With a window contact', 'Without'];
+const at = 58;
+const line = (points: Point[], key: 'air' | 'metal') => curve(points.map((one) => [one.t, one[key]]), [0, span, low, high]);
+const used = (points: Point[]) => (points[60].kwh - points[20].kwh).toFixed(2);
+---
+<div id="heating">
+    <div class="rooms">
+        {runs.map((points, i) => (
+            <figure class="room" data-run={i} style={`--glow:${i ? 1 : 0};--in:${i ? 1 : 0};--out:1`}>
+                <figcaption>{names[i]}</figcaption>
+                <svg viewBox="0 0 320 190" role="img" aria-label={i ? 'The window is open and the radiator is hot. Its heat goes out.' : 'The window is open and the radiator is off.'}>
+                    <rect class="wall" width="320" height="190" /><path class="floor" d="M0 170h320v20H0z" />
+                    <rect x="98" y="16" width="124" height="82" fill="#fff" /><rect class="sky" x="104" y="22" width="112" height="70" />
+                    <g class="wing"><rect x="104" y="22" width="112" height="70" fill="#d8eefb" fill-opacity=".45" stroke="#fff" stroke-width="6" /><path d="M208 52v12" stroke="#8b9094" stroke-width="4" stroke-linecap="round" /></g>
+                    <g class="out"><path d="M132 78c-6-12 8-18 2-32M160 78c-6-12 8-18 2-32M188 78c-6-12 8-18 2-32" /></g>
+                    <g class="in"><path d="M118 116c-5-6 5-8 0-14M146 116c-5-6 5-8 0-14M174 116c-5-6 5-8 0-14M202 116c-5-6 5-8 0-14" /></g>
+                    <g class="metal">{Array.from({length: 9}, (_, n) => <rect x={103 + n * 13} y="121" width="10.5" height="40" rx="4" />)}</g>
+                    <path d="M218 141h12" stroke="#8b9094" stroke-width="4" /><rect x="229" y="131" width="26" height="20" rx="5" fill="#fff" stroke="#b9bfc1" />
+                    {i === 0 && <g><rect x="219" y="22" width="9" height="20" rx="2.5" fill="#fff" stroke="#8b9094" /><path class="signal" d="M236 34c14 20 16 60 8 90" /></g>}
+                </svg>
+                <dl>
+                    <div><dt>Room</dt><dd data-value="air">{points[at].air.toFixed(1)} °C</dd></div>
+                    <div><dt>Radiator</dt><dd data-value="metal">{points[at].metal.toFixed(0)} °C</dd></div>
+                    <div><dt>Valve open</dt><dd data-value="valve">{Math.round(points[at].valve * 100)}%</dd></div>
+                    <div><dt>Heat since the window opened</dt><dd data-value="kwh">{used(points)} kWh</dd></div>
+                </dl>
+            </figure>
+        ))}
+    </div>
+    <form hidden>
+        <button type="button" class="window">Open the window</button>
+        <button type="button" class="again">Start again</button>
+        <label><span>Outside: <output>2 °C</output></span><input type="range" min="-10" max="14" step="1" value="2" /></label>
+    </form>
+    <div class="chart">
+        <p class="key"><span class="with">With contact</span><span class="without">Without contact</span><span class="thick">Radiator</span><span class="thin">Room</span></p>
+        <div class="plot" role="img" aria-label="Simulated temperatures over four hours, with the window open for 40 minutes. With a contact the radiator cools down to 18 degrees while the window is open. Without one it heats up to 47 degrees and stays there.">
+            <div class="open" style={`left:${20 / span * 100}%;width:${40 / span * 100}%`}><span>Window open</span></div>
+            {[0, 20, 40, 60].map((value) => <i style={`bottom:${value / 60 * 100}%`}><span>{value} °C</span></i>)}
+            <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+                {runs.map((points, i) => [<path data-line={`${i}-metal`} class={`metal ${i ? 'without' : 'with'}`} d={line(points, 'metal')} />, <path data-line={`${i}-air`} class={i ? 'without' : 'with'} d={line(points, 'air')} />])}
+            </svg>
+            {[0, 60, 120, 180, 240].map((value) => <b style={`left:${value / span * 100}%`}>{value / 60} h</b>)}
+        </div>
+    </div>
+    <p class="status" role="status">Here the window was open for 40 minutes. With the contact, the radiator gave {used(runs[0])} kWh in that time. Without it, the valve felt the cold, opened fully, and the radiator gave {used(runs[1])} kWh. Most of that went out of the window.</p>
+</div>
+
+<script>
+    import {curve, point, settled, step, warmth, type Point} from '../lib/heat';
+    const root = document.querySelector<HTMLElement>('#heating')!;
+    const find = <T extends Element>(name: string) => root.querySelector<T>(name)!;
+    const [form, button, again, slider, output, status, stretches, plot] = [
+        find<HTMLFormElement>('form'), find<HTMLButtonElement>('.window'), find<HTMLButtonElement>('.again'), find<HTMLInputElement>('input'), find('output'), find('.status'), [] as HTMLElement[], find<HTMLElement>('.plot'),
+    ];
+    const rooms = [...root.querySelectorAll<HTMLElement>('.room')];
+    const span = 240;
+    // Minutes of the model in one real second. The four hours take one minute.
+    const speed = 4;
+    let outside = 2, t = 0, open = false, running = false, last = 0, since = [0, 0];
+    let state = [settled(outside), settled(outside)];
+    let points: Point[][] = [[], []];
+
+    function show() {
+        rooms.forEach((room, i) => {
+            const {air, metal, valve, kwh, lost} = state[i];
+            const say = (name: string, text: string) => (room.querySelector(`[data-value=${name}]`)!.textContent = text);
+            say('air', `${air.toFixed(1)} °C`);
+            say('metal', `${metal.toFixed(0)} °C`);
+            say('valve', `${Math.round(valve * 100)}%`);
+            say('kwh', `${(kwh - since[i]).toFixed(2)} kWh`);
+            room.style.setProperty('--glow', String(Math.min(1, Math.max(0, (metal - 20) / 27))));
+            room.style.setProperty('--in', String(Math.min(1, warmth(state[i]) / 700)));
+            room.style.setProperty('--out', String(Math.min(1, lost / 2200)));
+            room.classList.toggle('shut', !open);
+            for (const key of ['air', 'metal'] as const) {
+                const line = points[i].map((one): [number, number] => [one.t, one[key]]);
+                root.querySelector(`[data-line="${i}-${key}"]`)!.setAttribute('d', line.length > 1 ? curve(line, [0, span, 0, 60]) : '');
+            }
+        });
+        const stretch = stretches.at(-1);
+        if (open && stretch) stretch.style.width = `${(t - Number(stretch.dataset.from)) / span * 100}%`;
+        button.textContent = open ? 'Close the window' : 'Open the window';
+        button.setAttribute('aria-pressed', String(open));
+    }
+    function advance(minutes: number) {
+        for (let i = 0; i < Math.round(minutes * 10) && t < span; i++) {
+            t = Math.round(t * 10 + 1) / 10;
+            state = state.map((room, n) => step(room, {open, outside, valve: n === 0 && open ? 0 : undefined}));
+            if (Number.isInteger(t)) state.forEach((room, n) => points[n].push(point(t, room, open)));
+        }
+    }
+    function frame(now: number) {
+        if (!running) return;
+        const passed = Math.min(100, now - last) / 1000 * speed;
+        if (passed >= 0.1) {
+            advance(passed);
+            last = now;
+            show();
+        }
+        if (t < span) return void requestAnimationFrame(frame);
+        running = false;
+        button.disabled = true;
+        status.textContent = `Four hours are over. Since the window opened, the radiator gave ${(state[0].kwh - since[0]).toFixed(1)} kWh with the contact and ${(state[1].kwh - since[1]).toFixed(1)} kWh without it.`;
+    }
+    function reset() {
+        running = false;
+        open = false;
+        t = 0;
+        since = [0, 0];
+        state = [settled(outside), settled(outside)];
+        points = state.map((room) => [point(0, room, false)]);
+        plot.querySelectorAll('.open').forEach((one) => one.remove());
+        stretches.length = 0;
+        button.disabled = false;
+        status.textContent = 'Everything is calm. Open the window and watch the two radiators.';
+        show();
+    }
+    button.onclick = () => {
+        if (!points[0].length) {
+            reset();
+            advance(5);
+        }
+        open = !open;
+        if (open) {
+            if (!stretches.length) since = state.map(({kwh}) => kwh);
+            const stretch = document.createElement('div');
+            stretch.className = 'open';
+            stretch.dataset.from = String(t);
+            stretch.style.left = `${t / span * 100}%`;
+            stretch.append(Object.assign(document.createElement('span'), {textContent: stretches.length ? '' : 'Window open'}));
+            plot.prepend(stretch);
+            stretches.push(stretch);
+        }
+        status.textContent = open ? 'The contact reports the window, and the server switches that valve off. The other valve only feels that it gets colder.' : 'The window is closed. Both radiators heat, and the warm walls help.';
+        show();
+        if (!running) {
+            running = true;
+            last = performance.now();
+            requestAnimationFrame(frame);
+        }
+    };
+    again.onclick = reset;
+    slider.oninput = () => {
+        outside = Number(slider.value);
+        output.textContent = `${outside} °C`;
+        // A room that is running simply feels the new weather.
+        if (!running) reset();
+    };
+    form.onsubmit = (event) => event.preventDefault();
+    form.hidden = false;
+</script>
+
+<style is:global>
+    #heating { --with: light-dark(#0a7ea4, #35bfe6); --without: light-dark(#c2501f, #ff9a62); --range: var(--with); display: grid; gap: var(--m); }
+    #heating .rooms { display: grid; grid-template-columns: 1fr 1fr; gap: var(--m) var(--l); }
+    #heating figure { margin: 0; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: .8rem 1.5rem; align-items: center; }
+    #heating figcaption { grid-column: 1 / -1; font-size: var(--title-3); font-weight: 600; border-top: 4px solid var(--with); padding-top: .6rem; }
+    #heating [data-run='1'] figcaption { border-color: var(--without); }
+    #heating .room svg { width: 100%; border-radius: 4px; }
+    #heating .wall { fill: light-dark(#e6e1ee, #474057); }
+    #heating .floor { fill: #a98058; }
+    #heating .sky { fill: #9cc9e8; }
+    #heating .wing { transform-origin: 104px 57px; transform: scaleX(.3) skewY(-7deg); transition: transform .5s ease-in-out; }
+    #heating .shut .wing { transform: none; }
+    #heating .room .metal { fill: color-mix(in oklab, #e4572a calc(var(--glow) * 100%), #cfd5d9); }
+    #heating .in, #heating .out { fill: none; stroke-linecap: round; stroke-width: 4; }
+    #heating .in { stroke: #e4572a; opacity: var(--in); }
+    #heating .out { stroke: #e4572a; opacity: calc(var(--out) * .9); }
+    #heating .shut .out { opacity: 0; }
+    #heating .signal { fill: none; stroke: var(--with); stroke-width: 3; stroke-dasharray: 5 6; stroke-linecap: round; }
+    #heating .shut .signal { opacity: .25; }
+    #heating dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .7rem 1rem; }
+    #heating dt { color: var(--soft); font-size: var(--small); line-height: 1.3; }
+    #heating dd { margin: 0; font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    #heating dl div:last-child { grid-column: 1 / -1; }
+    #heating form { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: end; }
+    #heating .window { min-width: 11.5rem; background: var(--ink); color: var(--ground); border-color: var(--ink); }
+    #heating .window:hover { background: color-mix(in srgb, var(--ink) 82%, var(--ground)); }
+    #heating .window:disabled { opacity: .4; cursor: default; }
+    #heating label { flex: 1 1 14rem; max-width: 24rem; margin-left: auto; }
+    #heating .plot { position: relative; height: clamp(16rem, 30vw, 24rem); margin: 0 0 2rem 3.4rem; border-bottom: 1px solid var(--frame); }
+    #heating .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #heating .plot path { fill: none; stroke: var(--with); stroke-width: 2; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+    #heating .plot path.metal { stroke-width: 3; stroke-dasharray: none; }
+    #heating .plot path.without { stroke: var(--without); }
+    #heating .open { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--with) 15%, transparent); }
+    #heating .open span { position: absolute; top: .4rem; left: .5rem; font-size: var(--small); white-space: nowrap; }
+    #heating .plot i { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); font-style: normal; }
+    #heating .plot i span { position: absolute; right: calc(100% + .5rem); top: -.75em; white-space: nowrap; color: var(--soft); font-size: var(--small); }
+    #heating .plot b { position: absolute; top: calc(100% + .4rem); transform: translateX(-50%); font-weight: 400; color: var(--soft); font-size: var(--small); white-space: nowrap; }
+    #heating .key { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; margin: 0 0 1rem 3.4rem; font-size: var(--small); }
+    #heating .key span::before { content: ''; display: inline-block; width: 1.5rem; margin-right: .5rem; vertical-align: .25em; border-top: 4px solid var(--with); }
+    #heating .key .without::before { border-color: var(--without); }
+    #heating .key .thick::before { border-top: 3px solid var(--soft); }
+    #heating .key .thin::before { border-top: 2px dashed var(--soft); }
+    #heating .status { margin: 0; max-width: 46em; min-height: 3.1em; }
+    @media (max-width: 1100px) { #heating figure { grid-template-columns: 1fr; align-content: start; } }
+    @media (max-width: 700px) {
+        #heating .rooms { gap: 1rem; }
+        #heating dl { grid-template-columns: 1fr; gap: .4rem; }
+        #heating figcaption { font-size: 1rem; line-height: 1.2; min-height: 3.4em; }
+        #heating dd { font-size: 1.15rem; }
+        #heating label { margin-left: 0; max-width: none; }
+    }
+</style>

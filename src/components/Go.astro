@@ -1,0 +1,12 @@
+---
+import {href} from '../site';
+/** The most important thing to open on a page, as a button that can't be missed. */
+const {title, path} = Astro.props as {title: string; path: string};
+---
+<a href={href(path)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3zM3.5 7.3L12 12l8.5-4.7M12 12v9.5" /></svg>{title}</a>
+
+<style>
+    a { display: inline-flex; align-items: center; gap: .7rem; justify-self: start; margin-top: .4rem; padding: 1rem 1.5rem; border-radius: 6px; background: #ffc83d; color: #16181a; font-size: 1.2rem; font-weight: 650; line-height: 1.2; text-decoration: none; }
+    a:hover { background: #ffd970; }
+    svg { flex: none; width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+</style>
