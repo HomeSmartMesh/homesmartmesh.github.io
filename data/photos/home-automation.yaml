@@ -234,3 +234,19 @@
     - 720
   color: "#f8f8f8"
   preview: data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAQAwCdASoQABIAPu1iqU2ppaOiMAgBMB2JaQAAetn2SeAA/vCBrf8ENxeO6XOycqBDqYAAAAA=
+- id: home-automation/web-page
+  hash: 9c9c9e2771c77c2e
+  status: published
+  alt: Web page with four rooms side by side, each with humidity, temperature and a slider for the target
+  caption: The web page has one slider for each room. The ring below shows how hard the radiator works
+  role: screenshot
+  focus:
+    - 0.5
+    - 0.5
+  width: 730
+  height: 716
+  widths:
+    - 480
+    - 730
+  color: "#686868"
+  preview: data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoQABAAA4BaJZQAAp1HREgkAAD+qfJxns5Jx1ouUhitrtHnTb/h+LLVWJWAbe3ZaM09TonK41KK3V5xW/g7gMKwVtSz+yWFn0G+VAAA
