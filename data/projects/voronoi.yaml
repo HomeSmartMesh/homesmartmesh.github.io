@@ -20,10 +20,12 @@ stories:
       text: "The user thenickdude fixed a bug that had been open since 2020. Three days later came a photo of a hard drive rack, designed with the editor."
       source: See the rack on GitHub
       url: "https://github.com/WebSVG/voronoi/pull/23#issuecomment-1211473366"
+      photo: story-hard-drive-rack
     - title: Puzzle edges
       text: "Someone asked for puzzle edges in the Victorian style. That led to a second tool, the SVG edge editor."
       source: Read the discussion
       url: "https://github.com/WebSVG/svg-edge-editor/discussions/2#discussioncomment-3873141"
+      photo: story-puzzle-edges
     - title: A lamp shade
       text: "Pieter Koenen published a lamp shade to print. Its pattern was made in the editor."
       source: See the lamp shade on Printables
@@ -32,6 +34,7 @@ stories:
       text: "DigiKey showed the editor in a short video in July 2024."
       source: Watch the video
       url: "https://www.youtube.com/shorts/Wi0GyPYrxA4"
+      photo: story-digikey-video
 details:
   - title: What the editor can do
     table:
