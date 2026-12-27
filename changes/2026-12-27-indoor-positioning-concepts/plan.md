@@ -1,6 +1,6 @@
 # Indoor positioning page explains ultra-wideband
 
-Status: Active
+Status: Done
 
 Covers: PAG-02, PAG-04, PAG-05, PAG-06, PAG-14, PAG-15, DES-02, DES-03, DES-05
 
@@ -15,7 +15,7 @@ of the concept, for the same curious hobbyists as on the Home Automation page.
 - [x] Simulation from distances to a position, with four ways to place the anchors
 - [x] Lessons with the real test, the repeated distances, the timing and the common start signal
 - [x] Design decisions, and other ways to measure among the closed extras
-- [ ] Deployed and looked at on the live site
+- [x] Deployed and looked at on the live site
 
 ## Sources
 
@@ -44,3 +44,4 @@ of the concept, for the same curious hobbyists as on the Home Automation page.
 | PAG-06, DES-05 | All three show a finished example without JavaScript at 360 px. With reduced motion none starts by itself |
 | PAG-15 | Each simulation is labelled with its assumptions |
 | DES-04 | Receiver and tag can be moved with the arrow keys |
+| Live site | At 390 px all three animations start in view, the photo loads, no script errors |
