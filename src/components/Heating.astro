@@ -35,6 +35,7 @@ const used = (points: Point[]) => (points[60].kwh - points[20].kwh).toFixed(2);
     </div>
     <form hidden>
         <button type="button" class="window">Open the window</button>
+        <button type="button" class="stop" disabled>Stop</button>
         <button type="button" class="again">Start again</button>
         <label><span>Outside: <output>2 °C</output></span><input type="range" min="-10" max="14" step="1" value="2" /></label>
     </form>
@@ -56,14 +57,14 @@ const used = (points: Point[]) => (points[60].kwh - points[20].kwh).toFixed(2);
     import {curve, point, settled, step, warmth, type Point} from '../lib/heat';
     const root = document.querySelector<HTMLElement>('#heating')!;
     const find = <T extends Element>(name: string) => root.querySelector<T>(name)!;
-    const [form, button, again, slider, output, status, stretches, plot] = [
-        find<HTMLFormElement>('form'), find<HTMLButtonElement>('.window'), find<HTMLButtonElement>('.again'), find<HTMLInputElement>('input'), find('output'), find('.status'), [] as HTMLElement[], find<HTMLElement>('.plot'),
+    const [form, button, stop, again, slider, output, status, stretches, plot] = [
+        find<HTMLFormElement>('form'), find<HTMLButtonElement>('.window'), find<HTMLButtonElement>('.stop'), find<HTMLButtonElement>('.again'), find<HTMLInputElement>('input'), find('output'), find('.status'), [] as HTMLElement[], find<HTMLElement>('.plot'),
     ];
     const rooms = [...root.querySelectorAll<HTMLElement>('.room')];
     const span = 240;
     // Minutes of the model in one real second. The four hours take one minute.
     const speed = 4;
-    let outside = 2, t = 0, open = false, running = false, last = 0, since = [0, 0];
+    let loop = 0, outside = 2, t = 0, open = false, running = false, last = 0, since = [0, 0];
     let state = [settled(outside), settled(outside)];
     let points: Point[][] = [[], []];
 
@@ -88,6 +89,21 @@ const used = (points: Point[]) => (points[60].kwh - points[20].kwh).toFixed(2);
         if (open && stretch) stretch.style.width = `${(t - Number(stretch.dataset.from)) / span * 100}%`;
         button.textContent = open ? 'Close the window' : 'Open the window';
         button.setAttribute('aria-pressed', String(open));
+        stop.textContent = running || !t || t >= span ? 'Stop' : 'Continue';
+        stop.disabled = !running && (!t || t >= span);
+    }
+    const calm = 'Everything is calm. Open the window and watch the two radiators.';
+    const now = () => !stretches.length ? calm
+        : open ? 'The contact reports the window, and the server switches that valve off. The other valve only feels that it gets colder.'
+        : 'The window is closed. Both radiators heat, and the warm walls help.';
+    function run() {
+        running = true;
+        last = performance.now();
+        status.textContent = now();
+        show();
+        // Only one loop, also when it is stopped and continued within one picture.
+        cancelAnimationFrame(loop);
+        loop = requestAnimationFrame(frame);
     }
     function advance(minutes: number) {
         for (let i = 0; i < Math.round(minutes * 10) && t < span; i++) {
@@ -96,17 +112,20 @@ const used = (points: Point[]) => (points[60].kwh - points[20].kwh).toFixed(2);
             if (Number.isInteger(t)) state.forEach((room, n) => points[n].push(point(t, room, open)));
         }
     }
-    function frame(now: number) {
+    function frame(time: number) {
         if (!running) return;
-        const passed = Math.min(100, now - last) / 1000 * speed;
-        if (passed >= 0.1) {
-            advance(passed);
-            last = now;
+        // After a pause of the browser, such as another tab, it goes on from here.
+        last = Math.max(last, time - 100);
+        const steps = Math.floor((time - last) / 1000 * speed * 10);
+        if (steps) {
+            advance(steps / 10);
+            last += steps / 10 / speed * 1000;
             show();
         }
-        if (t < span) return void requestAnimationFrame(frame);
+        if (t < span) return void (loop = requestAnimationFrame(frame));
         running = false;
         button.disabled = true;
+        show();
         status.textContent = `Four hours are over. Since the window opened, the radiator gave ${(state[0].kwh - since[0]).toFixed(1)} kWh with the contact and ${(state[1].kwh - since[1]).toFixed(1)} kWh without it.`;
     }
     function reset() {
@@ -119,11 +138,12 @@ const used = (points: Point[]) => (points[60].kwh - points[20].kwh).toFixed(2);
         plot.querySelectorAll('.open').forEach((one) => one.remove());
         stretches.length = 0;
         button.disabled = false;
-        status.textContent = 'Everything is calm. Open the window and watch the two radiators.';
+        status.textContent = calm;
         show();
     }
     button.onclick = () => {
-        if (!points[0].length) {
+        const first = !points[0].length;
+        if (first) {
             reset();
             advance(5);
         }
@@ -138,20 +158,27 @@ const used = (points: Point[]) => (points[60].kwh - points[20].kwh).toFixed(2);
             plot.prepend(stretch);
             stretches.push(stretch);
         }
-        status.textContent = open ? 'The contact reports the window, and the server switches that valve off. The other valve only feels that it gets colder.' : 'The window is closed. Both radiators heat, and the warm walls help.';
-        show();
-        if (!running) {
-            running = true;
-            last = performance.now();
-            requestAnimationFrame(frame);
-        }
+        // The first click starts the time. While it is stopped, the window can be moved, and it counts from Continue on.
+        if (running || (t && !first)) {
+            status.textContent = running ? now() : `Stopped. The window is ${open ? 'open' : 'closed'} when you continue.`;
+            show();
+        } else run();
     };
-    again.onclick = reset;
+    stop.onclick = () => {
+        if (!running) return run();
+        running = false;
+        status.textContent = 'Stopped. Continue when you are ready.';
+        show();
+    };
+    again.onclick = () => {
+        reset();
+        run();
+    };
     slider.oninput = () => {
         outside = Number(slider.value);
         output.textContent = `${outside} °C`;
         // A room that is running simply feels the new weather.
-        if (!running) reset();
+        if (!running && (!t || t >= span)) reset();
     };
     form.onsubmit = (event) => event.preventDefault();
     form.hidden = false;
@@ -181,9 +208,10 @@ const used = (points: Point[]) => (points[60].kwh - points[20].kwh).toFixed(2);
     #heating dd { margin: 0; font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
     #heating dl div:last-child { grid-column: 1 / -1; }
     #heating form { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: end; }
+    #heating .stop { min-width: 6.6rem; }
     #heating .window { min-width: 11.5rem; background: var(--ink); color: var(--ground); border-color: var(--ink); }
     #heating .window:hover { background: color-mix(in srgb, var(--ink) 82%, var(--ground)); }
-    #heating .window:disabled { opacity: .4; cursor: default; }
+    #heating button:disabled { opacity: .4; cursor: default; }
     #heating label { flex: 1 1 14rem; max-width: 24rem; margin-left: auto; }
     #heating .plot { position: relative; height: clamp(16rem, 30vw, 24rem); margin: 0 0 2rem 3.4rem; border-bottom: 1px solid var(--frame); }
     #heating .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
