@@ -15,3 +15,52 @@
     - 2560
   color: "#d8c8b8"
   preview: data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoQAAgAA4BaJYwCdADv3Ar4gAD+6qOXGMmyFvU7oM3fkir9WZwLq3ZgIV6GObqcB9BIW5IUgAA=
+- id: voronoi/story-hard-drive-rack
+  hash: 863856be358ebc81
+  status: published
+  alt: Four hard drives stacked in a black rack, with a pattern of irregular holes in its side panel
+  caption: "A hard drive rack with a side panel designed in the Voronoi editor. Photo: thenickdude, GitHub"
+  role: result
+  focus:
+    - 0.6
+    - 0.5
+  width: 1600
+  height: 1200
+  widths:
+    - 480
+    - 1280
+    - 1600
+  color: "#080808"
+  preview: data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQAgCdASoQAAwAA4BaJZAC7AYu5dBnAwz8+igA8l4lACftZD19tJGqOxZiC8MzrpXclHx8HjtTvywfu4cixpzaL5sfQYbeQWWUkgWPykqEXBXXa0Bp/kjKUAAAAA==
+  taken: 2022-08
+- id: voronoi/story-puzzle-edges
+  hash: cbef330bb70e21e6
+  status: published
+  alt: Green cells with straight black edges, two of them turned into curved puzzle edges, with a mouse pointer beside one
+  caption: "Straight cell edges replaced by puzzle curves in the SVG edge editor. Picture: wassfila, GitHub"
+  role: result
+  focus:
+    - 0.65
+    - 0.45
+  width: 940
+  height: 491
+  widths:
+    - 480
+    - 940
+  color: "#78f8d8"
+  preview: data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAABwAQCdASoQAAgAA4BaJamR5AGIAAD+78/cCcYlM3qqrf//hWv2B/EthQAAAA==
+- id: voronoi/story-digikey-video
+  hash: 8cbf3e723e41ecaf
+  status: published
+  alt: A video frame with a pattern of rounded grey cells beside the blue buttons of the Voronoi editor
+  caption: "DigiKey shows the Voronoi editor in a short video. Picture: DigiKey, YouTube"
+  role: result
+  focus:
+    - 0.45
+    - 0.35
+  width: 480
+  height: 360
+  widths:
+    - 480
+  color: "#484848"
+  preview: data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAACQAQCdASoQAAwAA4BaJZwAAh5PxCAA/umG+1NBanNnZDXEIsI+/jaFrfDq10A1XlVQt/jMNbJBwAAA
