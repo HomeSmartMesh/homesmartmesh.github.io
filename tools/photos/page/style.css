@@ -77,10 +77,16 @@ fieldset { border: 0; padding: 0; margin: 0 0 .75rem; }
 .saved { margin: .5rem 0 0; color: var(--good); font-weight: 600; }
 .saved:empty { display: none; }
 .error { margin: .5rem 0 0; color: var(--warn); font-weight: 600; }
-.actions { display: flex; gap: .75rem; margin-top: .75rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .75rem; }
 .main, .quiet { min-height: 2.75rem; padding: 0 1.1rem; border-radius: 4px; cursor: pointer; border: 1px solid transparent; }
 .main { background: var(--mark); color: var(--on-mark); font-weight: 650; flex: 1; }
 .quiet { background: none; border-color: var(--line); }
+.remove { color: var(--warn); border-color: currentColor; }
+dialog { max-width: 28rem; padding: 1.25rem; background: var(--sheet); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+dialog::backdrop { background: #0008; }
+dialog h2 { margin: 0 0 .5rem; font-size: 1.125rem; overflow-wrap: anywhere; }
+dialog p { margin: 0; }
+dialog .actions { justify-content: flex-end; margin-top: 1.25rem; }
 button:disabled { opacity: .5; }
 .problems { margin: 0; padding: 0 var(--gap) var(--gap) calc(var(--gap) + 1.2rem); color: var(--soft); }
 

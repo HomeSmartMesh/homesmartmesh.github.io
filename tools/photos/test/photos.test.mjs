@@ -10,7 +10,7 @@ import { promisify } from "node:util";
 import sharp from "sharp";
 import { parse } from "yaml";
 import { GooglePhotos } from "../lib/google.mjs";
-import { publish } from "../lib/publish.mjs";
+import { publish, removePhoto } from "../lib/publish.mjs";
 import { nameFrom, Store } from "../lib/store.mjs";
 import { assertClean, widthsFor } from "../lib/pictures.mjs";
 import { focusPosition } from "../page/focus.js";
@@ -114,6 +114,95 @@ test("only approved photos are uploaded, and only once", async () => {
     await assert.rejects(store.change("whale", photo.hash, "save", { name: "other" }), /can't change/);
   } finally {
     bucket.close();
+  }
+});
+
+test("a removed photo leaves the list and the storage, but not while a page shows it", async () => {
+  const folder = path.join(config.originals, "wrong");
+  await mkdir(folder, { recursive: true });
+  const make = (name, background) => sharp({ create: { width: 500, height: 300, channels: 3, background } }).png().toFile(path.join(folder, name));
+  await make("01-mistake.png", "#111111");
+  await copyFile(path.join(folder, "01-mistake.png"), path.join(folder, "02-same-mistake.png"));
+  await make("03-shown.png", "#222222");
+  await make("04-spare.png", "#333333");
+  const names = async () => (await store.open("wrong")).photos.map(({ name }) => name);
+  const hashes = Object.fromEntries((await store.open("wrong")).photos.map(({ name, hash }) => [name, hash]));
+
+  // A website repository with one page that shows "shown", pushed by somebody else.
+  const git = (cwd, ...args) => promisify(execFile)("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { cwd });
+  const [origin, repository] = [path.join(root, "origin"), path.join(root, "checkout")];
+  await mkdir(path.join(origin, "data", "projects"), { recursive: true });
+  await git(origin, "init", "-q", "-b", "main");
+  const page = async (yaml) => {
+    await writeFile(path.join(origin, "data", "projects", "wrong.yaml"), yaml);
+    await git(origin, "add", ".");
+    await git(origin, "commit", "-q", "-m", "x");
+  };
+  await page("title: spare parts\n");
+  await git(root, "clone", "-q", origin, repository);
+  await page("title: spare parts\nsections:\n  - photos: [shown]\n");
+
+  // Stands in for the storage and for the live website.
+  const files = new Set();
+  let live = "", refuseDelete = false, during = null;
+  const server = createServer(async (request, response) => {
+    const { pathname, searchParams } = new URL(request.url, "http://x");
+    request.resume();
+    if (pathname.startsWith("/site/")) return response.end(live);
+    const key = pathname.slice("/b/".length);
+    if (request.method === "PUT") files.add(key);
+    if (request.method === "PUT") await during?.();
+    if (request.method === "DELETE" && refuseDelete) return response.writeHead(500).end();
+    if (request.method === "DELETE") files.delete(key);
+    response.end(searchParams.has("prefix") ? [...files].filter((file) => file.startsWith(searchParams.get("prefix"))).map((file) => `<Key>${file}</Key>`).join("") : "");
+  });
+  await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const online = { ...config, repository, site: `${base}/site`, storage: { endpoint: base, accessKeyId: "k", secretAccessKey: "s" } };
+  const remove = (name) => removePhoto(online, store, "wrong", hashes[name]);
+  try {
+    // A draft goes with its exact copy, and stays away. A photo of the same name in the folder is not replaced.
+    await mkdir(path.join(folder, "removed"));
+    await writeFile(path.join(folder, "removed", "01-mistake.png"), "older");
+    await removePhoto(config, store, "wrong", hashes.mistake);
+    assert.deepEqual(await names(), ["shown", "spare"]);
+    assert.deepEqual((await readdir(path.join(folder, "removed"))).sort(), ["01-mistake-2.png", "01-mistake.png", "02-same-mistake.png"]);
+    assert.equal(await readFile(path.join(folder, "removed", "01-mistake.png"), "utf8"), "older");
+    await assert.rejects(remove("mistake"), /no longer exists/);
+
+    // The same photo can be picked again.
+    const bytes = await readFile(path.join(folder, "removed", "01-mistake-2.png"));
+    assert.equal((await store.addOriginal("wrong", "again.png", bytes)).isNew, true);
+    assert.deepEqual(await names(), ["shown", "spare", "again"]);
+    await remove("mistake");
+
+    for (const name of ["shown", "spare"]) await store.change("wrong", hashes[name], "approve", complete);
+    await publish(online, store, "wrong");
+    assert.equal(files.size, 4);
+    files.add(`public/wrong/${hashes.spare}-r90-300.webp`); // From before a turn.
+    await assert.rejects(remove("shown"), /still shows this photo, see data\/projects\/wrong.yaml/);
+    live = `<img src="${hashes.spare}-480.webp">`;
+    await assert.rejects(remove("spare"), /the live page of wrong/);
+    await assert.rejects(removePhoto({ ...online, repository: root }, store, "wrong", hashes.spare), /could not be checked/);
+    live = "";
+    refuseDelete = true;
+    await assert.rejects(remove("spare"), /could not delete/);
+    assert.deepEqual([files.size, await names()], [5, ["shown", "spare"]], "a refusal changes nothing");
+    refuseDelete = false;
+    await remove("spare");
+    assert.deepEqual([...files].map((file) => file.split("/")[2].slice(0, 16)), [hashes.shown, hashes.shown]);
+    assert.deepEqual(await names(), ["shown"]);
+    assert.ok(!(await text("records", "wrong.yaml")).includes("spare"));
+
+    // Removed while its upload runs: nothing of it stays public.
+    await make("05-late.png", "#444444");
+    const late = (await store.open("wrong")).photos.find(({ name }) => name === "late");
+    await store.change("wrong", late.hash, "approve", complete);
+    during = async () => { during = null; await removePhoto(online, store, "wrong", late.hash); };
+    assert.deepEqual(await publish(online, store, "wrong"), { published: 0 });
+    assert.equal(files.size, 2);
+  } finally {
+    server.close();
   }
 });
 

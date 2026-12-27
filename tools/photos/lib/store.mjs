@@ -10,6 +10,8 @@ const EDITABLE = ["name", "alt", "caption", "role", "focus", "note"];
 // "changed" is public, with a turn that is not uploaded yet.
 const IN_RECORDS = ["approved", "changed", "published"];
 const PUBLIC = ["changed", "published"];
+/** Folder beside a project's originals for the ones taken off the list. */
+export const REMOVED = "removed";
 
 /**
  * A photo is in exactly one file:
@@ -47,6 +49,14 @@ export class Store {
     return this.#oneAtATime(() => this.#rotate(project, hash, degrees));
   }
 
+  /**
+   * Takes a photo off the project for good. Its original moves to the folder "removed", so it is not found again, and
+   * moving it back brings it back. `takeDown` runs first for a photo that was approved. If it fails, nothing changes here.
+   */
+  remove(project, hash, takeDown) {
+    return this.#oneAtATime(() => this.#remove(project, hash, takeDown));
+  }
+
   /** Saves a new original, unless the folder already has exactly this photo. Never replaces a file. */
   addOriginal(project, name, bytes) {
     return this.#oneAtATime(async () => {
@@ -70,13 +80,14 @@ export class Store {
     });
   }
 
-  /** Skips a photo that was turned during its upload; it stays waiting. */
+  /** Skips a photo that was turned during its upload; it stays waiting. Returns false if it was removed meanwhile. */
   markPublished(project, { hash, rotate }) {
     return this.#oneAtATime(async () => {
       const approved = await this.#read(project, this.#recordsFile(project));
-      const photo = approved.find((candidate) => candidate.hash === hash && candidate.rotate === rotate);
-      if (photo) photo.status = "published";
+      const photo = approved.find((candidate) => candidate.hash === hash);
+      if (photo && photo.rotate === rotate) photo.status = "published";
       await this.#write(this.#recordsFile(project), approved);
+      return Boolean(photo);
     });
   }
 
@@ -206,6 +217,33 @@ export class Store {
       for (let turn = 0; turn < degrees; turn += 90) photo.focus = [round(1 - photo.focus[1]), photo.focus[0]];
       await this.#write(file, photos);
       return photo;
+    }
+    throw new UserError("This photo no longer exists. Reload the page.");
+  }
+
+  async #remove(project, hash, takeDown) {
+    await this.#assertProject(project);
+    for (const file of [this.#draftsFile(project), this.#recordsFile(project)]) {
+      const photos = await this.#read(project, file);
+      const photo = photos.find((candidate) => candidate.hash === hash);
+      if (!photo) continue;
+
+      if (IN_RECORDS.includes(photo.status)) await takeDown({ ...photo, isPublic: PUBLIC.includes(photo.status) });
+      // The record goes last: after an interruption the photo is still listed and can be removed again.
+      const folder = path.join(this.#config.originals, project);
+      const aside = path.join(folder, REMOVED);
+      for (const entry of await readdir(folder, { withFileTypes: true })) {
+        if (!entry.isFile() || !PICTURES.has(path.extname(entry.name).toLowerCase())) continue;
+        if (hashOf(await readFile(path.join(folder, entry.name))) !== hash) continue; // Exact copies go too.
+        await mkdir(aside, { recursive: true });
+        const taken = new Set((await readdir(aside)).map((name) => name.toLowerCase()));
+        const { name, ext } = path.parse(entry.name);
+        let target = entry.name;
+        for (let n = 2; taken.has(target.toLowerCase()); n++) target = `${name}-${n}${ext}`;
+        await rename(path.join(folder, entry.name), path.join(aside, target));
+      }
+      await this.#write(file, photos.filter((candidate) => candidate !== photo));
+      return { removed: photo.name };
     }
     throw new UserError("This photo no longer exists. Reload the page.");
   }

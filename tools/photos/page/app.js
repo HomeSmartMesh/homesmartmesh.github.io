@@ -89,7 +89,12 @@ async function open(project) {
   $("problems").replaceChildren(...problems.map(({ file, reason }) =>
     Object.assign(document.createElement("li"), { textContent: `${file}: ${reason}` })));
   $("problems").hidden = !problems.length;
-  if (!photos.length) return;
+  if (!photos.length) {
+    state.current = null;
+    $("progress").textContent = "";
+    $("upload").hidden = true;
+    return;
+  }
   $("main").hidden = false;
   show(photos.find((photo) => photo.status === "draft") ?? photos[0]);
 }
@@ -221,6 +226,39 @@ $("form").oninput = () => fail("");
 $("other").onclick = async () => {
   const leavingOut = state.current.status === "draft";
   if (await send(leavingOut ? "leave-out" : "back-to-draft")) show(leavingOut ? nextDraft() ?? state.current : state.current);
+};
+
+$("remove").onclick = () => {
+  const { name } = state.current;
+  $("removing-title").textContent = `Remove "${name}"?`;
+  $("removing-text").textContent = [
+    isPublic(state.current) ? "This photo is public. Its public copies are deleted too, unless a page of the website still shows it." : "It leaves the list, with its texts.",
+    `The original stays in Drive, in the folder ${state.project}/removed.`,
+  ].join(" ");
+  $("removing").returnValue = "";
+  $("removing").showModal();
+};
+
+$("removing").onclose = async () => {
+  if ($("removing").returnValue !== "remove") return;
+  const { project, current } = state;
+  $("remove").disabled = true;
+  try {
+    await call(`api/projects/${project}/photos/${current.hash}`, { action: "remove" });
+    if (state.project !== project) return;
+    const next = nextDraft() ?? state.photos[state.photos.indexOf(current) + 1] ?? state.photos.at(-2);
+    state.photos = state.photos.filter((photo) => photo !== current);
+    if (state.current === current) {
+      if (next) show(next);
+      else await open(project);
+    } else drawStrip();
+    say(`Removed "${current.name}". The original is in Drive, in ${project}/removed.`);
+  } catch (error) {
+    if (state.current === current) fail(error.message);
+    else say(error.message);
+  } finally {
+    $("remove").disabled = false;
+  }
 };
 
 $("rotate").onclick = async () => {

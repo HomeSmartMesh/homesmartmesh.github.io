@@ -62,9 +62,18 @@
     <div class="actions">
       <button id="approve" class="main" type="submit">Approve</button>
       <button id="other" class="quiet" type="button"></button>
+      <button id="remove" class="quiet remove" type="button">Remove</button>
     </div>
   </form>
 </main>
+<dialog id="removing" aria-labelledby="removing-title">
+  <h2 id="removing-title"></h2>
+  <p id="removing-text"></p>
+  <form method="dialog" class="actions">
+    <button class="quiet" value="cancel" autofocus>Cancel</button>
+    <button class="quiet remove" value="remove">Remove</button>
+  </form>
+</dialog>
 <ul id="problems" class="problems" hidden></ul>
 <script type="module" src="app.js"></script>
 </body>

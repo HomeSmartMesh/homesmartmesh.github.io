@@ -37,11 +37,11 @@ Since 2026-12-26 the maintainer uses the page on the home server silent. **It is
 | Only on the machine, not in git | `.env`, `photos.local.json`, `work/` with the drafts and the Google sign-in |
 
 - The page has no login and can approve and upload. It therefore listens on 127.0.0.1 only. Add a login before giving it an address of its own.
-- An approval changes `data/photos/*.yaml` in that checkout. Commit and push it from there when the maintainer has finished a batch.
+- An approval, or removing an approved photo, changes `data/photos/*.yaml` in that checkout. Commit and push it from there when the maintainer has finished a batch.
 - After a code change, pull there and run `systemctl --user restart photo-page`.
 - Run the tests in a copy without `.env`, all together, because the command line test fails when run alone.
 
-Open on 2026-12-26: the lamp shade photo of the Voronoi stories is missing because its site blocks downloads, nobody has tried a real pick from Google Photos yet, and the branch `photo-blur` with a command that blurs a number plate or face is not merged.
+Open on 2026-12-27: the lamp shade photo of the Voronoi stories is missing because its site blocks downloads, and the branch `photo-blur` with a command that blurs a number plate or face is not merged.
 
 ## Google Photos
 
@@ -66,9 +66,14 @@ permission itself, use <https://myaccount.google.com/connections>.
 
 ## What happens to a photo
 
-- The original is only read, never changed.
+- The original is only read, never changed. Only **Remove** moves it.
 - The copies are 480, 1280 and 2560 px wide, never larger than the original. Location, camera data and
   embedded thumbnails are removed, and a copy that still has any is refused.
+- **Leave out** puts a photo aside. It stays in the list, faded, and can come back with its texts.
+- **Remove** takes a photo off the list, for example one picked by mistake. Its texts are deleted. The original moves to
+  the folder `removed` inside the project's folder in Drive. Move it back, or pick it again, and it is a new draft.
+- **Remove** also works for a public photo: its public copies are deleted. It is refused while the website still shows the
+  photo, on the newest `main` or on the project's live page, so no page ends up with a missing picture.
 - **Turn right** turns the copies a quarter, for a photo that lies on its side. The texts are kept.
 - Drafts stay in `work/`, which git ignores. Approving moves the record to `data/photos/<project>.yaml`.
 - Records and pictures can be made again from the originals. A photo is recognised by its content, so
@@ -103,7 +108,7 @@ bucket only. The page then shows **Upload approved photos**. Without a key, noth
 
 ## Command line
 
-`cli.mjs` does what the page does, except approving. Run it in this folder, with or without the page open;
+`cli.mjs` does what the page does, except approving and removing. Run it in this folder, with or without the page open;
 reload the page to see the changes.
 
 ```text
@@ -143,7 +148,7 @@ node cli.mjs upload <project>                    upload what the author approved
 
 Limits:
 
-- Only the author approves, on the page. Don't call the page's server to do it, and don't edit `status`.
+- Only the author approves and removes, on the page. Don't call the page's server to do it, and don't edit `status`.
 - Don't edit `work/` or `data/photos/` by hand. The commands also keep the author's own edits safe.
 - Texts that are already filled in may be the author's. Change them only when asked.
 - Run `upload` only when the author asks for it.

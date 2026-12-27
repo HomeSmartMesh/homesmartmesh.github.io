@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadConfig } from "./lib/config.mjs";
 import { GooglePhotos } from "./lib/google.mjs";
-import { publish } from "./lib/publish.mjs";
+import { publish, removePhoto } from "./lib/publish.mjs";
 import { Store, UserError } from "./lib/store.mjs";
 
 const pageFolder = path.join(path.dirname(fileURLToPath(import.meta.url)), "page");
@@ -66,6 +66,7 @@ export function createPhotoServer(config) {
     if (project && hash && request.method === "POST") {
       const { action, fields } = await readJson(request);
       if (action === "rotate") return json(await store.rotate(project, hash, 90));
+      if (action === "remove") return json(await removePhoto(config, store, project, hash));
       return json(await store.change(project, hash, action, fields));
     }
     const [, uploadProject] = pathname.match(/^\/api\/projects\/([a-z0-9-]+)\/publish$/) ?? [];

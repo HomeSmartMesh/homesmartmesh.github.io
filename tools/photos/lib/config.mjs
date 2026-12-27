@@ -15,6 +15,9 @@ const defaults = {
   roles: ["hero", "result", "detail", "process", "parts", "diagram", "screenshot"],
   bucket: "projects-media",
   publicUrl: "https://cdn.projects-media.workers.dev",
+  // The website and its repository, to see whether a page still shows a photo.
+  site: "https://homesmartmesh.github.io/smart-home-projects",
+  repository: "../..",
   port: 4010,
 };
 
@@ -29,7 +32,7 @@ export function loadConfig() {
   if (!config.originals) {
     throw new Error("Copy photos.example.json to photos.local.json and set the folder with your originals.");
   }
-  for (const key of ["originals", "records", "work"]) {
+  for (const key of ["originals", "records", "work", "repository"]) {
     config[key] = path.resolve(toolFolder, config[key]);
   }
   const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY } = process.env;

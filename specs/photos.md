@@ -53,6 +53,8 @@ not uploaded yet.
 - **PHO-14** All published files can be made again from the originals and the records, so the storage
   can be replaced.
 - **PHO-15** Nothing is uploaded to public storage before the author confirms the preview.
+- **PHO-16** The author can remove a photo from a project, public or not. It leaves the list and the public storage and
+  doesn't come back by itself, and the original is kept. While the website shows a photo, it can't be removed.
 
 ## Picking photos
 
