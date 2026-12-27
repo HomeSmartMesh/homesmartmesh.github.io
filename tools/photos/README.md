@@ -41,7 +41,7 @@ Since 2026-12-26 the maintainer uses the page on the home server silent. **It is
 - After a code change, pull there and run `systemctl --user restart photo-page`.
 - Run the tests in a copy without `.env`, all together, because the command line test fails when run alone.
 
-Open on 2026-12-26: three Voronoi story photos wait for approval, the lamp shade photo is missing because its site blocks downloads, nobody has tried a real pick from Google Photos yet, and the branch `photo-blur` with a command that blurs a number plate or face is not merged.
+Open on 2026-12-26: the lamp shade photo of the Voronoi stories is missing because its site blocks downloads, nobody has tried a real pick from Google Photos yet, and the branch `photo-blur` with a command that blurs a number plate or face is not merged.
 
 ## Google Photos
 
