@@ -97,3 +97,140 @@
     - 720
   color: "#f8f8f8"
   preview: data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JZQC7ACHhgix9pQAA/tYq+LBLwn0P7hbPYjdw6iyMOX2wjYJ1qwc+B/AQEsodA2YGlm1e2ayofUwmT2NO2oramShC8md+muTAiTgA
+- id: home-automation/window-valve-contact-and-app
+  hash: 5efdb2bf2854e810
+  status: published
+  alt: "Four pictures side by side: an open window, a radiator valve showing OFF, a window contact, and an app with four rooms"
+  caption: "The whole rule in four pictures: an open window, the contact that notices it, the valve that goes off, and the web page"
+  role: hero
+  focus:
+    - 0.4
+    - 0.42
+  width: 2560
+  height: 1200
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#989898"
+  preview: data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAwAgCdASoQAAgAA4BaJYwC7AECwXb8WXRHQADMn4hrDrSRrzlO+Y7Wc7dDyU2YUXMIEaIGbuIxf1yKZ3uNictYT8c6MAAA
+- id: home-automation/valve-at-18
+  hash: 46f3ea8982cd2886
+  status: published
+  alt: White radiator with a round valve head whose display shows 18.0
+  caption: A Eurotronic Spirit valve set to 18 °C, on a radiator in 2019
+  role: detail
+  focus:
+    - 0.25
+    - 0.45
+  width: 4032
+  height: 1908
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#787878"
+  preview: data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAgAA4BaJQBYdhxJP90hBAAAyxqT84K1WPL0jaUgFlke2Cxfi99sFmSfdZ4aTsn1PRQC9gAAAA==
+  taken: 2019-09
+- id: home-automation/valve-off
+  hash: 4d5a5cf0acef7a84
+  status: published
+  alt: The same radiator valve, now with OFF on its display
+  caption: "The same valve a moment later: somebody opened a window"
+  role: result
+  focus:
+    - 0.25
+    - 0.45
+  width: 4032
+  height: 1908
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#585858"
+  preview: data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAAAQAgCdASoQAAgAA4BaJYwC7AD5PKYSuL0AAPJjAVr2yiYuJiCSHADL1OEmCygaKECIMUj1mtJwAAAA
+  taken: 2019-09
+- id: home-automation/window-contacts
+  hash: 8ac68e5b991ed161
+  status: published
+  alt: Two white window contacts, each with a small magnet beside it, on white window frames
+  caption: One contact for each window wing. The small magnet moves away when the window opens
+  role: detail
+  focus:
+    - 0.6
+    - 0.35
+  width: 4032
+  height: 1908
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#787878"
+  preview: data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACQAQCdASoQAAgAA4BaJaQAAhKBhTAA/n/n+lMfZ/QwUm8Ay+asHWn5CxphQAAA
+  taken: 2019-09
+- id: home-automation/buttons-and-sensors
+  hash: f28c29be1ad61111
+  status: published
+  alt: A white cube, a motion sensor, a round remote control, a flat wall switch and three small buttons on a grey table
+  caption: "Seven ways to tell a home something, all with batteries: a cube, a motion sensor, a remote control, a wall switch and buttons"
+  role: parts
+  focus:
+    - 0.5
+    - 0.5
+  width: 4032
+  height: 1908
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#686858"
+  preview: data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoQAAgAA4BaJZQCdAYtVqlRYiBAAP4RWZp164W0xJfQgvxoA/qoIaMzopiQeBhxHktxCIqXm99MjwAA
+  taken: 2021-04
+- id: home-automation/app-room-history
+  hash: 9b69851888fa3f90
+  status: published
+  alt: App screen with curves for humidity and temperature, a bar for heating demand and bars for a door and two windows
+  caption: One day in the living room, on one time axis, so cause and effect stand above each other
+  role: screenshot
+  focus:
+    - 0.5
+    - 0.5
+  width: 720
+  height: 920
+  widths:
+    - 480
+    - 720
+  color: "#e8f8f8"
+  preview: data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAACQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JaQAAXfT0MZoRI1IAAP7qmFAC6MGzA0W+g2Txm4PeSAAA
+- id: home-automation/app-health
+  hash: 4d83b684653e5b49
+  status: published
+  alt: App screen with a list of devices, the socket each one talks through, its link quality and the age of its values
+  caption: "Two ages for each device: the last message, and the oldest value. The bathroom valve spoke 11 minutes ago, but one value is 11 hours old"
+  role: screenshot
+  focus:
+    - 0.5
+    - 0.9
+  width: 720
+  height: 712
+  widths:
+    - 480
+    - 720
+  color: "#f8f8f8"
+  preview: data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAABwAQCdASoQABAAA4BaJaV2AAGIAAD+81/IVfGRU7lhKVrJ0/U03HXv7AAAAA==
+- id: home-automation/app-batteries
+  hash: 31a96c046481785b
+  status: published
+  alt: App screen with a light switch at 3 percent on top and valves and sensors between 95 and 100 percent below
+  caption: The weakest battery is on top, with its cell type. The switch still says 3%, one day after the change
+  role: screenshot
+  focus:
+    - 0.5
+    - 0.3
+  width: 720
+  height: 797
+  widths:
+    - 480
+    - 720
+  color: "#f8f8f8"
+  preview: data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAQAwCdASoQABIAPu1iqU2ppaOiMAgBMB2JaQAAetn2SeAA/vCBrf8ENxeO6XOycqBDqYAAAAA=

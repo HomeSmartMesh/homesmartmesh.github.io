@@ -85,3 +85,21 @@
     - 2560
   color: "#a8a8a8"
   preview: data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAgAA4BaJQBOja/gN7GUwAD+WIUBheiT3ez3wyA/id91Hpw3ghdr/h9OmxNvb5BVejRCLoAAAA==
+- id: thread-sensortag/battery-side-in-case
+  hash: 61a378a3e5d0ce93
+  status: published
+  alt: Round green circuit board with a battery holder in a white printed ring, between a red and a white lid
+  caption: The tag in a printed case, with a lid for each side. The red one has openings for the light and air sensors
+  role: parts
+  focus:
+    - 0.5
+    - 0.45
+  width: 4032
+  height: 1908
+  widths:
+    - 480
+    - 1280
+    - 2560
+  color: "#989898"
+  preview: data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAgAA4BaJYwC7AEDr/yAAADMnEUiJPXScXr5BJDz2DWu4+AA4JlJMonLT6liF9md5elSO0AAAA==
+  taken: 2021-06
