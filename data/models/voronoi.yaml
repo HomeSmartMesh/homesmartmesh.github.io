@@ -3,22 +3,22 @@
   view: [0.35, 1.3, 1.1]
   parts:
     - { file: cells_circle.stl, name: Disc, color: "#8f8670" }
-  download: { title: Download the STL file, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/cells_circle.stl" }
+  download: { title: Download STL, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/cells_circle.stl" }
 - id: pen-holder
   title: Pen holder
   view: [0.6, 0.95, 1.3]
   parts:
     - { file: fantasy_pen_holder.stl, name: Pen holder, color: "#b5683a" }
-  download: { title: Download the STL file, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/fantasy_pen_holder.stl" }
+  download: { title: Download STL, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/fantasy_pen_holder.stl" }
 - id: giraffe
   title: Giraffe
   view: [0.35, 1.3, 1.1]
   parts:
     - { file: girafe_round.stl, name: Giraffe, color: "#c98a3c" }
-  download: { title: Download the STL file, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/girafe_round.stl" }
+  download: { title: Download STL, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/girafe_round.stl" }
 - id: turtle
   title: Turtle
   view: [0.35, 1.3, 1.1]
   parts:
     - { file: trtl_flower.stl, name: Turtle, color: "#5f8a5a" }
-  download: { title: Download the STL file, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/trtl_flower.stl" }
+  download: { title: Download STL, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/trtl_flower.stl" }

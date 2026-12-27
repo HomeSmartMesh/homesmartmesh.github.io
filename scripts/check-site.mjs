@@ -36,9 +36,9 @@ for (const page of pages) {
         else if (!existsSync(target(path))) say(`broken link: ${link}`);
     }
 
-    // Only photos stay in the window: a click opens them large on the page.
+    // Photos stay in the window, because a click opens them large on the page. So do downloads, which leave the page as it is.
     for (const tag of html.match(/<a [^>]*href="https:[^>]*>/g) ?? []) {
-        if (!tag.includes('data-photo=') && !/ target="_blank" rel="noopener"/.test(tag)) say(`outside link without a new window: ${tag.slice(0, 120)}`);
+        if (!tag.includes('data-photo=') && !tag.includes(' data-download') && !/ target="_blank" rel="noopener"/.test(tag)) say(`outside link without a new window: ${tag.slice(0, 120)}`);
     }
 
     const scripts = all(/<script[^>]* src="([^"]+)"/g).map((path) => readFileSync(target(path), 'utf8')).join('')

@@ -15,4 +15,4 @@
     - { file: house.zip/railing blind lb.stl, name: Side railing, color: "#8a5a37", apart: [-40, 0, 60] }
     - { file: house.zip/gelander_screws.stl, name: Railing, color: "#8a5a37", apart: [0, 0, 60] }
     - { file: house.zip/gelander_no_screw.stl, name: Railing, color: "#8a5a37", apart: [0, 0, -60] }
-  download: { title: Download all STL files, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/house.zip" }
+  download: { title: Download STL files, url: "https://raw.githubusercontent.com/HomeSmartMesh/models/main/house.zip" }
