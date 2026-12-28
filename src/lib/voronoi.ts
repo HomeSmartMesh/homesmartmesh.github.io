@@ -33,14 +33,15 @@ function cut(shape: Point[], [px, py]: Point, [nx, ny]: Point): Point[] {
     });
 }
 
-/** One path per cell. Each edge moves inwards by half the gap, and the corners are rounded. */
-export function cells(seeds: Point[], gap: number): string[] {
-    const disc: Point[] = Array.from({length: 60}, (_, i) => {
-        const angle = (i / 60) * Math.PI * 2;
-        return [middle + Math.cos(angle) * (195 - gap / 2), middle + Math.sin(angle) * (195 - gap / 2)];
-    });
-    return seeds.map((seed) => {
-        let shape = disc;
+const disc = (gap: number): Point[] => Array.from({length: 60}, (_, i) => {
+    const angle = (i / 60) * Math.PI * 2;
+    return [middle + Math.cos(angle) * (195 - gap / 2), middle + Math.sin(angle) * (195 - gap / 2)];
+});
+
+/** One path per cell. Each edge moves inwards by half the gap, and the corners are rounded. The first `shown` seeds get a cell. */
+export function cells(seeds: Point[], gap: number, area = disc(gap), shown = seeds.length): string[] {
+    return seeds.slice(0, shown).map((seed) => {
+        let shape = area;
         for (const other of seeds) {
             const [dx, dy] = [other[0] - seed[0], other[1] - seed[1]];
             const far = Math.hypot(dx, dy);
@@ -53,4 +54,38 @@ export function cells(seeds: Point[], gap: number): string[] {
         return `M${half(shape.at(-1)!, shape[0])}` + shape.map((corner, i) =>
             `Q${corner[0].toFixed(1)} ${corner[1].toFixed(1)} ${half(corner, shape[(i + 1) % shape.length])}`).join('') + 'Z';
     });
+}
+
+const inside = ([x, y]: Point, outline: Point[]) => outline.reduce((is, [ax, ay], i) => {
+    const [bx, by] = outline[(i + 1) % outline.length];
+    return ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax ? !is : is;
+}, false);
+
+/** Cells that follow any outline, given by many points. Each seed has a hidden twin on the other side of the nearest edge. */
+export function fill(outline: Point[], count: number, gap: number, random = Math.random): string[] {
+    const [xs, ys] = [outline.map(([x]) => x), outline.map(([, y]) => y)];
+    const [left, right, top, bottom] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    const nearest = ([x, y]: Point) => outline.reduce((best, point) =>
+        Math.hypot(point[0] - x, point[1] - y) < Math.hypot(best[0] - x, best[1] - y) ? point : best);
+    const seeds: Point[] = [];
+    while (seeds.length < count) {
+        let best: Point | null = null;
+        let room = -1;
+        for (let n = 0; n < 40; n++) {
+            const point: Point = [left + random() * (right - left), top + random() * (bottom - top)];
+            if (!inside(point, outline)) continue;
+            const [ex, ey] = nearest(point);
+            const edge = Math.hypot(ex - point[0], ey - point[1]);
+            // Smaller cells near the edge, but no seed right on it.
+            const near = Math.min(...seeds.map(([x, y]) => Math.hypot(x - point[0], y - point[1])), 400) / (12 + Math.min(edge, 40));
+            if (edge > gap && near > room) [best, room] = [point, near];
+        }
+        if (best) seeds.push(best);
+    }
+    const twins = seeds.map((seed): Point => {
+        const [ex, ey] = nearest(seed);
+        return [2 * ex - seed[0], 2 * ey - seed[1]];
+    });
+    const area: Point[] = [[left, top], [right, top], [right, bottom], [left, bottom]];
+    return cells([...seeds, ...twins], gap, area, count);
 }

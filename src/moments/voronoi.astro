@@ -1,25 +1,57 @@
 ---
 import Moment from '../components/Moment.astro';
-import {cells, scatter} from '../lib/voronoi';
+import Out from '../components/Out.astro';
+import type {Project} from '../lib/db';
+import {cells, fill, scatter, type Point} from '../lib/voronoi';
 
-// The same first picture at every build.
+/** A small taste of the generator, and beside it the way to the real editor. */
+const {project} = Astro.props as {project: Project};
+const editor = project.links[0];
+
+// The same pictures at every build.
 let state = 7;
 const random = () => (state = (state * 16807) % 2147483647) / 2147483647;
 const first = cells(scatter(80, random), 7);
+
+/** Points along a chain of cubic curves: a start, then two handles and an end for each curve. */
+const along = ([start, ...rest]: Point[]) => Array.from({length: rest.length / 3}, (_, n) => {
+    const [a, b, c, d] = [n ? rest[n * 3 - 1] : start, ...rest.slice(n * 3, n * 3 + 3)];
+    const at = (t: number, i: 0 | 1) => (1 - t) ** 3 * a[i] + 3 * (1 - t) ** 2 * t * b[i] + 3 * (1 - t) * t * t * c[i] + t ** 3 * d[i];
+    return Array.from({length: 80}, (_, k): Point => [at(k / 80, 0), at(k / 80, 1)]);
+}).flat();
+const upper = fill(along([[9, -8], [40, -110], [150, -195], [232, -172], [275, -155], [250, -60], [200, -12], [150, 22], [60, 14], [9, -8]]), 74, 5, random);
+const lower = fill(along([[9, 6], [60, 26], [150, 22], [184, 52], [216, 90], [180, 172], [130, 186], [88, 190], [50, 110], [9, 6]]), 46, 5, random);
 ---
-<Moment title="Make your own cells">
-    <Fragment slot="text">
-        <p>Every cell holds the points that are closest to its seed. Move over the disc and one more seed follows you. Tap to leave it there.</p>
-    </Fragment>
-    <div id="cells">
-        <svg viewBox="0 0 400 400" role="img" aria-label="A disc filled with rounded cells">{first.map((d) => <path d={d} />)}</svg>
-        <form hidden>
-            <label>Number of cells<input type="range" name="count" min="8" max="160" value="80" /></label>
-            <label>Gap between them<input type="range" name="gap" min="0" max="20" step=".5" value="7" /></label>
-            <button type="button">New cells</button>
-        </form>
-    </div>
-</Moment>
+<div class="halves">
+    <Moment title="A small taste">
+        <Fragment slot="text">
+            <p>Every cell holds the points that are closest to its seed. Move over the disc and one more seed follows you. Tap to leave it there.</p>
+        </Fragment>
+        <div id="cells">
+            <svg viewBox="0 0 400 400" role="img" aria-label="A disc filled with rounded cells">{first.map((d) => <path d={d} />)}</svg>
+            <form hidden>
+                <label>Number of cells<input type="range" name="count" min="8" max="160" value="80" /></label>
+                <label>Gap between them<input type="range" name="gap" min="0" max="20" step=".5" value="7" /></label>
+                <button type="button">New cells</button>
+            </form>
+        </div>
+    </Moment>
+
+    <section class="banner">
+        <svg viewBox="-262 -196 524 390" aria-hidden="true">
+            <g id="wing"><g fill="#f08a3c">{upper.map((d) => <path d={d} />)}</g><g fill="#ffc83d">{lower.map((d) => <path d={d} />)}</g></g>
+            <use href="#wing" transform="scale(-1 1)" />
+            <path class="body" d="M0-34C9-34 8-14 7 6 6 40 4 70 0 84-4 70-6 40-7 6-8-14-9-34 0-34Z" />
+            <path class="feelers" d="M2-32C8-70 24-100 44-116M-2-32C-8-70-24-100-44-116" />
+        </svg>
+        <div>
+            <h2>Now make your own in the full editor</h2>
+            <p>Fill any outline with cells, let a picture decide where they get small, move them by hand, and take the result with you as SVG.</p>
+            <Out href={editor.url} title="Open the Voronoi editor" />
+            <small>Free, and runs in your browser</small>
+        </div>
+    </section>
+</div>
 
 <script>
     import {cells, scatter, type Point} from '../lib/voronoi';
@@ -66,11 +98,33 @@ const first = cells(scatter(80, random), 7);
 </script>
 
 <style>
-    #cells { display: grid; grid-template-columns: minmax(0, 34rem) minmax(0, 20rem); gap: var(--l); align-items: center; }
-    svg { width: 100%; cursor: crosshair; }
-    svg :global(path) { fill: light-dark(#8a4a25, #d08a5c); }
-    svg :global(.guest) { fill: light-dark(#1b62ba, #84b6f5); }
-    form { display: grid; gap: var(--m); justify-items: start; }
+    .halves { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .halves :global(.moment) { align-content: center; padding-right: var(--l); }
+    .halves :global(.moment .say) { grid-template-columns: 1fr; }
+    #cells { display: grid; gap: var(--m); max-width: 24rem; }
+    #cells svg { width: 100%; cursor: crosshair; }
+    #cells svg :global(path) { fill: light-dark(#8a4a25, #d08a5c); }
+    #cells svg :global(.guest) { fill: light-dark(#1b62ba, #84b6f5); }
+    form { display: grid; gap: var(--s); justify-items: start; }
     label { width: 100%; }
-    @media (max-width: 800px) { #cells { grid-template-columns: 1fr; gap: var(--m); } }
+
+    /* The whole banner is the link: the button's own area is stretched over it. */
+    .banner { position: relative; display: grid; align-content: center; justify-items: center; gap: var(--m); padding: var(--l) var(--edge) var(--l) var(--l); background: color-mix(in oklab, var(--accent) 45%, #0b0f14); color: #fff; }
+    .banner svg { width: 100%; max-width: 40rem; transition: transform var(--slow); }
+    .banner:hover svg { transform: scale(1.025); }
+    .banner .body { fill: #f3efe8; }
+    .banner .feelers { fill: none; stroke: #f3efe8; stroke-width: 2.5; stroke-linecap: round; }
+    .banner div { display: grid; justify-items: start; gap: 1rem; width: 100%; max-width: 40rem; }
+    .banner p { margin: 0; max-width: 34em; }
+    .banner div > :global(a) { position: static; margin-top: .4rem; padding: 1rem 1.5rem; border-radius: 6px; background: #ffc83d; color: #16181a; font-size: 1.2rem; font-weight: 650; line-height: 1.2; text-decoration: none; }
+    .banner div > :global(a)::after { content: ''; position: absolute; inset: 0; }
+    .banner:hover div > :global(a) { background: #ffd970; }
+    .banner div > :global(a:focus-visible) { outline-color: #fff; }
+    .banner small { font-size: var(--small); }
+
+    @media (max-width: 900px) {
+        .halves { grid-template-columns: minmax(0, 1fr); }
+        .halves :global(.moment) { padding-right: var(--edge); }
+        .banner { padding: var(--l) var(--edge); }
+    }
 </style>
