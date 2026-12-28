@@ -83,5 +83,8 @@ The site needs no keys. Only the photo tool does, and it runs on the home server
 - A page's own block can show any photo that is named in `more` of the project file. Then the full-screen view has it too.
 - `src/lib/uwb.ts` holds the arithmetic of the Indoor Positioning page. Its ranging formula and waits are those of `mesh_twr.cpp` in
   `nRFMesh/sdk-uwb-zephyr`, and its test values come from the old site. The two rooms in it are invented.
+- The butterfly on the Voronoi page is a design of the Voronoi editor. `scripts/make-butterfly.mjs` makes `data/voronoi-butterfly.json`: the link
+  of the editor's Copy link, and the drawing, both with the editor's own code. Run it again if the editor draws cells differently. A link
+  over 8000 characters is refused, so fewer cells or outline points are the way to change it.
 - `src/lib/play.ts` plays a short scene with Stop, Continue and Start again. The scene starts by itself once when it comes into
   view, unless the visitor asked for less motion.

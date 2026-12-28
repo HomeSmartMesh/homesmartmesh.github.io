@@ -1,26 +1,17 @@
 ---
 import Moment from '../components/Moment.astro';
 import Out from '../components/Out.astro';
-import type {Project} from '../lib/db';
-import {cells, fill, scatter, type Point} from '../lib/voronoi';
+import butterfly from '../../data/voronoi-butterfly.json';
+import {cells, scatter} from '../lib/voronoi';
 
-/** A small taste of the generator, and beside it the way to the real editor. */
-const {project} = Astro.props as {project: Project};
-const editor = project.links[0];
-
-// The same pictures at every build.
+/**
+ * A small taste of the generator, and beside it the way to the real editor. The butterfly is a design of that editor and its link
+ * opens exactly this one. Both are made by scripts/make-butterfly.mjs.
+ */
+// The same first picture at every build.
 let state = 7;
 const random = () => (state = (state * 16807) % 2147483647) / 2147483647;
 const first = cells(scatter(80, random), 7);
-
-/** Points along a chain of cubic curves: a start, then two handles and an end for each curve. */
-const along = ([start, ...rest]: Point[]) => Array.from({length: rest.length / 3}, (_, n) => {
-    const [a, b, c, d] = [n ? rest[n * 3 - 1] : start, ...rest.slice(n * 3, n * 3 + 3)];
-    const at = (t: number, i: 0 | 1) => (1 - t) ** 3 * a[i] + 3 * (1 - t) ** 2 * t * b[i] + 3 * (1 - t) * t * t * c[i] + t ** 3 * d[i];
-    return Array.from({length: 80}, (_, k): Point => [at(k / 80, 0), at(k / 80, 1)]);
-}).flat();
-const upper = fill(along([[9, -8], [40, -110], [150, -195], [232, -172], [275, -155], [250, -60], [200, -12], [150, 22], [60, 14], [9, -8]]), 74, 5, random);
-const lower = fill(along([[9, 6], [60, 26], [150, 22], [184, 52], [216, 90], [180, 172], [130, 186], [88, 190], [50, 110], [9, 6]]), 46, 5, random);
 ---
 <div class="halves">
     <Moment title="A small taste">
@@ -38,16 +29,15 @@ const lower = fill(along([[9, 6], [60, 26], [150, 22], [184, 52], [216, 90], [18
     </Moment>
 
     <section class="banner">
-        <svg viewBox="-262 -196 524 390" aria-hidden="true">
-            <g id="wing"><g fill="#f08a3c">{upper.map((d) => <path d={d} />)}</g><g fill="#ffc83d">{lower.map((d) => <path d={d} />)}</g></g>
-            <use href="#wing" transform="scale(-1 1)" />
-            <path class="body" d="M0-34C9-34 8-14 7 6 6 40 4 70 0 84-4 70-6 40-7 6-8-14-9-34 0-34Z" />
-            <path class="feelers" d="M2-32C8-70 24-100 44-116M-2-32C-8-70-24-100-44-116" />
+        <svg viewBox={`0 0 ${butterfly.size.join(' ')}`} aria-hidden="true">
+            <path d={butterfly.outline} fill={butterfly.frame} fill-rule="evenodd" />
+            <path id="wings" d={butterfly.cells} fill={butterfly.tint} fill-rule="evenodd" />
+            <use href="#wings" transform={`translate(${butterfly.size[0]}) scale(-1 1)`} />
         </svg>
         <div>
             <h2>Now make your own in the full editor</h2>
             <p>Fill any outline with cells, let a picture decide where they get small, move them by hand, and take the result with you as SVG.</p>
-            <Out href={editor.url} title="Open the Voronoi editor" />
+            <Out href={butterfly.link} title="Open this butterfly in the editor" />
             <small>Free, and runs in your browser</small>
         </div>
     </section>
@@ -98,10 +88,10 @@ const lower = fill(along([[9, 6], [60, 26], [150, 22], [184, 52], [216, 90], [18
 </script>
 
 <style>
-    .halves { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .halves { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); }
     .halves :global(.moment) { align-content: center; padding-right: var(--l); }
     .halves :global(.moment .say) { grid-template-columns: 1fr; }
-    #cells { display: grid; gap: var(--m); max-width: 24rem; }
+    #cells { display: grid; gap: var(--m); max-width: 27rem; }
     #cells svg { width: 100%; cursor: crosshair; }
     #cells svg :global(path) { fill: light-dark(#8a4a25, #d08a5c); }
     #cells svg :global(.guest) { fill: light-dark(#1b62ba, #84b6f5); }
@@ -109,12 +99,10 @@ const lower = fill(along([[9, 6], [60, 26], [150, 22], [184, 52], [216, 90], [18
     label { width: 100%; }
 
     /* The whole banner is the link: the button's own area is stretched over it. */
-    .banner { position: relative; display: grid; align-content: center; justify-items: center; gap: var(--m); padding: var(--l) var(--edge) var(--l) var(--l); background: color-mix(in oklab, var(--accent) 45%, #0b0f14); color: #fff; }
-    .banner svg { width: 100%; max-width: 40rem; transition: transform var(--slow); }
+    .banner { position: relative; display: grid; align-content: center; justify-items: center; gap: var(--m); padding: var(--l) var(--edge) var(--l) var(--l); background: var(--accent); color: var(--on-accent); }
+    .banner svg { width: 100%; max-width: 24rem; transition: transform var(--slow); }
     .banner:hover svg { transform: scale(1.025); }
-    .banner .body { fill: #f3efe8; }
-    .banner .feelers { fill: none; stroke: #f3efe8; stroke-width: 2.5; stroke-linecap: round; }
-    .banner div { display: grid; justify-items: start; gap: 1rem; width: 100%; max-width: 40rem; }
+    .banner div { display: grid; justify-items: start; gap: 1rem; width: 100%; max-width: 24rem; }
     .banner p { margin: 0; max-width: 34em; }
     .banner div > :global(a) { position: static; margin-top: .4rem; padding: 1rem 1.5rem; border-radius: 6px; background: #ffc83d; color: #16181a; font-size: 1.2rem; font-weight: 650; line-height: 1.2; text-decoration: none; }
     .banner div > :global(a)::after { content: ''; position: absolute; inset: 0; }
