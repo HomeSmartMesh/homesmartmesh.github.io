@@ -31,6 +31,7 @@ The maintainer changes computers and agents. The next one must be able to contin
 
 - Knowledge, decisions, plans and instructions are Markdown files in this repository. Larger or private files are in
   the maintainer's Google Drive. An agent's own memory is never the only place for something worth keeping.
+- Merge what an agent learns into this repository's own documentation and knowledge, in the same change. Do not keep it in separate memory files of an agent. They are hard to maintain, and other computers and agents do not see them.
 - Write no path, tool or setting that only one computer has into a shared file, unless the text names that computer.
 - Generated tests, pictures for checking and other throwaway files go into `.cache/`, which git ignores. Anyone may
   delete that folder at any time, so nothing in it may be needed.
