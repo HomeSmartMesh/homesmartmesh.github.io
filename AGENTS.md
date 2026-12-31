@@ -14,6 +14,7 @@
   `src/moments/<id>.after.astro` comes after the photos. Measured curves use `Chart`, results in the open use `Numbers`.
 - A 3D model is an entry in `data/models/<project>.yaml`. Then run `npm run models`, which makes its file and picture. See
   [3D viewer](docs/3d-viewer.md).
+- An example for a gallery is an entry in `data/galleries/<project>.yaml`. See [gallery](docs/gallery.md).
 - Use a photo by its id through `Picture` or `Shot`. The build refuses photos that are not published.
 - Make links with `href()` from `src/site.ts`, so that the base in `astro.config.mjs` stays the only place that knows the path.
 - Run `npm run check` before a push to `main`. A push to `main` deploys the site.

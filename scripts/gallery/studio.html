@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- Draws one picture of a design with the editor's own code. Served by make-gallery.mjs inside a copy of the editor. -->
+<meta charset="utf-8">
+<style>body{margin:0}canvas{display:block;width:1000px;height:750px}</style>
+<canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"./3d/three/three.module.min.js","./3d/three/three.core.js":"./3d/three/three.core.min.js"}}</script>
+<script type="module">
+import {check, colour, edit, frameColour, fromLibrary, fromLink, libraryLink, toLink, work} from './app/design.js';
+import {read} from './app/library.js';
+import {toSvg} from './engine/index.js';
+import {design as ready, READY} from './3d/ready.js';
+import {makeViewer} from './3d/viewer.js';
+
+const canvas = document.getElementById('c'), viewer = makeViewer(canvas), worker = new Worker('./3d/worker.js', {type: 'module'});
+let no = 0;
+const mesh = (design) => new Promise((done, fail) => {
+    const mine = ++no;
+    const hear = ({data}) => { if (data.no !== mine) return; worker.removeEventListener('message', hear); data.error ? fail(new Error(data.error)) : done(data); };
+    worker.addEventListener('message', hear);
+    worker.postMessage({no: mine, job: 'other', design, dark: false});
+});
+async function open(source) {
+    const [kind, id] = source.split(':');
+    if (kind === '3d') return {design: await ready(id), look: READY.find((one) => one.id === id).look};
+    if (kind === '2d') return {design: fromLibrary(await read(id), id)};
+    if (source === 'new') return {design: check({v: 2})};
+    const text = source.split('#d=')[1], library = libraryLink(text);
+    const design = library ? fromLibrary(await read(library.ref), library.ref, library.set) : fromLink(text);
+    if (!design) throw new Error('This link holds no design');
+    return {design};
+}
+/** patch: other settings of the drawing, solid: of the relief and form. look: from where, how far around and how high */
+window.shoot = async (source, {patch = {}, solid, look, flat} = {}) => {
+    const found = await open(source);
+    const design = Object.keys(patch).length || solid ? edit(found.design, {...patch, ...(solid ? {solid: {...found.design.solid, ...solid}} : {})}) : found.design;
+    const about = {link: toLink(design), size: [design.w, design.h], solid: Boolean(design.solid)};
+    if (!design.solid || flat) return {...about, svg: toSvg(work(design), {w: design.w, h: design.h, look: design.look, colour: colour(design), frame: frameColour(design)})};
+    const shape = await mesh(check(design));
+    viewer.size();
+    viewer.show(shape);
+    viewer.look(look ?? found.look ?? 'start');
+    viewer.picture();
+    return {...about, png: canvas.toDataURL('image/png').split(',')[1]};
+};
+window.ready = true;
+</script>

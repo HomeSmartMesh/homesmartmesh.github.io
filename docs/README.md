@@ -10,6 +10,7 @@ These pages explain the proposed functions with diagrams. They are a basis for d
 | [Content](content.md) | Which projects and photos do we show first? |
 | [Photos](photos.md) | How does a photo get from the camera to the gallery? |
 | [3D viewer](3d-viewer.md) | How are printable models shown? |
+| [Gallery](gallery.md) | How does an example get into a gallery? |
 | [Site and repositories](site-and-repositories.md) | What belongs here, and what in electro-context and the project repositories? |
 | [UI mocks](ui-mocks.md) | What could all of this look like? |
 | [Working notes](working-notes.md) | How does work go on, on any computer and with any agent? |

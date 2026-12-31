@@ -1,6 +1,6 @@
 id: voronoi
 title: Voronoi Shapes
-line: Random cells from the browser, ready for the 3D printer.
+line: Draw with cells in the browser, pull the drawing up into 3D, and print it or cut it.
 domain: [3d-printing]
 status: in-use
 today: "The most popular project here, with 275 stars on GitHub in December 2026."
@@ -11,7 +11,8 @@ from: 2020
 topics: [web-app, 3d-printing]
 cover: cells-circle
 facts:
-  - { label: Generator, value: "Runs in the browser and exports SVG" }
+  - { label: Generator, value: "Runs in the browser, free and without an account" }
+  - { label: Files, value: "SVG and DXF for cutting, STL for 3D printing" }
   - { label: Cells, value: "Straight or rounded, with a gap of any size" }
 stories:
   intro: "People write to say thank you, and some even offer money."
@@ -39,6 +40,9 @@ details:
   - title: What the editor can do
     table:
       - [Shape, "Fills any outline that comes as an SVG path"]
+      - [Patterns, "Rules from nature, such as giraffe, basalt or honeycomb, place the cells in any shape"]
+      - [Ready designs, "More than 30 in 2D and 20 in 3D. Each one can be changed afterwards"]
+      - [3D, "Bars, blocks, pebbles, facets or hollows, flat or bent into a bowl, a dome, an arch, a fold or a wave"]
       - [Density, "Drop a grey picture on the page. Dark areas get more and smaller cells"]
       - [By hand, "Cells can be moved, added and removed"]
       - [Again and again, "The points can be saved as a small file and dropped back on the page later"]
@@ -50,4 +54,5 @@ details:
       - "The cells are not scaled down. Each edge moves inwards, parallel to where it was. When an edge gets too short it disappears, so a cell can lose a corner on the way."
 links:
   - { title: Open the full editor, url: "https://voronoi-editor.web.app/" }
+  - { title: Open the 3D page, url: "https://websvg.github.io/voronoi/3d/" }
   - { title: Source code, url: "https://github.com/WebSVG/voronoi" }

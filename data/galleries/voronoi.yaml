@@ -1,0 +1,34 @@
+# The gallery at the end of the Voronoi page, in this order. How to add one: docs/gallery.md
+# design: `3d:<id>` is a ready design in 3D, `2d:<ref>` a ready design of the editor, and a link of its Copy link button works too.
+# photo: a published photo of this project. Then nothing has to be made.
+# back: the colour behind the picture. big: twice as wide and high.
+- { id: lotus, title: Lotus, design: "3d:lotus", back: "#3a1a33", big: true, text: "A flat mandala, opened. Each cell is a petal that points outwards. For the table, around a small LED light." }
+- { id: dragonfly, title: Dragonfly, design: "2d:A02", back: "#d5ecee", text: "Real wings are very close to Voronoi cells. Harvard researchers could reproduce the small veins with them." }
+- { id: cells-circle, title: Disc of cells, photo: cells-circle, text: "A printed disc, small cells at the edge and large ones in the middle." }
+- { id: causeway, title: Giant’s Causeway, design: "3d:causeway", back: "#cfe0e2", text: "On the coast of Northern Ireland, lava cooled into about 40,000 columns. Low ones stand in the sea, high ones carry grass." }
+- { id: rose-window, title: Church window, design: "2d:H08b", back: "#efe7d6", text: "Stained glass has the same parts as this editor: coloured pieces and dark bars." }
+- { id: whirl-bowl, title: Whirl bowl, design: "3d:bowl", back: "#f6c9a4", text: "A flat vortex, pulled up at the rim. The spiral arms become the ribs of a bowl for fruit or keys." }
+- { id: hard-drive-rack, title: A rack for hard drives, photo: story-hard-drive-rack, text: "Built by the GitHub user thenickdude, with a side panel from the editor." }
+- { id: sunflower, title: Sunflower in bloom, design: "3d:sunflower", back: "#bcd9ee", big: true, text: "Each seed turns by the golden angle, about 137.5 degrees. The spirals are not drawn. They appear by themselves." }
+- { id: owl, title: Owl, design: "2d:A04", back: "#e9e2d4", text: "Two open eyes with rings of cells around them. As a night light, with a warm lamp behind the eyes." }
+- { id: sweep, title: Colour wheel, design: "3d:sweep", back: "#ece7f3", text: "Columns climb once around, from a warm morning to a deep night, and fall back in one step." }
+- { id: butterfly-flight, title: Butterfly in flight, design: "3d:butterfly", back: "#cfe6d8", text: "The same butterfly as in 2D, but its wings are lifted. It has just landed on the wall." }
+- { id: skull, title: Skull, design: "2d:H11", back: "#d9d2ea", text: "Bone inside looks like this pattern, with solid lines where the load goes." }
+- { id: nautilus, title: Nautilus, design: "3d:nautilus", back: "#bfe0e6", text: "The animal builds a larger chamber as it grows. Each chamber is one rounded cell." }
+- { id: fish, title: Fish with real scales, design: "3d:fish", back: "#bfe3ea", text: "Every scale is a small roof. Stroke it one way and it is smooth, the other way it is rough." }
+- { id: vortex, title: Vortex, design: "2d:I02", back: "#f3e3cf", text: "It looks as if it moves, but nothing does. As a speaker cover or a table top." }
+- { id: tree, title: Tree, design: "2d:P06", back: "#dcebf0", text: "A family tree with names, or a stand for jewellery." }
+- { id: moon, title: Moon with craters, design: "3d:moon", back: "#25304d", text: "Real craters. Light from the side draws every hollow." }
+- { id: stag, title: Stag, design: "2d:A06", back: "#dfe8d8", text: "A trophy that no animal paid for. The cells climb up to the last tip of the antlers." }
+- { id: giraffe-tray, title: Giraffe tray, design: "3d:tray", back: "#c7dcc4", text: "One of the best known cell patterns in nature is the floor of a tray, with an edge that keeps things in." }
+- { id: eye, title: Eye, design: "2d:I06", back: "#ece4da", text: "An iris is made of fine fibres around a dark hole. No two people have the same one." }
+- { id: mask, title: Curved skull mask, design: "3d:mask", back: "#4a2230", text: "The flat skull, arched like a face. Light falls through and throws a second one on the wall." }
+- { id: honeycomb, title: Honeycomb skyline, design: "3d:sound", back: "#d8e4ea", text: "Blocks of many heights, like the wooden panels in music rooms." }
+- { id: clock, title: Wall clock, design: "2d:H04", back: "#f2dfe0", text: "300 mm wide, with a hole for the movement. The hours are not printed, they are part of the pattern." }
+- { id: turtle, title: Sea turtle, design: "3d:turtle", back: "#f4e2b8", text: "High, round plates on the back, flat small ones on the flippers." }
+- { id: guitar, title: Guitar, design: "2d:H12", back: "#dfe5d2", text: "The body follows the same soft curves that people like in furniture. A wall piece for a music room." }
+- { id: heart, title: Cushion heart, design: "3d:heart", back: "#f7dcdc", text: "Filled like a cushion, it is something to hold." }
+- { id: dunes, title: Dunes in the wind, design: "3d:dunes", back: "#cfe1ee", text: "The lines of the dunes flow, and the sheet flows with them." }
+- { id: ginkgo, title: Ginkgo leaf, design: "2d:P03", back: "#dbe7ef", text: "The veins of the leaf open like a fan. For earrings or a pendant." }
+- { id: pen-holder, title: Slanted pen holder, design: "3d:pens", back: "#f5d9c0", text: "Cells seen from the side are tubes. Cut the bundle at a slant, and there is a place for clips and for pens." }
+- { id: cat, title: Standing cat, design: "3d:cat", back: "#d3e3e8", text: "Cut thick, it stands on its own foot, and you see through it." }

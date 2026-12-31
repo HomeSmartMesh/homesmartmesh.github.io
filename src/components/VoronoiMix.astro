@@ -1,0 +1,39 @@
+---
+import {href} from '../site';
+/** One drawing with every relief in every form, as a table of pictures made by scripts/make-gallery.mjs. */
+const reliefs = [['raised', 'Bars'], ['skyline', 'Blocks'], ['pebbles', 'Pebbles'], ['facets', 'Facets']];
+const forms = [['flat', 'Flat'], ['bowl', 'Bowl'], ['wave', 'Wave'], ['arch', 'Arch']];
+---
+<section>
+    <div class="say">
+        <h2>One drawing, sixteen objects</h2>
+        <p>All of these are the same round drawing with 52 cells. Choose what a cell becomes, then choose how the sheet bends. Every relief goes with every form, and also with your own outline.</p>
+    </div>
+    <table>
+        <thead><tr><td></td>{forms.map(([, title]) => <th scope="col">{title}</th>)}</tr></thead>
+        <tbody>{reliefs.map(([relief, title]) => (
+            <tr><th scope="row"><span>{title}</span></th>{forms.map(([form, bent]) => <td><img src={href(`voronoi/mix/${relief}-${form}.webp`)} alt={`${title}, ${bent.toLowerCase()}`} width="440" height="330" loading="lazy" decoding="async" /></td>)}</tr>
+        ))}</tbody>
+    </table>
+</section>
+
+<style>
+    section { padding: var(--l) var(--edge); background: #efe9dc; color: #1c1a16; }
+    .say { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem var(--l); margin-bottom: var(--m); }
+    p { margin: 0; max-width: 34em; }
+    table { width: 100%; max-width: 78rem; margin: 0 auto; border-collapse: collapse; table-layout: fixed; }
+    thead td, tbody th { width: 6.5rem; }
+    th { font-size: var(--title-3); font-weight: 550; }
+    tbody th { text-align: left; }
+    td { padding: clamp(.2rem, 1vw, .9rem); }
+    td img { width: 100%; height: auto; }
+    @media (max-width: 900px) { .say { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) {
+        section { padding-inline: .75rem; }
+        .say { padding-inline: calc(var(--edge) - .75rem); }
+        thead td, tbody th { width: 1.6rem; }
+        th { font-size: var(--small); }
+        tbody span { writing-mode: vertical-rl; transform: rotate(180deg); }
+        tbody th { vertical-align: middle; }
+    }
+</style>

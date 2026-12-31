@@ -3,6 +3,7 @@ import {coverOf, photosOf, type Photo, type Project} from '../lib/db';
 import {modelsOf} from '../lib/models';
 import Details from './Details.astro';
 import Facts from './Facts.astro';
+import Gallery from './Gallery.astro';
 import Go from './Go.astro';
 import Lightbox from './Lightbox.astro';
 import Links from './Links.astro';
@@ -92,6 +93,8 @@ const calm = project.level === 'small' || !cover || shape(cover) < 1.3;
     {models.length > 0 && <Models models={models} />}
 
     <Stories project={project} />
+
+    <Gallery project={project} />
 
     {(project.details.length > 0 || !calm) && (
         <div class="build">

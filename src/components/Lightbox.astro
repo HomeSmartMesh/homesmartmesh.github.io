@@ -2,10 +2,14 @@
 import type {Photo} from '../lib/db';
 import Picture from './Picture.astro';
 
-/** Full-screen view for all photos of a page. Without JavaScript, a photo link opens the picture itself. */
-const {photos} = Astro.props as {photos: Photo[]};
+/**
+ * Full-screen view for all photos of a page. Without JavaScript, a photo link opens the picture itself. A page can have a second one with
+ * its own name and its own figures in the slot, opened by links with `data-in`. With `play` it can go on by itself.
+ */
+interface Props { photos?: Photo[]; name?: string; label?: string; play?: boolean }
+const {photos = [], name = 'photo', label = 'Photos', play = false} = Astro.props;
 ---
-<dialog id="lightbox" aria-label="Photos">
+<dialog id={`lightbox-${name}`} class="lightbox" data-group={name} aria-label={label}>
     <div class="film" tabindex="-1">
         {photos.map((photo) => (
             <figure data-name={photo.id.split('/')[1]}>
@@ -13,9 +17,11 @@ const {photos} = Astro.props as {photos: Photo[]};
                 <figcaption>{photo.caption}</figcaption>
             </figure>
         ))}
+        <slot />
     </div>
     <div class="bar">
         <span class="place" role="status"></span>
+        {play && <button type="button" class="run" aria-pressed="false">Play</button>}
         <button type="button" data-step="-1">Previous</button>
         <button type="button" data-step="1">Next</button>
         <button type="button" class="close">Close</button>
@@ -23,83 +29,103 @@ const {photos} = Astro.props as {photos: Photo[]};
 </dialog>
 
 <script>
-    const dialog = document.querySelector<HTMLDialogElement>('#lightbox')!;
-    const film = dialog.querySelector<HTMLElement>('.film')!;
-    const frames = [...film.querySelectorAll<HTMLElement>('figure')];
-    const steps = [...dialog.querySelectorAll<HTMLButtonElement>('[data-step]')];
-    const place = dialog.querySelector('.place')!;
-    let at = 0;
+    for (const dialog of document.querySelectorAll<HTMLDialogElement>('dialog.lightbox')) {
+        const film = dialog.querySelector<HTMLElement>('.film')!;
+        const every = [...film.querySelectorAll<HTMLElement>('figure')];
+        const group = dialog.dataset.group!;
+        // Only what is not hidden by a filter.
+        let frames = every;
+        const run = dialog.querySelector<HTMLButtonElement>('.run');
+        let timer = 0;
+        const steps = [...dialog.querySelectorAll<HTMLButtonElement>('[data-step]')];
+        const place = dialog.querySelector('.place')!;
+        let at = 0;
 
-    const named = () => frames.findIndex(({dataset}) => location.hash === `#photo-${dataset.name}`);
+        const named = () => frames.findIndex(({dataset}) => location.hash === `#${group}-${dataset.name}`);
 
-    function mark(index: number) {
-        at = index;
-        place.textContent = `${at + 1} of ${frames.length}`;
-        steps[0].disabled = at === 0;
-        steps[1].disabled = at === frames.length - 1;
-        history.replaceState(history.state, '', `#photo-${frames[at].dataset.name}`);
-    }
-    function go(index: number, behavior: ScrollBehavior = 'smooth') {
-        if (index < 0 || index >= frames.length) return;
-        film.scrollTo({left: index * film.clientWidth, behavior});
-    }
-    function open(index: number) {
-        if (!dialog.open) dialog.showModal();
-        document.documentElement.style.overflow = 'hidden';
-        go(index, 'instant');
-        mark(index);
-    }
-
-    // Swiping, buttons and keys all just scroll the film; the rest follows from where it stands.
-    film.onscroll = () => {
-        const index = Math.round(film.scrollLeft / film.clientWidth);
-        if (dialog.open && index !== at && frames[index]) mark(index);
-    };
-    addEventListener('resize', () => dialog.open && go(at, 'instant'));
-    steps.forEach((button) => (button.onclick = () => go(at + Number(button.dataset.step))));
-    dialog.querySelector<HTMLButtonElement>('.close')!.onclick = () => dialog.close();
-    dialog.onkeydown = (event) => {
-        const step = {ArrowLeft: -1, ArrowRight: 1}[event.key];
-        if (!step) return;
-        event.preventDefault();
-        go(at + step);
-    };
-    // The back button closes the photo, and closing the photo goes back.
-    dialog.onclose = () => {
-        document.documentElement.style.overflow = '';
-        if (history.state?.photo) history.back();
-        else history.replaceState(null, '', location.pathname + location.search);
-    };
-    addEventListener('popstate', () => {
-        const index = named();
-        if (index >= 0) open(index);
-        else if (dialog.open) {
-            history.replaceState(null, '');
-            dialog.close();
+        function mark(index: number) {
+            at = index;
+            place.textContent = `${at + 1} of ${frames.length}`;
+            steps[0].disabled = at === 0;
+            steps[1].disabled = at === frames.length - 1;
+            history.replaceState(history.state, '', `#${group}-${frames[at].dataset.name}`);
         }
-    });
-    for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-photo]')) {
-        link.onclick = (event) => {
-            if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-            event.preventDefault();
-            history.pushState({photo: true}, '', `#photo-${link.dataset.photo}`);
-            open(named());
+        function go(index: number, behavior: ScrollBehavior = 'smooth') {
+            if (index < 0 || index >= frames.length) return;
+            film.scrollTo({left: index * film.clientWidth, behavior});
+        }
+        function play(on: boolean) {
+            clearInterval(timer);
+            if (on) timer = window.setInterval(() => at < frames.length - 1 ? go(at + 1) : go(0, 'instant'), 4500);
+            run?.setAttribute('aria-pressed', String(on));
+            if (run) run.textContent = on ? 'Pause' : 'Play';
+        }
+        if (run) run.onclick = () => play(run.getAttribute('aria-pressed') !== 'true');
+        function open(index: number) {
+            if (!dialog.open) dialog.showModal();
+            document.documentElement.style.overflow = 'hidden';
+            go(index, 'instant');
+            mark(index);
+        }
+
+        // Swiping, buttons and keys all just scroll the film; the rest follows from where it stands.
+        film.onscroll = () => {
+            const index = Math.round(film.scrollLeft / film.clientWidth);
+            if (dialog.open && index !== at && frames[index]) mark(index);
         };
+        addEventListener('resize', () => dialog.open && go(at, 'instant'));
+        steps.forEach((button) => (button.onclick = () => { play(false); go(at + Number(button.dataset.step)); }));
+        film.addEventListener('pointerdown', () => play(false));
+        dialog.querySelector<HTMLButtonElement>('.close')!.onclick = () => dialog.close();
+        dialog.onkeydown = (event) => {
+            const step = {ArrowLeft: -1, ArrowRight: 1}[event.key];
+            if (!step) return;
+            event.preventDefault();
+            play(false);
+            go(at + step);
+        };
+        // The back button closes the photo, and closing the photo goes back.
+        dialog.onclose = () => {
+            play(false);
+            document.documentElement.style.overflow = '';
+            if (history.state?.photo === group) history.back();
+            else history.replaceState(null, '', location.pathname + location.search);
+        };
+        addEventListener('popstate', () => {
+            const index = named();
+            if (index >= 0) open(index);
+            else if (dialog.open) {
+                history.replaceState(null, '');
+                dialog.close();
+            }
+        });
+        for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-photo]')) {
+            if ((link.dataset.in ?? 'photo') !== group) continue;
+            link.onclick = (event) => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+                event.preventDefault();
+                frames = every.filter((frame) => !frame.hidden);
+                history.pushState({photo: group}, '', `#${group}-${link.dataset.photo}`);
+                open(named());
+            };
+        }
+        if (named() >= 0) open(named());
     }
-    if (named() >= 0) open(named());
 </script>
 
 <style>
     dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0c0d0e; color: #f3f3f0; }
     dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+    .film > :global([hidden]) { display: none; }
     .film { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; outline: 0; }
-    figure { flex: 0 0 100%; margin: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; scroll-snap-align: center; scroll-snap-stop: always; }
-    figure :global(img) { width: 100%; height: 100%; object-fit: contain; background: none !important; }
-    figcaption { padding: .9rem var(--edge) .2rem; text-align: center; text-wrap: balance; }
+    .film > :global(figure) { flex: 0 0 100%; margin: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; scroll-snap-align: center; scroll-snap-stop: always; }
+    .film > :global(figure > img) { width: 100%; height: 100%; object-fit: contain; background: none !important; }
+    .film :global(figcaption) { padding: .9rem var(--edge) .2rem; text-align: center; text-wrap: balance; }
     .bar { display: flex; align-items: center; gap: .5rem; padding: .5rem var(--edge) 1rem; }
     .place { margin-right: auto; font-size: var(--small); }
     button { background: none; border: 1.5px solid #ffffff70; border-radius: 4px; padding: .6rem .95rem; }
     button:hover { background: #ffffff1c; }
     button:disabled { opacity: .35; cursor: default; }
     :focus-visible { outline-color: #ffc83d; }
+    @media (max-width: 480px) { .bar { gap: .35rem; } button { padding: .6rem .6rem; font-size: var(--small); } }
 </style>

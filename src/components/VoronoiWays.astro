@@ -1,0 +1,58 @@
+---
+import {href} from '../site';
+import Out from './Out.astro';
+/** The idea behind the editor in three sketches. Only the first one can be used. The trials are pictures from tests outside the editor. */
+const ways = [
+    {id: 'height', title: 'Height', works: true, back: '#fbe0c8', line: 'Each cell of a flat drawing gets a height.', text: 'The seeds lie on a sheet. A city skyline, a sunflower or a tray grows out of it.',
+        alt: 'Sketch: a plate of cells that rise like blocks towards the middle', pictures: [['galleries/voronoi/causeway-small.webp', 'Blocks like basalt columns'], ['galleries/voronoi/turtle-small.webp', 'A turtle with raised plates']]},
+    {id: 'skin', title: 'Skin', back: '#cfe8e4', line: 'The cells wrap around an object.', text: 'The seeds sit on the surface. Cut the cells out and a vase becomes a net, and a lamp throws its pattern on the wall.',
+        alt: 'Sketch: a ball whose surface is divided into cells', pictures: [['voronoi/trial-lamp.webp', 'Trial of a lamp shade with open cells'], ['voronoi/trial-vase.webp', 'Trial of a vase as a net of cells']]},
+    {id: 'foam', title: 'Foam', back: '#f9d3dc', line: 'The cells fill the space itself.', text: 'The seeds float inside, like bubbles. Keep only the edges and it is a sponge, or pull the cells apart into loose stones.',
+        alt: 'Sketch: a cube that is filled with cells', pictures: [['voronoi/trial-foam.webp', 'Trial of an open foam made of rods'], ['voronoi/trial-stones.webp', 'Trial of a cube made of loose stones']]},
+];
+---
+<section>
+    <div class="head">
+        <h2>Three ways into the third dimension</h2>
+        <p>It always starts with scattered points, the seeds. Everything closer to one seed than to all others is its cell. What changes is where the seeds are.</p>
+    </div>
+    <ol>
+        {ways.map(({id, title, works, back, line, text, alt, pictures}) => (
+            <li style={`--back:${back}`}>
+                <img class="sketch" src={href(`voronoi/${id}.svg`)} alt={alt} width="240" height="200" loading="lazy" decoding="async" />
+                <h3>{title}</h3>
+                <p class="line">{line}</p>
+                <p>{text}</p>
+                <p class:list={['state', {works}]}>{works ? <Fragment>Works today. <Out href="https://websvg.github.io/voronoi/3d/" title="Try it" /></Fragment> : 'An idea for later, not in the editor yet'}</p>
+                <div class:list={['pictures', {trial: !works}]}>{pictures.map(([file, say]) => <img src={href(file)} alt={say} width="640" height="560" loading="lazy" decoding="async" />)}</div>
+                <small>{works ? 'Drawn by the editor' : 'First trials on the computer'}</small>
+            </li>
+        ))}
+    </ol>
+</section>
+
+<style>
+    section { padding: var(--l) 0 0; }
+    .head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem var(--l); padding: 0 var(--edge) var(--m); }
+    .head p { margin: 0; max-width: 34em; }
+    ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    li { display: grid; grid-template-rows: subgrid; grid-row: span 7; gap: .6rem; padding: var(--m) clamp(1rem, 2.5vw, 2.5rem) var(--m); background: var(--back); color: #221a24; }
+    .sketch { width: 100%; height: clamp(11rem, 20vw, 17rem); object-fit: contain; margin-bottom: .75rem; }
+    h3 { font-size: clamp(1.75rem, 2.6vw, 2.4rem); }
+    li p { margin: 0; }
+    .line { font-size: 1.2rem; font-weight: 600; line-height: 1.35; }
+    .state { justify-self: start; align-self: end; margin-top: .4rem; padding: .3rem .7rem; border: 1.5px dashed #221a24; border-radius: 4px; font-size: var(--small); font-weight: 600; }
+    .works { border-style: solid; background: #221a24; color: #fff; }
+    .works :global(a) { color: #ffc83d; }
+    .pictures { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: .75rem; }
+    .pictures img { width: 100%; height: auto; aspect-ratio: 8 / 7; object-fit: contain; background: #ffffff80; padding: 6%; }
+    .trial img { object-fit: cover; background: none; padding: 0; }
+    small { font-size: var(--small); }
+    @media (max-width: 900px) {
+        .head, ol { grid-template-columns: minmax(0, 1fr); }
+        li { display: block; padding: var(--m) var(--edge) var(--l); }
+        li > * + * { margin-top: .6rem; }
+        .state { display: inline-block; }
+        .pictures { margin-top: 1rem; }
+    }
+</style>

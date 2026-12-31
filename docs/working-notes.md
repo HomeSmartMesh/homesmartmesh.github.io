@@ -88,5 +88,9 @@ The site needs no keys. Only the photo tool does, and it runs on the home server
   over 8000 characters is refused, so fewer cells or outline points are the way to change it. Its upper wings are orange and the lower ones yellow,
   a colour for each part of the outline. voronoi-editor.web.app of 31 December 2026 does not know that yet, so the script orders
   the cells such that it shows the same colours there. Once that site has the colours for parts, `likeBefore` can go.
+- The blocks `VoronoiRaise`, `VoronoiMix` and the gallery show pictures from `scripts/make-gallery.mjs`, drawn by the editor's own code of commit
+  `61ca289`. `public/voronoi/height.svg`, `skin.svg`, `foam.svg` and the four `trial-` pictures come from WebSVG/voronoi-context,
+  `plans/2026-12/31/going-3d`.
+- A page can have several `Lightbox` dialogs. Each has a name, and links choose one with `data-in`.
 - `src/lib/play.ts` plays a short scene with Stop, Continue and Start again. The scene starts by itself once when it comes into
   view, unless the visitor asked for less motion.

@@ -1,0 +1,104 @@
+---
+import {galleryOf, kinds} from '../lib/galleries';
+import {largest} from '../lib/pictures';
+import {href} from '../site';
+import Lightbox from './Lightbox.astro';
+import Out from './Out.astro';
+import Picture from './Picture.astro';
+
+/** Many examples as a wall of tiles, and as a slideshow after a click. Photos and pictures from the editor stand side by side and say which they are. */
+const {project} = Astro.props as {project: {id: string}};
+const list = galleryOf(project);
+const count = (kind: string) => list.filter((one) => one.kind === kind).length;
+const says = {real: 'Photo of a real piece', '3d': '3D design, drawn by the editor', '2d': '2D design, drawn by the editor'};
+---
+{list.length > 0 && (
+    <section id="gallery">
+        <div class="head">
+            <h2>Gallery</h2>
+            <p>The photos show real pieces. All other pictures are drawn by the editor from a design that you can open and change.</p>
+        </div>
+        <div class="bar" hidden>
+            <div role="group" aria-label="Show">
+                <button type="button" data-kind="all" aria-pressed="true">All {list.length}</button>
+                {Object.entries(kinds).filter(([kind]) => count(kind)).map(([kind, title]) => <button type="button" data-kind={kind} aria-pressed="false">{title} {count(kind)}</button>)}
+            </div>
+            <button type="button" class="play">Slideshow</button>
+        </div>
+        <ul>
+            {list.map(({id, title, kind, back, big, photo, picture}) => (
+                <li class:list={{big, real: photo}} data-kind={kind} style={`--back:${back}`}>
+                    <a href={photo ? largest(photo) : href(picture!.large)} data-photo={id} data-in="gallery" aria-label={title}>
+                        {photo ? <Picture photo={photo} sizes="(max-width: 700px) 50vw, 25vw" />
+                            : <img src={href(picture!.small)} srcset={big ? `${href(picture!.small)} 640w, ${href(picture!.large)} 1400w` : undefined} sizes={big ? '(max-width: 700px) 100vw, 40vw' : undefined} alt="" width={picture!.size[0]} height={picture!.size[1]} loading="lazy" decoding="async" />}
+                        <span>{title}{photo && <b>Photo</b>}</span>
+                    </a>
+                </li>
+            ))}
+        </ul>
+        <p class="yours">Made something with the editor? <Out href="https://github.com/WebSVG/voronoi/discussions" title="Show it on GitHub" /></p>
+    </section>
+    <Lightbox name="gallery" label="Gallery" play>
+        {list.map(({id, title, text, kind, back, photo, picture}) => (
+            <figure data-name={id} data-kind={kind} class:list={{drawn: picture}} style={`--back:${back}`}>
+                {photo ? <Picture photo={photo} sizes="100vw" />
+                    : <div class="stage"><img src={href(picture!.large)} alt={`${title}. ${says[kind]}`} width={picture!.size[0]} height={picture!.size[1]} loading="lazy" decoding="async" /></div>}
+                <figcaption>
+                    <strong>{title}</strong> {text}
+                    <small>{says[kind]}{photo && `. ${photo.caption}`}{picture?.link && <Fragment>. <Out href={picture.link} title="Open it in the editor" />{kind === '3d' && ' It opens flat, 3D is one click away at the top.'}</Fragment>}</small>
+                </figcaption>
+            </figure>
+        ))}
+    </Lightbox>
+)}
+
+<script>
+    const section = document.querySelector<HTMLElement>('#gallery');
+    if (section) {
+        const buttons = [...section.querySelectorAll<HTMLButtonElement>('button[data-kind]')];
+        const all = document.querySelectorAll<HTMLElement>('#gallery li, #lightbox-gallery figure');
+        section.querySelector<HTMLElement>('.bar')!.hidden = false;
+        // The slideshow goes through what the wall shows.
+        for (const button of buttons) button.onclick = () => {
+            for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+            for (const one of all) one.hidden = button.dataset.kind !== 'all' && one.dataset.kind !== button.dataset.kind;
+        };
+        section.querySelector<HTMLButtonElement>('.play')!.onclick = () => {
+            section.querySelector<HTMLAnchorElement>('li:not([hidden]) a')!.click();
+            document.querySelector<HTMLButtonElement>('#lightbox-gallery .run')!.click();
+        };
+    }
+</script>
+
+<style>
+    section { padding: var(--l) 0 0; }
+    .head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: .5rem var(--l); padding: 0 var(--edge); }
+    .head p { margin: 0; max-width: 36em; }
+    .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: var(--m) var(--edge); }
+    .bar div { display: flex; flex-wrap: wrap; gap: .5rem; }
+    button { min-height: 2.75rem; padding: .4rem 1rem; border: 1.5px solid var(--frame); border-radius: 4px; background: none; font-size: var(--small); font-weight: 550; }
+    button:hover { border-color: currentColor; }
+    [aria-pressed='true'], .play { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+
+    ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(50% - 2px, 17rem), 1fr)); grid-auto-flow: dense; gap: var(--gap); }
+    li { background: var(--back); aspect-ratio: 1; overflow: hidden; }
+    .big { grid-column: span 2; grid-row: span 2; }
+    li a { position: relative; display: block; height: 100%; color: #16181a; text-decoration: none; cursor: zoom-in; }
+    li a:focus-visible { outline-offset: -5px; outline-color: #1b62ba; }
+    li img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 9% 9% 15%; object-fit: contain; transition: transform var(--slow); }
+    li a:hover img { transform: scale(1.05); }
+    .real :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; object-fit: cover; }
+    li span { position: absolute; left: .5rem; bottom: .5rem; max-width: calc(100% - 1rem); padding: .2rem .55rem; border-radius: 4px; background: #ffffffe0; font-size: .875rem; font-weight: 550; line-height: 1.35; }
+    b { margin-left: .5em; padding: .05rem .4rem; border-radius: 3px; background: #16181a; color: #fff; font-weight: 550; }
+    .yours { margin: 0; padding: var(--m) var(--edge) var(--l); }
+
+    .drawn { background: var(--back); }
+    .stage { display: grid; place-items: center; min-height: 0; padding: clamp(1rem, 4vh, 3rem) var(--edge); }
+    .stage img { width: 100%; height: 100%; object-fit: contain; }
+    figcaption { background: #0c0d0e; }
+    figcaption strong { margin-right: .4em; }
+    small { display: block; margin-top: .3rem; font-size: var(--small); color: #b9bfc1; }
+    small :global(a) { color: #84b6f5; }
+    @media (max-width: 480px) { .bar button { padding: .4rem .7rem; } }
+    @media (max-width: 900px) { .head { grid-template-columns: 1fr; } }
+</style>

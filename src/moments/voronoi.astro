@@ -1,6 +1,9 @@
 ---
 import Moment from '../components/Moment.astro';
 import Out from '../components/Out.astro';
+import VoronoiMix from '../components/VoronoiMix.astro';
+import VoronoiRaise from '../components/VoronoiRaise.astro';
+import VoronoiWays from '../components/VoronoiWays.astro';
 import butterfly from '../../data/voronoi-butterfly.json';
 import {cells, scatter} from '../lib/voronoi';
 
@@ -42,6 +45,10 @@ const first = cells(scatter(80, random), 7);
         </div>
     </section>
 </div>
+
+<VoronoiRaise />
+<VoronoiMix />
+<VoronoiWays />
 
 <script>
     import {cells, scatter, type Point} from '../lib/voronoi';
