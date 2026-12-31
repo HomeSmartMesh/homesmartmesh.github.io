@@ -1,6 +1,6 @@
 # Voronoi page: 3D and a gallery
 
-Status: Active
+Status: Done
 
 Covers: PAG-04, PAG-05, PAG-06, PAG-11, DES-02, DES-03, DES-05, DES-10
 
@@ -14,8 +14,10 @@ of the concept, and at the end a gallery that can take many examples, real or dr
 - [x] Sketches of Height, Skin and Foam. Only Height exists in the editor, and the page says so
 - [x] Gallery with filters and a slideshow, for any project, see [the guide](../../docs/gallery.md)
 - [x] Private preview for the maintainer
-- [ ] The maintainer agrees, then this branch goes into `main`
-- [ ] Photos of more real pieces, once the maintainer sends them
+- [x] Tall pictures are shown whole in the slideshow, after the maintainer's first look
+- [x] The maintainer agreed on 2026-12-31, and the branch went into `main`
+
+Photos of more real pieces are an open point.
 
 ## Choices
 

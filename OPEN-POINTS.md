@@ -36,6 +36,7 @@ Rules for the agent:
 | OP-07 | Should some ideas stay private? | What goes on the pages |
 | OP-32 | Are there STL files of the NFC Whale, the Kayak Trailer, the Icon Buttons, the Cable Clips, the Wire Spools and the battery box of Indoor Positioning? The models repository has none, or only a Fusion 360 file | More things to turn in 3D |
 | OP-05 | Which project is missing completely? The old website is covered since 2026-12-26 | The collection |
+| OP-34 | Are there photos of more Voronoi pieces, printed or cut? The gallery has only two | The [gallery](docs/gallery.md) of the Voronoi page |
 
 ## By project
 
