@@ -31,7 +31,7 @@ const first = cells(scatter(80, random), 7);
     <section class="banner">
         <svg viewBox={`0 0 ${butterfly.size.join(' ')}`} aria-hidden="true">
             <path d={butterfly.outline} fill={butterfly.frame} fill-rule="evenodd" />
-            <path id="wings" d={butterfly.cells} fill={butterfly.tint} fill-rule="evenodd" />
+            <g id="wings" fill-rule="evenodd">{butterfly.cells.map(({fill, d}) => <path d={d} fill={fill} />)}</g>
             <use href="#wings" transform={`translate(${butterfly.size[0]}) scale(-1 1)`} />
         </svg>
         <div>

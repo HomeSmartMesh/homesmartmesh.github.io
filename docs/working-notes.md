@@ -85,6 +85,8 @@ The site needs no keys. Only the photo tool does, and it runs on the home server
   `nRFMesh/sdk-uwb-zephyr`, and its test values come from the old site. The two rooms in it are invented.
 - The butterfly on the Voronoi page is a design of the Voronoi editor. `scripts/make-butterfly.mjs` makes `data/voronoi-butterfly.json`: the link
   of the editor's Copy link, and the drawing, both with the editor's own code. Run it again if the editor draws cells differently. A link
-  over 8000 characters is refused, so fewer cells or outline points are the way to change it.
+  over 8000 characters is refused, so fewer cells or outline points are the way to change it. Its upper wings are orange and the lower ones yellow,
+  a colour for each part of the outline. voronoi-editor.web.app of 31 December 2026 does not know that yet, so the script orders
+  the cells such that it shows the same colours there. Once that site has the colours for parts, `likeBefore` can go.
 - `src/lib/play.ts` plays a short scene with Stop, Continue and Start again. The scene starts by itself once when it comes into
   view, unless the visitor asked for less motion.

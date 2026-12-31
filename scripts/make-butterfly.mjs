@@ -8,7 +8,7 @@ import {pathToFileURL} from 'node:url';
 const folder = process.argv[2];
 if (!folder) throw new Error('Give the folder of a clone of WebSVG/voronoi');
 const load = (path) => import(pathToFileURL(join(resolve(folder), path)));
-const {check, toLink, fromLink, work, frameColour} = await load('app/design.js');
+const {check, colour, toLink, fromLink, work, frameColour} = await load('app/design.js');
 const {area, inside, random, ringPath, toPath} = await load('engine/index.js');
 
 /** Fewer points for the link: leaves out those that move the line by less than `most`. */
@@ -70,21 +70,40 @@ const pts = [...half, ...half.map(([u, v]) => [round(1 - u, 1000), v])];
 const rings = [thin(upper), mirror(thin(upper)), thin(lower), mirror(thin(lower)), body, feeler, mirror(feeler)]
     .map((ring) => ring.map(unit(10000))).map((ring) => area(ring) < 0 ? ring.reverse() : ring);
 
-const design = check({
+// Orange wings above, yellow ones below: `parts` gives each ring its colour.
+const [orange, yellow] = ['#f08a3c', '#ffc83d'];
+const whole = check({
     w: 200, h: round(200 * (bottom - top) / (2 * right), 10), lock: true, shape: 'custom', custom: {name: 'Butterfly', rings},
-    look: 'pieces', gap: 1.8, rim: 1.4, round: 60, tint: '#f08a3c', frame: '#1f120c', pts, edited: true
+    look: 'pieces', gap: 1.8, rim: 1.4, round: 60, palette: [orange, yellow], parts: [0, 0, 1, 1, 0, 0, 0], frame: '#1f120c', pts, edited: true
 });
+if (!whole.parts) throw new Error('This clone of the editor has no colours for the parts of an outline yet, update it');
+// An editor from before that ignores `parts` and spreads the two colours by `mix`, here from top to bottom with some chance.
+// The chance depends on the number `colours` and on the order of the cells, so look for the two that give the same picture there.
+function likeBefore(design) {
+    const of = colour(design);
+    for (let from = 0; from < pts.length; from++) {
+        const order = pts.map((_, i) => (i + from) % pts.length);
+        const turned = {...design, pts: order.map((i) => design.pts[i]), mix: 'fish'};
+        for (let colours = 0; colours < 3e5; colours++) {
+            const before = colour({...turned, parts: null, colours});
+            if (order.every((old, i) => before(i) === of(old))) return {...turned, colours};
+        }
+    }
+    throw new Error('Nothing gives the same colours in an older editor');
+}
+const design = likeBefore(whole);
 const link = toLink(design);
 if (!link) throw new Error('The design is too large for a link');
 const opened = fromLink(link); // what the visitor gets, so the page shows exactly that
 const {region, cells} = work(opened);
+const of = colour(opened);
 const short = (path) => path.replace(/\d+\.\d+/g, (v) => String(round(+v, 100)));
 writeFileSync(new URL('../data/voronoi-butterfly.json', import.meta.url), JSON.stringify({
     link: `https://voronoi-editor.web.app/#d=${link}`,
     size: [opened.w, opened.h],
-    frame: frameColour(opened), tint: opened.tint,
+    frame: frameColour(opened),
     outline: short(region.map((ring) => ringPath(ring)).join('')),
-    // Only the right half. The page mirrors it.
-    cells: short(cells.filter((cell) => opened.pts[cell.i][0] > .5).flatMap((cell) => cell.paths.map((path) => toPath(path))).join(''))
+    // Only the right half, one path for each colour. The page mirrors it.
+    cells: [orange, yellow].map((fill) => ({fill, d: short(cells.filter((cell) => opened.pts[cell.i][0] > .5 && of(cell.i) === fill).flatMap((cell) => cell.paths.map((path) => toPath(path))).join(''))}))
 }, null, 1) + '\n');
 console.log(`${cells.length} of ${pts.length} cells, link of ${link.length} characters`);
