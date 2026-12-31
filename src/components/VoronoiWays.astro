@@ -23,7 +23,7 @@ const ways = [
                 <h3>{title}</h3>
                 <p class="line">{line}</p>
                 <p>{text}</p>
-                <p class:list={['state', {works}]}>{works ? <Fragment>Works today. <Out href="https://websvg.github.io/voronoi/3d/" title="Try it" /></Fragment> : 'An idea for later, not in the editor yet'}</p>
+                <p class:list={['state', {works}]}>{works ? <Fragment>Works today. <Out href="https://voronoi-editor.web.app/3d/" title="Try it" /></Fragment> : 'An idea for later, not in the editor yet'}</p>
                 <div class:list={['pictures', {trial: !works}]}>{pictures.map(([file, say]) => <img src={href(file)} alt={say} width="640" height="560" loading="lazy" decoding="async" />)}</div>
                 <small>{works ? 'Drawn by the editor' : 'First trials on the computer'}</small>
             </li>

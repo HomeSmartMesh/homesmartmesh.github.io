@@ -54,5 +54,5 @@ details:
       - "The cells are not scaled down. Each edge moves inwards, parallel to where it was. When an edge gets too short it disappears, so a cell can lose a corner on the way."
 links:
   - { title: Open the full editor, url: "https://voronoi-editor.web.app/" }
-  - { title: Open the 3D page, url: "https://websvg.github.io/voronoi/3d/" }
+  - { title: Open the 3D page, url: "https://voronoi-editor.web.app/3d/" }
   - { title: Source code, url: "https://github.com/WebSVG/voronoi" }

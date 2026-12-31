@@ -21,8 +21,7 @@ Photos of more real pieces are an open point.
 
 ## Choices
 
-- Links to 3D lead to `websvg.github.io/voronoi`, because voronoi-editor.web.app has no 3D on this day. Change `galleries.ts`,
-  `VoronoiRaise.astro`, `VoronoiWays.astro` and the link in the project file when it has.
+- Links to 3D lead to voronoi-editor.web.app. For the first hours they led to the GitHub copy, until that site had 3D too.
 - Nothing from the new editor was printed yet. Photos carry a mark, and every other picture says that the editor drew it.
 - The 3D designs open flat, because the 3D page can't open a link itself yet. One click on 3D shows them.
 

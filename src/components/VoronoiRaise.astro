@@ -23,7 +23,7 @@ const file = (id: string, step: number) => href(`voronoi/raise/${id}-${step}.web
             <label><span class="ends"><span>Flat</span><span>3D</span></span><input type="range" min="0" max="100" value="100" aria-label="From flat to 3D" /></label>
             <div role="group" aria-label="Design">{things.map(({id, title, back}, i) => <button type="button" data-thing={id} data-back={back} aria-pressed={i === 0 ? 'true' : 'false'}>{title}</button>)}</div>
         </form>
-        <p class="go"><Out href="https://websvg.github.io/voronoi/3d/" title="Try it in 3D" /></p>
+        <p class="go"><Out href="https://voronoi-editor.web.app/3d/" title="Try it in 3D" /></p>
     </div>
 </section>
 

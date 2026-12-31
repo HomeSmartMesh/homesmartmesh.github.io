@@ -40,6 +40,6 @@ export function galleryOf(project: {id: string}): Example[] {
         const found = made[`/data/galleries/${project.id}.made.json`]?.[rest.id];
         if (!found) throw new Error(`${file}: "${rest.id}" has no picture yet. Run scripts/make-gallery.mjs.`);
         const path = `galleries/${project.id}/${rest.id}`;
-        return {...rest, kind: found.solid ? '3d' : '2d', picture: {large: `${path}.webp`, small: `${path}-small.webp`, size: found.size, link: found.link && `https://websvg.github.io/voronoi/#d=${found.link}`}};
+        return {...rest, kind: found.solid ? '3d' : '2d', picture: {large: `${path}.webp`, small: `${path}-small.webp`, size: found.size, link: found.link && `https://voronoi-editor.web.app/#d=${found.link}`}};
     });
 }
