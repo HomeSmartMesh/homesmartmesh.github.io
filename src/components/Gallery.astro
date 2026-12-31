@@ -81,9 +81,9 @@ const says = {real: 'Photo of a real piece', '3d': '3D design, drawn by the edit
     [aria-pressed='true'], .play { background: var(--ink); border-color: var(--ink); color: var(--ground); }
 
     ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(50% - 2px, 17rem), 1fr)); grid-auto-flow: dense; gap: var(--gap); }
-    li { background: var(--back); aspect-ratio: 1; overflow: hidden; }
+    li { position: relative; background: var(--back); aspect-ratio: 1; overflow: hidden; }
     .big { grid-column: span 2; grid-row: span 2; }
-    li a { position: relative; display: block; height: 100%; color: #16181a; text-decoration: none; cursor: zoom-in; }
+    li a { position: absolute; inset: 0; color: #16181a; text-decoration: none; cursor: zoom-in; }
     li a:focus-visible { outline-offset: -5px; outline-color: #1b62ba; }
     li img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 9% 9% 15%; object-fit: contain; transition: transform var(--slow); }
     li a:hover img { transform: scale(1.05); }
@@ -93,8 +93,9 @@ const says = {real: 'Photo of a real piece', '3d': '3D design, drawn by the edit
     .yours { margin: 0; padding: var(--m) var(--edge) var(--l); }
 
     .drawn { background: var(--back); }
-    .stage { display: grid; place-items: center; min-height: 0; padding: clamp(1rem, 4vh, 3rem) var(--edge); }
-    .stage img { width: 100%; height: 100%; object-fit: contain; }
+    .stage { position: relative; min-height: 0; }
+    /* Taken out of the flow, so that a tall picture never makes its frame taller than the screen. */
+    .stage img { position: absolute; inset: 0; width: 100%; height: 100%; padding: clamp(1rem, 4vh, 3rem) var(--edge); object-fit: contain; }
     figcaption { background: #0c0d0e; }
     figcaption strong { margin-right: .4em; }
     small { display: block; margin-top: .3rem; font-size: var(--small); color: #b9bfc1; }
