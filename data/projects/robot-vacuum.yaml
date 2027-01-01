@@ -26,4 +26,4 @@ details:
       - "Check first whether Valetudo supports your robot. For Roborock it was only the first two generations at that time."
 links:
   - { title: Valetudo, url: "https://valetudo.cloud/" }
-  - { title: Chat program, url: "https://github.com/HomeSmartMesh/raspi/blob/master/js/telegraf/hover_poll.js" }
+  - { title: Chat program, url: "https://github.com/HomeSmartMesh/home-automation/blob/e276979/js/telegraf/hover_poll.js" }

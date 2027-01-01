@@ -29,4 +29,4 @@ links:
   - { title: Camera firmware, url: "https://github.com/ESP32Home/timercam_mqtt" }
   - { title: Wake up by the clock, url: "https://github.com/ESP32Home/timercam_wakeup" }
   - { title: Live picture, url: "https://github.com/ESP32Home/timercam_webcam" }
-  - { title: Picture collector, url: "https://github.com/HomeSmartMesh/raspi/tree/master/js/camera_lapse" }
+  - { title: Picture collector, url: "https://github.com/HomeSmartMesh/home-automation/tree/e276979/js/camera_lapse" }
